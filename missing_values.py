@@ -1,28 +1,42 @@
 
 import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
 
 # Load dataset
 df = pd.read_csv("data/raw/application_train.csv")
 
-# Calculate missing values
-missing = df.isnull().sum()
-
 # Calculate missing percentages
-missing_percentage = (missing / len(df)) * 100
+missing_percentage = (
+    df.isnull().mean() * 100
+).sort_values(ascending=False)
 
-# Create summary
-missing_summary = pd.DataFrame({
-    "Missing_Count": missing,
-    "Missing_Percentage": missing_percentage
-})
+# Keep only columns with missing values
+missing_percentage = missing_percentage[
+    missing_percentage > 0
+]
 
-# Show columns containing missing values
-missing_summary = missing_summary[
-    missing_summary["Missing_Count"] > 0
-].sort_values(by="Missing_Percentage", ascending=False)
+# Select top 30 columns
+top_missing = missing_percentage.head(30)
 
-print("\n========== MISSING VALUE ANALYSIS ==========")
-print(missing_summary.to_string())
+# Plot
+plt.figure(figsize=(12, 8))
 
-print("\nTotal columns with missing values:", len(missing_summary))
-print("Total missing cells:", missing.sum())
+sns.barplot(
+    x=top_missing.values,
+    y=top_missing.index
+)
+
+plt.title("Top 30 Features with Missing Values")
+plt.xlabel("Missing Values (%)")
+plt.ylabel("Features")
+plt.tight_layout()
+
+# Save visualization
+plt.savefig(
+    "missing_values.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.show()
