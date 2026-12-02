@@ -3,33 +3,21 @@
 Missing Value Preprocessing
 Home Credit Default Risk Prediction
 
-Handles missing values using separate strategies:
-- Numerical features: Median imputation
-- Categorical features: Most frequent imputation
+Numerical features: Median imputation
+Categorical features: Most frequent imputation
 
 The imputer is fitted only on training data to avoid data leakage.
 """
 
 import pandas as pd
 
-from sklearn.impute import SimpleImputer
 from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
 
 
 def create_missing_value_preprocessor(X: pd.DataFrame):
+    """Create a missing-value preprocessing transformer."""
 
-    Create a preprocessing transformer based on column data types.
-
-    Parameters
-    ----------
-    X : pd.DataFrame
-        Input feature dataframe.
-
-    Returns
-    -------
-    ColumnTransformer
-        Configured missing-value preprocessing transformer.
-    
     numerical_columns = X.select_dtypes(
         include=["number"]
     ).columns.tolist()
@@ -64,18 +52,15 @@ def preprocess_missing_values(
     X_train: pd.DataFrame,
     X_test: pd.DataFrame
 ):
-    """
-    Fit imputation on training data and transform both datasets.
+    """Fit imputation on training data and transform both datasets."""
 
-    Returns
-    -------
-    X_train_processed, X_test_processed, preprocessor
-    """
+    numerical_columns = X_train.select_dtypes(
+        include=["number"]
+    ).columns.tolist()
 
     preprocessor = create_missing_value_preprocessor(X_train)
 
     X_train_processed = preprocessor.fit_transform(X_train)
-
     X_test_processed = preprocessor.transform(X_test)
 
     feature_names = preprocessor.get_feature_names_out()
@@ -91,5 +76,15 @@ def preprocess_missing_values(
         columns=feature_names,
         index=X_test.index
     )
+
+    # Restore numerical column data types after imputation
+    for column in numerical_columns:
+        X_train_processed[column] = pd.to_numeric(
+            X_train_processed[column]
+        )
+
+        X_test_processed[column] = pd.to_numeric(
+            X_test_processed[column]
+        )
 
     return X_train_processed, X_test_processed, preprocessor
