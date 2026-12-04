@@ -79,7 +79,7 @@ def create_logistic_regression_pipeline(X: pd.DataFrame):
     model = LogisticRegression(
         solver="saga",
         class_weight="balanced",
-        max_iter=100,
+        max_iter=1000,
         tol=1e-3,
         random_state=42
     )
