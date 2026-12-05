@@ -135,6 +135,16 @@ Three models were evaluated:
 - Cross-validation was performed on the training portion of the dataset.
 - The separate validation set was not used during cross-validation.
 
+
+### Additional Experiment: SMOTE Cross-Validation
+
+SMOTE Logistic Regression was previously evaluated using a separate training-validation experiment.
+
+A 5-Fold Cross-Validation experiment was also attempted to investigate model stability. However, due to the computational cost of repeatedly applying SMOTE to the large training dataset, the experiment was discontinued.
+
+Therefore, SMOTE Cross-Validation results are not included in the final cross-validation comparison.
+
+
 **Note:** Model-specific hyperparameters and preprocessing pipelines differ. Therefore, this comparison provides a practical evaluation rather than a perfectly controlled hyperparameter comparison.
 
 ## Class Imbalance Analysis
