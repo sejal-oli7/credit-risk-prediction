@@ -179,54 +179,144 @@ These engineered features aim to provide additional information about an applica
 ## Project Structure
 
 ```text
+
 credit-risk-prediction/
 │
 ├── data/
+│   ├── processed/
 │   └── raw/
+│       └── application_train.csv
 │
 ├── models/
+│   ├── decision_tree_pipeline.joblib
+│   ├── logistic_regression_pipeline.joblib
+│   ├── random_forest_pipeline.joblib
+│   ├── smote_logistic_regression.joblib
+│   └── tuned_logistic_regression.joblib
 │
 ├── notebooks/
 │
 ├── reports/
+│   ├── amt_annuity_boxplot.png
+│   ├── amt_annuity_distribution.png
+│   ├── amt_credit_boxplot.png
+│   ├── amt_credit_distribution.png
+│   ├── amt_income_total_boxplot.png
+│   ├── amt_income_total_distribution.png
+│   ├── best_model_evaluation.md
+│   ├── categorical_analysis.csv
 │   ├── class_imbalance_distribution.png
 │   ├── class_weight_comparison.csv
-│   ├── random_forest_tuning.csv
-│   ├── smotenc_results.csv
+│   ├── code_gender_distribution.png
+│   ├── code_gender_risk_rate.png
+│   ├── confusion_matrix.png
+│   ├── correlation_heatmap.png
+│   ├── correlation_matrix.csv
+│   ├── cross_validation_comparison.csv
+│   ├── cross_validation_comparison.png
+│   ├── eda_findings.md
+│   ├── feature_importance.csv
+│   ├── feature_importance.png
 │   ├── final_model_comparison.csv
-│   ├── logistic_regression_cross_validation.csv
-│   ├── random_forest_cross_validation.csv
+│   ├── final_model_performance.png
 │   ├── gradient_boosting_cross_validation.csv
-│   └── cross_validation_comparison.csv
+│   ├── gradient_boosting_experiment.csv
+│   ├── gradient_boosting_metrics.csv
+│   ├── hyperparameter_tuning.md
+│   ├── logistic_regression_cross_validation.csv
+│   ├── missing_values.png
+│   ├── model_comparison.csv
+│   ├── model_comparison.png
+│   ├── name_contract_type_distribution.png
+│   ├── name_contract_type_risk_rate.png
+│   ├── name_education_type_distribution.png
+│   ├── name_education_type_risk_rate.png
+│   ├── name_family_status_distribution.png
+│   ├── name_family_status_risk_rate.png
+│   ├── name_housing_type_distribution.png
+│   ├── name_housing_type_risk_rate.png
+│   ├── name_income_type_distribution.png
+│   ├── name_income_type_risk_rate.png
+│   ├── precision_recall_curve.png
+│   ├── random_forest_cross_validation.csv
+│   ├── random_forest_tuning.csv
+│   ├── roc_curve.png
+│   ├── smotenc_results.csv
+│   ├── target_correlations.csv
+│   ├── target_distribution.png
+│   └── threshold_comparison.csv
 │
 ├── src/
 │   ├── __init__.py
+│   ├── best_model_report.py
 │   ├── categorical_encoding.py
+│   ├── check_split.py
+│   ├── class_imbalance_analysis.py
+│   ├── class_weight_experiment.py
+│   ├── cross_validation.py
+│   ├── cross_validation_comparison.py
+│   ├── cross_validation_visualization.py
 │   ├── data_split.py
 │   ├── decision_tree.py
 │   ├── feature_engineering.py
 │   ├── feature_importance.py
+│   ├── final_model_comparison.py
 │   ├── gradient_boosting.py
-│   ├── gradient_boosting_experiment.py
 │   ├── gradient_boosting_cross_validation.py
+│   ├── gradient_boosting_experiment.py
 │   ├── missing_value_preprocessing.py
 │   ├── model_comparison.py
+│   ├── model_performance_visualization.py
 │   ├── model_training.py
 │   ├── random_forest.py
-│   ├── random_forest_tuning.py
 │   ├── random_forest_cross_validation.py
+│   ├── random_forest_tuning.py
 │   ├── smote_model.py
-│   ├── smotenc_model.py
 │   ├── smotenc_experiment.py
-│   ├── class_imbalance_analysis.py
-│   ├── class_weight_experiment.py
-│   ├── cross_validation.py
-│   └── cross_validation_comparison.py
+│   ├── smotenc_model.py
+│   └── train_gradient_boosting.py
+│
+├── categorical_analysis.py
+├── categorical_visualization.py
+├── check_dataset.py
+├── confusion_matrix.py
+├── correlation_analysis.py
+├── evaluate_smote.py
+├── main.py
+├── missing_values.py
+├── numerical_analysis.py
+├── precision_recall_curve.py
+├── roc_curve.py
+├── target_analysis.py
+├── test_categorical_encoding.py
+├── test_data_split.py
+├── test_missing_preprocessing.py
+├── threshold_analysis.py
+├── train_baseline.py
+├── train_decision_tree.py
+├── train_random_forest.py
+├── train_smote.py
+├── tune_logistic_regression.py
 │
 ├── .gitignore
 ├── pyproject.toml
-└── README.md
-```
+├── README.md
+└── uv.lock
+
+
+## Additional Model Analysis
+
+### Cross-Validation Visualization
+- `reports/cross_validation_comparison.png`
+- Compares five evaluation metrics across three models using 5-Fold Cross-Validation.
+
+### Final Model Performance Visualization
+- `reports/final_model_performance.png`
+- Visualizes Accuracy, Precision, Recall, F1 Score, and ROC-AUC for seven classification models.
+
+### Best Model Evaluation Report
+- `reports/best_model_evaluation.md`
+- Summarizes the best-performing model for each evaluation metric based on cross-validation results.
 
 ## Installation and Setup
 
@@ -290,6 +380,33 @@ uv run python -m src.cross_validation_comparison
 ## Disclaimer
 
 This project is developed for educational and research purposes. Predictions are experimental and should not be used as the sole basis for real-world loan approval or financial decisions.
+
+
+## Model Evaluation Reports and Visualizations
+
+Additional analysis and visualizations are available in the `reports/` directory.
+
+### Cross-Validation Visualization
+
+`cross_validation_comparison.png` presents a visual comparison of the average Accuracy, Precision, Recall, F1 Score, and ROC-AUC across three models using Stratified 5-Fold Cross-Validation.
+
+### Final Model Performance Visualization
+
+`final_model_performance.png` compares seven classification models across five evaluation metrics using their validation-set results.
+
+### Best Model Evaluation Report
+
+`best_model_evaluation.md` summarizes the cross-validation results and identifies the best-performing model for each evaluation metric.
+
+### Key Findings
+
+- Gradient Boosting with Balanced Class Weights achieved the highest cross-validation ROC-AUC of 75.45%.
+- It also achieved the highest cross-validation Recall (67.66%) and F1 Score (26.58%).
+- Random Forest achieved the highest cross-validation Accuracy of 70.32%.
+- Model selection depends on the evaluation metric and the cost of false positive and false negative predictions.
+
+**Note:** Cross-validation and validation-set results are separate experiments and should be interpreted independently.
+
 
 ## Author
 
