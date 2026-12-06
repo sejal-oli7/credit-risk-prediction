@@ -1,0 +1,9 @@
+Metric,Value
+True Negatives,39661.0
+False Positives,16877.0
+False Negatives,1586.0
+True Positives,3379.0
+Total Validation Samples,61503.0
+False Positive Rate,0.2985071986982207
+False Negative Rate,0.31943605236656597
+Overall Error Rate,0.300196738370486
