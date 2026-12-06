@@ -3,7 +3,7 @@
 Feature Engineering
 Home Credit Default Risk Prediction
 
-Creates new numerical features from existing application data.
+Creates numerical features from existing application data.
 """
 
 import numpy as np
@@ -11,48 +11,69 @@ import pandas as pd
 
 
 def create_features(df):
-    """
-    Create meaningful features for credit risk prediction.
-    """
+    """Create meaningful features for credit risk prediction."""
 
     df = df.copy()
 
     print("Creating new features...")
 
-    # 1. Credit amount compared with applicant income
+    # Existing 6 ratio features
+
     df["CREDIT_INCOME_RATIO"] = (
         df["AMT_CREDIT"] /
         df["AMT_INCOME_TOTAL"].replace(0, np.nan)
     )
 
-    # 2. Loan annuity compared with applicant income
     df["ANNUITY_INCOME_RATIO"] = (
         df["AMT_ANNUITY"] /
         df["AMT_INCOME_TOTAL"].replace(0, np.nan)
     )
 
-    # 3. Goods price compared with credit amount
     df["GOODS_CREDIT_RATIO"] = (
         df["AMT_GOODS_PRICE"] /
         df["AMT_CREDIT"].replace(0, np.nan)
     )
 
-    # 4. Approximate loan repayment duration in years
     df["CREDIT_TERM"] = (
         df["AMT_CREDIT"] /
         df["AMT_ANNUITY"].replace(0, np.nan)
     )
 
-    # 5. Employment duration compared with age
     df["EMPLOYED_TO_AGE_RATIO"] = (
-        df["DAYS_EMPLOYED"] /
+        df["DAYS_EMPLOYED"].replace(365243, np.nan) /
         df["DAYS_BIRTH"].replace(0, np.nan)
     )
 
-    # 6. Registration duration compared with age
     df["REGISTRATION_TO_AGE_RATIO"] = (
         df["DAYS_REGISTRATION"] /
         df["DAYS_BIRTH"].replace(0, np.nan)
+    )
+
+    # New feature 1: Applicant age in years
+    df["AGE_YEARS"] = (
+        -df["DAYS_BIRTH"] / 365.25
+    )
+
+    # New feature 2: Employment duration in years
+    # 365243 is a special placeholder, not a real duration.
+    employment_days = df["DAYS_EMPLOYED"].replace(
+        365243, np.nan
+    )
+
+    df["EMPLOYMENT_YEARS"] = (
+        -employment_days / 365.25
+    )
+
+    # New feature 3: Income per family member
+    family_size = df["CNT_FAM_MEMBERS"].replace(0, np.nan)
+
+    df["INCOME_PER_FAMILY_MEMBER"] = (
+        df["AMT_INCOME_TOTAL"] / family_size
+    )
+
+    # New feature 4: Credit amount per family member
+    df["CREDIT_PER_FAMILY_MEMBER"] = (
+        df["AMT_CREDIT"] / family_size
     )
 
     print("Feature engineering completed!")
@@ -78,15 +99,26 @@ if __name__ == "__main__":
         "GOODS_CREDIT_RATIO",
         "CREDIT_TERM",
         "EMPLOYED_TO_AGE_RATIO",
-        "REGISTRATION_TO_AGE_RATIO"
+        "REGISTRATION_TO_AGE_RATIO",
+        "AGE_YEARS",
+        "EMPLOYMENT_YEARS",
+        "INCOME_PER_FAMILY_MEMBER",
+        "CREDIT_PER_FAMILY_MEMBER",
     ]
 
-    print("\n========== NEW FEATURES ==========")
-
+    print("\n========== ENGINEERED FEATURES ==========")
     print(df_engineered[new_features].describe())
 
-    print("\nMissing values in new features:")
-
+    print("\n========== MISSING VALUES ==========")
     print(df_engineered[new_features].isnull().sum())
+
+    print("\n========== INFINITE VALUES ==========")
+    print(
+        np.isinf(
+            df_engineered[new_features].select_dtypes(
+                include="number"
+            )
+        ).sum()
+    )
 
     print("\nFeature engineering test completed successfully!")
