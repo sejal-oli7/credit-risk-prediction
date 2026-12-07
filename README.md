@@ -6,7 +6,7 @@ An end-to-end Machine Learning project that predicts the likelihood of loan repa
 
 The goal of this project is to analyze financial applicant data and develop machine learning models that can identify applicants who may experience difficulties repaying loans.
 
-The project covers the complete machine learning workflow, including exploratory data analysis, data quality validation, preprocessing, feature engineering, class imbalance handling, model training, hyperparameter tuning, cross-validation, threshold optimization, model calibration, error analysis, and explainability.
+The project covers the complete machine learning workflow, including exploratory data analysis, data quality validation, preprocessing, feature engineering, class imbalance handling, model training, hyperparameter tuning, cross-validation, threshold optimization, probability calibration, error analysis, subgroup evaluation, model stability, and explainability.
 
 ## Objectives
 
@@ -22,7 +22,9 @@ The project covers the complete machine learning workflow, including exploratory
 - Perform hyperparameter tuning and cross-validation.
 - Analyze classification thresholds and probability calibration.
 - Investigate false positive and false negative predictions.
-- Explore model explainability using SHAP.
+- Explore model explainability using SHAP and permutation importance.
+- Evaluate subgroup performance and model stability.
+- Document model behavior, limitations, and intended use.
 
 ## Dataset
 
@@ -83,10 +85,25 @@ Preprocessing includes:
 - Numerical missing-value imputation.
 - Categorical missing-value imputation.
 - Categorical feature encoding.
-- Stratified train-validation splitting.
+- Stratified data splitting.
 - Feature engineering.
 
-The dataset is divided into 80% training data and 20% validation data using stratification and random state 42.
+Two splitting workflows were explored:
+
+- Earlier experiments used an 80% training and 20% validation split.
+- The later independent evaluation workflow uses a stratified three-way split: 64% training, 16% validation, and 20% testing.
+
+The three-way split contains:
+
+| Dataset | Records | Percentage |
+|---|---:|---:|
+| Training | 196,806 | 64% |
+| Validation | 49,202 | 16% |
+| Test | 61,503 | 20% |
+
+The three-way split preserves the target distribution and checks that the resulting datasets do not overlap.
+
+Preprocessing transformations such as imputation and categorical encoding are fitted within the model pipeline using training data.
 
 ## Feature Engineering
 
@@ -115,7 +132,7 @@ Statistical feature selection was performed using:
 - `SelectKBest`
 - Top 30 selected features
 
-Feature selection was fitted using the training data to avoid using validation labels during selection.
+Feature selection was fitted using training data to avoid using validation labels during selection.
 
 The results are available in:
 
@@ -145,9 +162,9 @@ Models are evaluated using:
 - Precision-Recall Curve
 - Stratified Cross-Validation
 
-### Final Model Comparison
+### Earlier Model Comparison
 
-The following results are from the reported validation experiments.
+The following results are from earlier validation experiments.
 
 | Model | Accuracy | Precision | Recall | F1 Score | ROC-AUC |
 |---|---:|---:|---:|---:|---:|
@@ -157,7 +174,7 @@ The following results are from the reported validation experiments.
 | SMOTE Logistic Regression | 84.41% | 23.04% | 39.82% | 29.19% | 74.20% |
 | Gradient Boosting (Balanced) | 69.98% | 16.68% | 68.06% | 26.80% | **75.82%** |
 
-Among these reported configurations, **Gradient Boosting with Balanced Class Weights achieved the highest ROC-AUC of 75.82%**.
+Among these reported configurations, Gradient Boosting with Balanced Class Weights achieved the highest ROC-AUC of 75.82%.
 
 The unweighted Gradient Boosting model achieved approximately 91.97% accuracy but only 1.51% recall. This demonstrates why accuracy can be misleading when working with imbalanced datasets.
 
@@ -175,49 +192,193 @@ Gradient Boosting with Balanced Class Weights achieved the highest cross-validat
 
 SMOTE cross-validation was attempted but discontinued because of the computational cost of repeatedly applying SMOTE to the large training dataset.
 
-## Hyperparameter Tuning
+## Independent Test Evaluation
 
-Random Forest experiments compared different configurations of:
+A separate three-way split was introduced to evaluate the model on an independent test dataset.
 
-- Number of estimators
-- Maximum tree depth
-- Minimum samples per leaf
+The test set contains 61,503 records and was not used for the validation-based threshold selection.
 
-Among the three tested configurations, the model with 100 estimators, maximum depth 12, and minimum samples per leaf 50 achieved the highest ROC-AUC.
+### Test Results at Threshold 0.50
 
-This is the best configuration among those tested, not necessarily the globally optimal configuration.
+| Metric | Result |
+|---|---:|
+| Accuracy | 70.34% |
+| Precision | 16.97% |
+| Recall | 68.72% |
+| F1 Score | 27.22% |
+| ROC-AUC | 76.51% |
+| Average Precision | 25.36% |
+
+Confusion matrix:
+
+| | Predicted 0 | Predicted 1 |
+|---|---:|---:|
+| Actual 0 | 39,848 | 16,690 |
+| Actual 1 | 1,553 | 3,412 |
+
+These results show that the model identifies a substantial portion of applicants with payment difficulties, but also produces many false-positive predictions.
 
 ## Decision Threshold Analysis
 
-The default classification threshold of 0.50 was compared with thresholds ranging from 0.10 to 0.90.
+The classification threshold controls how predicted probabilities are converted into class labels.
+
+A threshold of 0.50 was compared with alternative thresholds using validation data.
+
+### Validation Threshold Selection
+
+The validation threshold sweep tested values from 0.20 to 0.80.
+
+The best tested threshold by F1 score was 0.65.
 
 | Metric | Threshold 0.50 | Threshold 0.65 |
 |---|---:|---:|
-| Accuracy | 69.98% | 83.90% |
-| Precision | 16.68% | 23.69% |
-| Recall | 68.06% | 44.75% |
-| F1 Score | 26.80% | **30.98%** |
+| Accuracy | 69.92% | 83.78% |
+| Precision | 16.81% | 23.64% |
+| Recall | 67.60% | 45.27% |
+| F1 Score | 26.92% | **31.06%** |
 
-Threshold 0.65 achieved the highest F1 score among the tested thresholds.
+The selected threshold is the best among the tested values, not necessarily the globally optimal threshold.
 
-However, recall decreased from 68.06% to 44.75%. This means the higher threshold identifies fewer actual applicants with payment difficulties.
+### Final Independent Test Results at Threshold 0.65
 
-The threshold of 0.65 is a validation-selected candidate, not a confirmed production threshold.
+The validation-selected threshold was then evaluated on the independent test set.
+
+| Metric | Threshold 0.50 | Threshold 0.65 |
+|---|---:|---:|
+| Accuracy | 70.34% | 83.94% |
+| Precision | 16.97% | 24.06% |
+| Recall | 68.72% | 45.90% |
+| F1 Score | 27.22% | **31.57%** |
+| ROC-AUC | 76.51% | 76.51% |
+
+Confusion matrix at threshold 0.65:
+
+| | Predicted 0 | Predicted 1 |
+|---|---:|---:|
+| Actual 0 | 49,346 | 7,192 |
+| Actual 1 | 2,686 | 2,279 |
+
+Increasing the threshold improved precision and F1 score but reduced recall. The model missed more applicants who actually experienced payment difficulties.
+
+ROC-AUC remains unchanged because changing the classification threshold does not change the underlying probability ranking.
+
+The threshold of 0.65 is an experimental, validation-selected candidate. It is not a production-approved decision threshold.
+
+## Cost-Sensitive Evaluation
+
+A cost-sensitive evaluation compared different hypothetical costs for false-positive and false-negative predictions.
+
+At threshold 0.50, the evaluation used:
+
+- True Negatives: 39,848
+- False Positives: 16,690
+- False Negatives: 1,553
+- True Positives: 3,412
+
+Several relative cost scenarios were explored:
+
+| Scenario | False Positive Cost | False Negative Cost | Total Cost |
+|---|---:|---:|---:|
+| Equal Cost | 1 | 1 | 18,243 |
+| Higher FN Cost | 1 | 3 | 21,349 |
+| Much Higher FN Cost | 1 | 5 | 24,455 |
+| Higher FP Cost | 3 | 1 | 51,623 |
+
+These costs are hypothetical and are used only to demonstrate how different business priorities can affect model evaluation. They are not actual lending costs.
+
+## Hyperparameter Tuning
+
+Gradient Boosting experiments compared five configurations:
+
+- Baseline configuration.
+- More estimators.
+- Lower learning rate.
+- More leaves.
+- Stronger regularization.
+
+The best ROC-AUC among these configurations was approximately 0.7590, achieved by the configuration with more estimators.
+
+The differences between configurations were small. The baseline configuration remains a useful reference rather than claiming that the tested configuration is globally optimal.
+
+Earlier Random Forest experiments also compared:
+
+- Number of estimators.
+- Maximum tree depth.
+- Minimum samples per leaf.
+
+Among the three tested configurations, the model with 100 estimators, maximum depth 12, and minimum samples per leaf 50 achieved the highest ROC-AUC.
+
+## Feature Ablation Analysis
+
+Feature ablation was used to investigate the effect of removing groups of features.
+
+| Configuration | ROC-AUC | F1 Score |
+|---|---:|---:|
+| Without Age/Employment Features | 0.7595 | 0.2696 |
+| Without Household Features | 0.7591 | 0.2690 |
+| Full Feature Set | 0.7586 | 0.2692 |
+| Without Engineered Features | 0.7527 | 0.2640 |
+| Without Affordability Features | 0.7523 | 0.2637 |
+
+Removing engineered or affordability-related features reduced the reported ROC-AUC in these experiments.
+
+These results suggest that the feature groups may provide useful predictive information. They do not establish causal relationships.
+
+## Permutation Feature Importance
+
+Permutation importance was used to estimate how much model performance changes when individual features are shuffled.
+
+Top features included:
+
+| Feature | Importance |
+|---|---:|
+| EXT_SOURCE_3 | 0.05582 |
+| EXT_SOURCE_2 | 0.04419 |
+| EXT_SOURCE_1 | 0.01465 |
+| CREDIT_TERM | 0.01326 |
+| CODE_GENDER | 0.00529 |
+| GOODS_CREDIT_RATIO | 0.00497 |
+| AMT_ANNUITY | 0.00417 |
+| NAME_EDUCATION_TYPE | 0.00342 |
+| DAYS_BIRTH | 0.00181 |
+| AMT_GOODS_PRICE | 0.00178 |
+
+Permutation importance indicates model reliance on features, not causation. Correlated features may share predictive information.
+
+The presence of sensitive attributes such as gender in importance results requires particular caution. Their use in real lending decisions would require appropriate legal, ethical, and fairness review.
 
 ## Model Calibration
 
-The balanced Gradient Boosting model was evaluated using a calibration curve.
+Probability calibration was investigated to understand whether predicted probabilities correspond to observed default frequencies.
+
+An earlier calibration experiment reported:
 
 - Brier Score: 0.196006
 - Number of probability bins: 10
 
-The predicted probabilities were generally higher than the observed positive frequencies across the bins. For example, one bin had a mean predicted probability of approximately 0.909 and an observed positive frequency of approximately 0.649.
+A later validation calibration analysis reported:
 
-This suggests that the model may overestimate default risk. Further calibration work is needed before treating its probabilities as reliable real-world risk estimates.
+- Original model Brier Score: 0.193890
+- Sigmoid calibration Brier Score: 0.067817
+- Isotonic calibration Brier Score: 0.067838
+
+The sigmoid calibration method achieved the lowest Brier score among these validation comparisons, with isotonic calibration producing a very similar result.
+
+ROC-AUC values were also compared:
+
+| Method | Brier Score | ROC-AUC |
+|---|---:|---:|
+| Original | 0.193890 | 0.758589 |
+| Sigmoid | 0.067817 | 0.758754 |
+| Isotonic | 0.067838 | 0.758079 |
+
+Calibration methods were fitted using training data and compared using validation data.
+
+These results are experimental. A lower validation Brier score does not guarantee reliable real-world probability estimates. Calibration should be assessed on appropriately independent data before operational use.
 
 ## Prediction Error Analysis
 
-At the default threshold of 0.50, the validation confusion matrix was:
+Earlier validation error analysis at threshold 0.50 produced:
 
 | | Predicted 0 | Predicted 1 |
 |---|---:|---:|
@@ -245,6 +406,37 @@ Some descriptive observations:
 - False-negative applicants had longer average employment duration.
 
 These observations describe differences between prediction groups and do not establish causal reasons for model errors.
+
+## Subgroup Performance Analysis
+
+Subgroup performance was examined across income and credit-amount groups using validation data.
+
+Examples of observed results:
+
+| Group | Applicants | Default Rate | ROC-AUC |
+|---|---:|---:|---:|
+| Low Income | 16,191 | 8.41% | 0.7574 |
+| High Income | 11,373 | 7.10% | 0.7514 |
+| Low Credit | 12,570 | 6.98% | 0.7620 |
+| High Credit | 12,064 | 6.42% | 0.7262 |
+
+These are descriptive comparisons, not proof of fairness or evidence of causation. Subgroup evaluation should be expanded with appropriate fairness metrics and careful consideration of sensitive attributes.
+
+## Model Stability Analysis
+
+Repeated stratified 80/20 holdout experiments were conducted using random seeds 21, 42, and 100.
+
+| Random State | ROC-AUC | F1 Score |
+|---|---:|---:|
+| 21 | 0.7628 | 0.2707 |
+| 42 | 0.7668 | 0.2756 |
+| 100 | 0.7591 | 0.2674 |
+| Mean | 0.7629 | 0.2712 |
+| Standard Deviation | 0.0038 | 0.0041 |
+
+The relatively small variation across these runs suggests some consistency across the tested random splits.
+
+This is a repeated holdout stability diagnostic, not external validation or proof of generalization to future lending populations.
 
 ## SHAP Model Explainability
 
@@ -276,6 +468,16 @@ External credit-related features had the largest average absolute SHAP values in
 
 The results are exploratory and should not be treated as definitive global explanations.
 
+## Model Card
+
+A model card is provided to document the model's intended use, evaluation results, limitations, and ethical considerations.
+
+See:
+
+- `reports/MODEL_CARD.md`
+
+The model is an experimental research portfolio project and is not intended for automated real-world loan approval.
+
 ## Reports and Visualizations
 
 Additional analysis outputs are available in the `reports/` directory.
@@ -288,15 +490,31 @@ Additional analysis outputs are available in the `reports/` directory.
 | `feature_selection_scores.png` | Statistical feature selection scores |
 | `random_forest_tuning.csv` | Random Forest tuning results |
 | `random_forest_tuning_analysis.md` | Random Forest tuning interpretation |
-| `gradient_boosting_thresholds.csv` | Threshold comparison results |
+| `gradient_boosting_thresholds.csv` | Earlier threshold comparison results |
 | `gradient_boosting_threshold_performance.png` | Threshold performance visualization |
-| `model_calibration.csv` | Calibration results |
-| `model_calibration.png` | Calibration curve |
+| `model_calibration.csv` | Earlier calibration results |
+| `model_calibration.png` | Earlier calibration curve |
 | `error_analysis.csv` | Prediction error metrics |
 | `fp_fn_profile_comparison.csv` | False positive and false negative profile comparison |
 | `shap_feature_importance.csv` | SHAP feature importance |
 | `shap_feature_importance.png` | SHAP feature importance visualization |
-| `final_evaluation_report.md` | Complete final model evaluation report |
+| `independent_test_classification_report.csv` | Independent test classification report |
+| `independent_test_precision_recall.csv` | Independent test precision-recall data |
+| `independent_test_precision_recall.png` | Independent test precision-recall curve |
+| `cost_sensitive_evaluation.csv` | Hypothetical cost-sensitive evaluation |
+| `validation_threshold_selection.csv` | Validation threshold comparison |
+| `final_threshold_test_metrics.csv` | Independent test metrics at selected threshold |
+| `final_threshold_test_classification_report.csv` | Classification report at selected threshold |
+| `validation_probability_calibration.csv` | Validation calibration analysis |
+| `validation_probability_calibration.png` | Validation calibration curve |
+| `probability_calibration_comparison.csv` | Calibration method comparison |
+| `gradient_boosting_hyperparameter_tuning.csv` | Gradient Boosting configuration comparison |
+| `feature_ablation_analysis.csv` | Feature group ablation results |
+| `permutation_feature_importance.csv` | Permutation feature importance |
+| `subgroup_performance_analysis.csv` | Validation subgroup performance |
+| `model_stability_analysis.csv` | Repeated holdout stability results |
+| `MODEL_CARD.md` | Model documentation and limitations |
+| `final_evaluation_report.md` | Earlier final model evaluation report |
 
 ## Project Structure
 
@@ -318,14 +536,19 @@ credit-risk-prediction/
 │
 ├── src/
 │   ├── data_split.py
+│   ├── three_way_data_split.py
 │   ├── feature_engineering.py
 │   ├── feature_selection.py
 │   ├── gradient_boosting.py
 │   ├── random_forest.py
 │   ├── model_comparison.py
-│   ├── model_calibration_analysis.py
-│   ├── error_analysis.py
-│   ├── shap_explainability.py
+│   ├── independent_test_evaluation.py
+│   ├── validation_threshold_selection.py
+│   ├── final_threshold_test_evaluation.py
+│   ├── probability_calibration_comparison.py
+│   ├── permutation_feature_importance.py
+│   ├── subgroup_performance_analysis.py
+│   ├── model_stability_analysis.py
 │   └── ...
 │
 ├── .gitignore
@@ -381,26 +604,50 @@ uv run python -m src.false_positive_negative_analysis
 uv run python -m src.shap_explainability
 ```
 
+Newer independent evaluation and analysis scripts include:
+
+```bash
+uv run python -m src.three_way_data_split
+uv run python -m src.independent_test_evaluation
+uv run python -m src.independent_test_classification_report
+uv run python -m src.independent_test_precision_recall
+uv run python -m src.cost_sensitive_evaluation
+uv run python -m src.validation_threshold_selection
+uv run python -m src.final_threshold_test_evaluation
+uv run python -m src.validation_probability_calibration
+uv run python -m src.probability_calibration_comparison
+uv run python -m src.gradient_boosting_hyperparameter_tuning
+uv run python -m src.feature_ablation_analysis
+uv run python -m src.permutation_feature_importance
+uv run python -m src.subgroup_performance_analysis
+uv run python -m src.model_stability_analysis
+```
+
 Individual scripts may require the dataset and dependencies to be available.
 
 ## Limitations and Future Improvements
 
 - The dataset is imbalanced, with approximately 8.07% positive cases.
-- The validation dataset was reused for several model comparisons and threshold experiments.
+- Earlier experiments reused validation data for several model comparisons and threshold experiments.
 - Selecting a threshold using the same validation data can lead to optimistic performance estimates.
-- Independent test-set evaluation is still required.
-- Probability calibration needs further improvement.
+- The newer three-way workflow provides an independent test evaluation, but further external validation is needed.
+- Probability calibration needs further evaluation before probabilities can be interpreted as real-world risk estimates.
 - SHAP analysis needs a larger and more representative sample with better categorical handling.
+- Permutation importance can be affected by correlated features.
+- Subgroup analysis is descriptive and does not establish fairness.
+- Sensitive attributes require careful legal and ethical review.
 - IQR-based outlier detection can flag legitimate binary and ordinal values.
 - The models have not been tested in a real lending environment.
+- Hypothetical cost scenarios do not represent actual lending costs.
 
 Future work:
 
-- Perform independent test-set evaluation.
-- Explore calibration techniques.
-- Investigate cost-sensitive threshold selection.
+- Evaluate the model on additional external datasets.
+- Investigate calibration on independent data.
+- Explore business-informed cost-sensitive threshold selection.
 - Experiment with XGBoost and LightGBM.
 - Improve explainability methodology.
+- Perform more comprehensive fairness evaluation.
 - Explore neural networks for credit-risk prediction.
 - Build a prediction API and user interface.
 
