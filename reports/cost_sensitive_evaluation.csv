@@ -1,0 +1,5 @@
+Scenario,FP_Cost,FN_Cost,True_Negatives,False_Positives,False_Negatives,True_Positives,Total_Cost
+Equal Cost,1,1,39848,16690,1553,3412,18243
+FN More Expensive,1,3,39848,16690,1553,3412,21349
+FN Much More Expensive,1,5,39848,16690,1553,3412,24455
+FP More Expensive,3,1,39848,16690,1553,3412,51623
