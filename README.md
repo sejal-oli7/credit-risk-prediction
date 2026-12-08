@@ -196,7 +196,7 @@ SMOTE cross-validation was attempted but discontinued because of the computation
 
 A separate three-way split was introduced to evaluate the model on an independent test dataset.
 
-The test set contains 61,503 records and was not used for the validation-based threshold selection.
+The test set contains 61,503 records. It was used only for the final evaluation of the selected Gradient Boosting and Neural Network models, not for model selection or threshold tuning.
 
 ### Test Results at Threshold 0.50
 
@@ -661,3 +661,172 @@ This project is developed for educational and research purposes. Predictions are
 
 - GitHub: [sejal-oli7](https://github.com/sejal-oli7)
 - LinkedIn: [Sejal Oli](https://www.linkedin.com/in/sejal-oli-56bab932a/)
+---
+
+## Deep Learning: Neural Network Experiments
+
+A feedforward Neural Network was developed using TensorFlow and Keras to investigate deep learning approaches for imbalanced credit-risk classification.
+
+### Neural Network Preprocessing
+
+The Neural Network preprocessing pipeline includes:
+
+- Numerical missing-value imputation using median values.
+- Numerical feature standardization using StandardScaler.
+- Categorical missing-value imputation using most frequent values.
+- One-hot encoding of categorical features.
+- Sparse feature representation before neural network training.
+- Conversion to dense float32 arrays for TensorFlow training.
+
+The preprocessing pipeline is fitted using training data only.
+
+The final processed dataset contains 254 features.
+
+### Neural Network Architectures
+
+The following architectures were compared:
+
+| Architecture | Hidden Layers | Parameters |
+|---|---|---:|
+| Small | 64, 32 | 18,433 |
+| Baseline | 128, 64 | 40,961 |
+| Deep | 256, 128, 64 | 106,497 |
+
+The experiments also investigated:
+
+- Class-weighted training.
+- Dropout regularization.
+- L2 regularization.
+- Combined Dropout and L2 regularization.
+- Different learning rates.
+- Different batch sizes.
+- Early stopping based on validation ROC-AUC.
+
+### Regularization Comparison
+
+The following results were obtained on validation data at threshold 0.50.
+
+| Configuration | ROC-AUC | Precision | Recall | F1 Score |
+|---|---:|---:|---:|---:|
+| L2 Regularization | **0.7484** | 0.1613 | 0.6694 | 0.2600 |
+| No Regularization | 0.7468 | 0.1553 | 0.6986 | 0.2542 |
+| Dropout + L2 | 0.7464 | 0.1629 | 0.6611 | **0.2614** |
+| Dropout | 0.7464 | 0.1545 | 0.7004 | 0.2531 |
+
+L2 regularization achieved the highest validation ROC-AUC among these configurations. Dropout + L2 achieved the highest F1 score at the default threshold.
+
+The differences were relatively small and should not be interpreted as proof of superior generalization.
+
+### Neural Network vs Gradient Boosting
+
+Both model families were compared on the same validation split at threshold 0.50.
+
+| Model | Accuracy | Precision | Recall | F1 Score | ROC-AUC | Average Precision |
+|---|---:|---:|---:|---:|---:|---:|
+| Gradient Boosting | 91.98% | 60.16% | 1.94% | 3.76% | **0.7591** | **0.2443** |
+| Neural Network (L2) | 69.23% | 16.13% | 66.94% | **26.00%** | 0.7484 | 0.2237 |
+
+Gradient Boosting achieved better ROC-AUC and Average Precision in this comparison, while the Neural Network identified a larger proportion of default cases at threshold 0.50.
+
+The results illustrate the effect of class imbalance and classification thresholds on model behavior.
+
+### Final Neural Network Model Selection
+
+Nine saved Neural Network candidates were evaluated using the same validation dataset.
+
+The selection criterion was:
+
+1. ROC-AUC as the primary metric.
+2. Average Precision as the secondary metric.
+
+The L2 Regularization model ranked first with validation ROC-AUC of 0.7484.
+
+Selected model:
+
+`models/neural_network_regularized_l2.keras`
+
+Architecture:
+
+`254 → 256 → 128 → 64 → 1`
+
+Regularization:
+
+- L2 strength: 0.001
+- Output activation: Sigmoid
+- Hidden-layer activation: ReLU
+- Optimizer: Adam
+
+### Final Independent Neural Network Test Evaluation
+
+The classification threshold was selected by maximizing F1 score on validation data and then frozen before test evaluation.
+
+Selected threshold: **0.654183**
+
+Final independent test results:
+
+| Metric | Test Result |
+|---|---:|
+| Accuracy | 83.93% |
+| Precision | 23.02% |
+| Recall | 42.30% |
+| F1 Score | 29.82% |
+| ROC-AUC | 75.17% |
+| Average Precision | 23.68% |
+
+Confusion matrix:
+
+| | Predicted Non-Default | Predicted Default |
+|---|---:|---:|
+| Actual Non-Default | 49,517 | 7,021 |
+| Actual Default | 2,865 | 2,100 |
+
+The model correctly identified 2,100 of the 4,965 actual default cases in the test dataset.
+
+The default-class precision of 23.02% indicates that many applicants flagged as potential defaulters did not experience recorded payment difficulties.
+
+The test results are reported using the validation-selected threshold. The independent test set was not used to tune the threshold or select the Neural Network model.
+
+### Neural Network Reports and Scripts
+
+Important implementation files:
+
+- `src/neural_network_preprocessing.py`
+- `src/neural_network_model.py`
+- `src/neural_network_training.py`
+- `src/neural_network_class_weight_training.py`
+- `src/neural_network_validation_evaluation.py`
+- `src/neural_network_threshold_tuning.py`
+- `src/neural_network_precision_recall.py`
+- `src/neural_network_architecture_comparison.py`
+- `src/neural_network_regularization.py`
+- `src/neural_network_training_configuration.py`
+- `src/neural_network_vs_gradient_boosting.py`
+- `src/neural_network_final_model_selection.py`
+- `src/neural_network_final_test_evaluation.py`
+
+Important generated reports:
+
+- `reports/neural_network_loss_curve.png`
+- `reports/neural_network_auc_curve.png`
+- `reports/neural_network_precision_recall_curve.png`
+- `reports/neural_network_architecture_comparison.csv`
+- `reports/neural_network_regularization_comparison.csv`
+- `reports/neural_network_training_configuration.csv`
+- `reports/neural_network_vs_gradient_boosting.csv`
+- `reports/neural_network_final_model_selection.csv`
+- `reports/neural_network_final_test_evaluation.csv`
+- `reports/neural_network_final_test_confusion_matrix.csv`
+- `reports/neural_network_final_test_classification_report.csv`
+
+### Deep Learning Limitations
+
+- The dataset has a substantial class imbalance.
+- Neural Network accuracy can be misleading without examining minority-class performance.
+- The selected model still misses a substantial number of actual default cases.
+- Many non-default applicants are incorrectly classified as potential defaulters.
+- Threshold selection depends on the evaluation objective.
+- The results are based on one dataset and one predefined split.
+- Further external validation and fairness analysis are required.
+- The model has not been evaluated in a real lending environment.
+
+The Neural Network is an experimental research model and is not approved for real-world lending decisions.

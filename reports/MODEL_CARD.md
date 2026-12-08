@@ -88,8 +88,7 @@ The dataset was divided using stratified sampling:
 
 Validation data was used for model comparison, threshold selection, and experiments.
 
-The independent test set was used for final evaluation. It should not be reused for further model selection or tuning.
-
+The same independent test split was used only for the final evaluation of the selected Gradient Boosting and Neural Network models. It was not used for model selection or threshold tuning and should not be reused for further experimentation.
 ## 7. Final Test Results
 
 The final threshold evaluation used a decision threshold of 0.65, selected using validation data.
@@ -184,3 +183,162 @@ This project demonstrates an end-to-end credit risk machine learning workflow, f
 Although the model achieves a test ROC-AUC of 0.7651, its default-class precision and recall demonstrate that further improvements and independent validation are necessary before any practical application.
 
 **Project status:** Educational ML portfolio project — not production-ready.
+---
+
+# Additional Model Card: Neural Network
+
+## 13. Neural Network Model Overview
+
+A feedforward Neural Network was developed as an additional deep learning experiment for Home Credit Default Risk Prediction.
+
+| Field | Description |
+|---|---|
+| Model Name | L2 Regularization Neural Network |
+| Model Type | Feedforward Neural Network |
+| Learning Task | Binary Classification |
+| Framework | TensorFlow and Keras |
+| Input Features | 254 |
+| Hidden Layers | 256, 128, 64 |
+| Output Layer | 1 neuron with Sigmoid activation |
+| Trainable Parameters | 106,497 |
+| Regularization | L2 |
+| L2 Strength | 0.001 |
+| Optimizer | Adam |
+| Loss Function | Binary Cross-Entropy |
+| Model Status | Experimental / Research Portfolio Project |
+
+Saved model:
+
+`models/neural_network_regularized_l2.keras`
+
+## 14. Neural Network Training
+
+The Neural Network experiments investigated:
+
+- Baseline Neural Network training.
+- Class-weighted training.
+- Different network architectures.
+- Dropout regularization.
+- L2 regularization.
+- Combined Dropout and L2 regularization.
+- Learning rate experiments.
+- Batch size experiments.
+- Early stopping based on validation ROC-AUC.
+
+Class weights were calculated using training labels to address the imbalanced target distribution.
+
+The final selected model uses the deep architecture with L2 regularization.
+
+## 15. Neural Network Model Selection
+
+Nine candidate models were compared using the same validation dataset.
+
+The primary selection metric was ROC-AUC, with Average Precision as a secondary comparison metric.
+
+| Metric | Selected Model |
+|---|---:|
+| Validation ROC-AUC | 0.7484 |
+| Validation Average Precision | 0.2237 |
+| Validation F1 at threshold 0.50 | 0.2600 |
+| Parameters | 106,497 |
+
+The L2 Regularization model ranked first by validation ROC-AUC.
+
+This selection does not mean that the model achieved the best result for every classification metric.
+
+## 16. Neural Network Threshold Selection
+
+The classification threshold was selected using validation probabilities by maximizing the F1 score.
+
+| Property | Result |
+|---|---:|
+| Selected threshold | 0.654183 |
+| Validation precision | 0.2357 |
+| Validation recall | 0.4333 |
+| Validation F1 Score | 0.3053 |
+
+The selected threshold was frozen before evaluating the independent test dataset.
+
+## 17. Neural Network Independent Test Results
+
+The final Neural Network was evaluated on the independent test dataset containing 61,503 records.
+
+| Metric | Test Result |
+|---|---:|
+| Accuracy | 0.8393 |
+| Precision | 0.2302 |
+| Recall | 0.4230 |
+| F1 Score | 0.2982 |
+| ROC-AUC | 0.7517 |
+| Average Precision | 0.2368 |
+| Classification Threshold | 0.654183 |
+
+### Neural Network Confusion Matrix
+
+| | Predicted Non-Default | Predicted Default |
+|---|---:|---:|
+| Actual Non-Default | 49,517 | 7,021 |
+| Actual Default | 2,865 | 2,100 |
+
+The model correctly identified 2,100 actual default cases and missed 2,865 actual default cases.
+
+Default-class precision was 0.2302, meaning that a substantial proportion of applicants flagged as potential defaulters were not actual defaulters in the test data.
+
+The results demonstrate a trade-off between identifying default cases and incorrectly flagging non-default cases.
+
+## 18. Gradient Boosting and Neural Network Comparison
+
+The validation comparison at threshold 0.50 showed:
+
+| Model | ROC-AUC | Average Precision | Recall | F1 Score |
+|---|---:|---:|---:|---:|
+| Gradient Boosting | 0.7591 | 0.2443 | 0.0194 | 0.0376 |
+| Neural Network (L2) | 0.7484 | 0.2237 | 0.6694 | 0.2600 |
+
+Gradient Boosting achieved higher ROC-AUC and Average Precision in this validation comparison.
+
+The Neural Network achieved higher recall and F1 score at threshold 0.50.
+
+These results should be interpreted alongside class imbalance and threshold-dependent classification behavior.
+
+## 19. Neural Network Limitations
+
+- The dataset contains approximately 8.07% positive cases.
+- The model has limited default-class precision.
+- A substantial number of actual default cases remain undetected.
+- False-positive predictions may affect applicants who would not experience recorded payment difficulties.
+- Threshold selection involves trade-offs between precision and recall.
+- The model has not undergone external validation.
+- Validation performance may not represent future lending populations.
+- Sensitive features and correlated proxy variables require fairness and legal review.
+- Neural Network predictions should not be interpreted as causal explanations.
+- The model is not suitable for automated lending decisions.
+
+## 20. Neural Network Intended Use and Ethical Considerations
+
+The Neural Network is intended for:
+
+- Educational demonstrations of deep learning.
+- Research into imbalanced binary classification.
+- Comparing neural networks with traditional machine learning models.
+- Studying regularization and architecture choices.
+- Exploring classification threshold trade-offs.
+
+It is not intended for:
+
+- Automated loan approval or rejection.
+- Sole-basis creditworthiness assessment.
+- Real-world financial decision-making.
+- Production deployment without additional validation and governance.
+
+Any practical application would require independent validation, fairness assessment, privacy safeguards, regulatory review, human oversight, and continuous monitoring.
+
+## 21. Neural Network Conclusion
+
+The L2 Regularization Neural Network achieved a test ROC-AUC of 0.7517 and an F1 score of 0.2982 at the validation-selected threshold of 0.654183.
+
+The model identified 42.30% of actual default cases, with default-class precision of 23.02%.
+
+These results demonstrate that a Neural Network can learn useful patterns from the dataset, but false positives and missed default cases remain significant limitations.
+
+**Model status:** Experimental deep learning research — not production-ready.
