@@ -1,0 +1,2 @@
+Model,Model Path,Threshold,Validation F1 at Selected Threshold,Test Accuracy,Test Precision,Test Recall,Test F1 Score,Test ROC AUC,Test Average Precision,True Negatives,False Positives,False Negatives,True Positives
+L2 Regularization Neural Network,models/neural_network_regularized_l2.keras,0.6541829109191895,0.30527716181689174,0.8392598735021056,0.23023791250959325,0.4229607250755287,0.29816839415022006,0.7516528038410442,0.23681742244021442,49517,7021,2865,2100
