@@ -21,7 +21,6 @@ def main():
 
     print("Loading and preprocessing data...")
 
-    # Receive all seven values returned by preprocessing.
     (
         preprocessor,
         X_train,
@@ -34,7 +33,6 @@ def main():
 
     print("\nConverting training and validation data to dense arrays...")
 
-    # Convert sparse matrices to dense float32 arrays for Keras.
     X_train = X_train.toarray().astype(np.float32, copy=False)
     X_val = X_val.toarray().astype(np.float32, copy=False)
 
@@ -50,7 +48,6 @@ def main():
         input_features=X_train.shape[1]
     )
 
-    # Stop training if validation AUC does not improve.
     early_stopping = keras.callbacks.EarlyStopping(
         monitor="val_auc",
         mode="max",
@@ -85,14 +82,15 @@ def main():
     for metric, values in history.history.items():
         print(f"{metric}: {values[-1]:.4f}")
 
-    # Save the trained neural network.
     os.makedirs("models", exist_ok=True)
 
     model.save("models/neural_network_baseline.keras")
 
     print("\nModel saved to models/neural_network_baseline.keras")
-
     print("\nBaseline neural network training completed!")
+
+    # Return training history for visualization and analysis.
+    return history
 
 
 if __name__ == "__main__":
