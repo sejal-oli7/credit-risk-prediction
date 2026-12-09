@@ -1,0 +1,7 @@
+Demographic,Group,Method,Applicant_Count,Actual_Default_Count,Actual_Default_Rate,Mean_Predicted_Probability,Absolute_Overall_Calibration_Gap,Brier_Score,Expected_Calibration_Error
+Gender,F,Original,16173,1155,0.07141532,0.37626919,0.30485387,0.17349516,0.30485387
+Gender,F,Platt_Scaling,16173,1155,0.07141532,0.07134944,0.00006589,0.06145313,0.00954392
+Gender,F,Isotonic_Regression,16173,1155,0.07141532,0.07123887,0.00017645,0.06133415,0.00688926
+Gender,M,Original,8427,831,0.09861161,0.45964059,0.36102898,0.23027255,0.36102898
+Gender,M,Platt_Scaling,8427,831,0.09861161,0.09951616,0.00090456,0.08155899,0.00918598
+Gender,M,Isotonic_Regression,8427,831,0.09861161,0.09992790,0.00131629,0.08149956,0.00692259
