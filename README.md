@@ -935,6 +935,42 @@ Generated reports:
 - `reports/neural_network_calibration_stability.csv`
 - `reports/neural_network_calibration_stability_summary.csv`
 
+#### Calibration Stability Visualizations
+
+Three visualizations were generated to examine calibration performance across five stratified random splits (random states 42–46).
+
+**Brier Score Stability**
+
+![Brier Score Stability](reports/figures/neural_network_calibration_brier_stability.png)
+
+**Expected Calibration Error Stability**
+
+![ECE Stability](reports/figures/neural_network_calibration_ece_stability.png)
+
+**Platt Scaling vs Isotonic Regression**
+
+![Calibration Stability Comparison](reports/figures/neural_network_calibration_stability_comparison.png)
+
+#### Visualization Findings
+
+- Both calibration methods maintained relatively stable Brier Scores across the five splits.
+- Isotonic Regression achieved slightly lower Brier Scores on average.
+- Isotonic Regression consistently produced lower ECE than Platt Scaling in these five experiments.
+- Platt Scaling showed slightly lower variation in Brier Score and ECE across the tested splits.
+- The original model's calibration errors remained substantially higher than those of the calibrated models.
+
+These visualizations provide descriptive comparisons only. They do not establish statistical significance or guarantee performance on unseen external datasets.
+
+Implementation:
+
+- `src/neural_network_calibration_stability_visualization.py`
+
+Generated figures:
+
+- `reports/figures/neural_network_calibration_brier_stability.png`
+- `reports/figures/neural_network_calibration_ece_stability.png`
+- `reports/figures/neural_network_calibration_stability_comparison.png`
+
 
 ### Deep Learning Limitations
 
