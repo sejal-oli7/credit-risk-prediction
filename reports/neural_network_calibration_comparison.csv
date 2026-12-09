@@ -1,0 +1,4 @@
+Method,Evaluation_Applicants,Actual_Default_Rate,Mean_Predicted_Probability,Brier_Score,Log_Loss,Expected_Calibration_Error
+Isotonic_Regression,24601,0.08072843,0.08106524,0.06823935,0.24890176,0.00500824
+Platt_Scaling,24601,0.08072843,0.08099690,0.06833793,0.24828310,0.00663152
+Original,24601,0.08072843,0.40482619,0.19294163,0.56599148,0.32409776
