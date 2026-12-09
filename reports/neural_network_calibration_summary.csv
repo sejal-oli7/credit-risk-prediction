@@ -1,0 +1,2 @@
+Validation_Applicants,Actual_Default_Rate,Mean_Predicted_Probability,Overall_Probability_Gap,Brier_Score,Log_Loss,Expected_Calibration_Error,Maximum_Calibration_Error,Number_of_Bins
+49202,0.08072843,0.40425017,0.32352174,0.19315539,0.56646407,0.32352174,0.50987456,10
