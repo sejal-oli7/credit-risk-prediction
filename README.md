@@ -891,6 +891,50 @@ Important generated reports:
 - `reports/neural_network_calibration_bootstrap_ci.csv`
 - `reports/neural_network_paired_calibration_bootstrap.csv`
 
+### Neural Network Calibration Stability Analysis
+
+Calibration stability was evaluated across five stratified random splits using random states 42, 43, 44, 45, and 46.
+
+Each split used:
+- 50% calibration-fit subset.
+- 50% calibration-evaluation subset.
+- Platt Scaling and Isotonic Regression fitted independently.
+- Brier Score and Expected Calibration Error (ECE) for evaluation.
+
+#### Five-Split Stability Results
+
+| Method | Mean Brier Score | Brier Std | Mean ECE | ECE Std |
+|---|---:|---:|---:|---:|
+| Original | 0.193402 | 0.001092 | 0.323913 | 0.001240 |
+| Platt Scaling | 0.068593 | 0.000292 | 0.005920 | 0.000339 |
+| Isotonic Regression | 0.068565 | 0.000325 | 0.002740 | 0.000983 |
+
+#### Findings
+
+- Both calibration methods substantially improved probability calibration compared with the original predictions.
+- Isotonic Regression achieved a slightly lower mean Brier Score.
+- Isotonic Regression achieved a lower mean ECE.
+- Platt Scaling showed lower standard deviation for both metrics across these five splits.
+- These results suggest both methods are reasonably consistent across the tested splits, with different strengths.
+
+These are descriptive results, not a statistical significance test. The five splits reuse the same validation population and should not be considered five independent datasets.
+
+#### Limitations
+
+- The analysis uses existing validation predictions rather than an independent external dataset.
+- Calibration models are refitted for each split.
+- The independent test dataset was not accessed.
+- Results may vary with different random splits and binning choices for ECE.
+
+Implementation:
+
+- `src/neural_network_calibration_stability.py`
+
+Generated reports:
+
+- `reports/neural_network_calibration_stability.csv`
+- `reports/neural_network_calibration_stability_summary.csv`
+
 
 ### Deep Learning Limitations
 
