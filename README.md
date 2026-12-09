@@ -818,6 +818,80 @@ Important generated reports:
 - `reports/neural_network_final_test_confusion_matrix.csv`
 - `reports/neural_network_final_test_classification_report.csv`
 
+### Neural Network Probability Calibration
+
+Probability calibration was evaluated using the existing validation predictions from the selected regularized Neural Network.
+
+Two calibration methods were compared:
+
+- Platt Scaling
+- Isotonic Regression
+
+The original validation predictions were divided into two stratified subsets using `random_state=42`:
+
+- Calibration-fit subset: 24,601 applicants.
+- Calibration-evaluation subset: 24,601 applicants.
+
+Both calibration methods were fitted on the calibration-fit subset and evaluated on the separate calibration-evaluation subset.
+
+#### Calibration Method Comparison
+
+| Method | Brier Score | Log Loss | ECE |
+|---|---:|---:|---:|
+| Original | 0.192942 | 0.565991 | 0.324098 |
+| Platt Scaling | 0.068338 | 0.248283 | 0.005990 |
+| Isotonic Regression | 0.068239 | 0.248902 | 0.002273 |
+
+Lower values indicate better probability calibration for all three metrics.
+
+Both calibration methods substantially improved probability accuracy compared with the original model predictions.
+
+#### Paired Bootstrap Comparison
+
+A paired bootstrap analysis with 1,000 iterations was performed to compare Platt Scaling and Isotonic Regression.
+
+The same bootstrap applicant indices were used for both methods in every iteration.
+
+The difference was defined as:
+
+`Platt Scaling - Isotonic Regression`
+
+| Metric | Difference | 95% CI Lower | 95% CI Upper |
+|---|---:|---:|---:|
+| Brier Score | 0.000099 | -0.000010 | 0.000207 |
+| ECE | 0.003717 | -0.000399 | 0.004568 |
+
+Both confidence intervals include zero. Therefore, this analysis does not establish a statistically significant difference between the two calibration methods at the 5% significance level.
+
+Isotonic Regression achieved lower point estimates for both metrics, but its superiority over Platt Scaling is not established by this paired bootstrap comparison.
+
+#### Calibration Analysis Limitations
+
+- Calibration was evaluated on a held-out portion of the existing validation predictions, not an untouched external dataset.
+- Bootstrap intervals estimate uncertainty conditional on the fitted calibration models and evaluation subset.
+- The calibration models were not refitted during bootstrap resampling.
+- ECE depends on the binning strategy.
+- Calibration improves probability reliability but does not necessarily improve model discrimination.
+- The independent test dataset was not accessed during these calibration experiments.
+
+Important implementation files:
+
+- `src/neural_network_probability_calibration.py`
+- `src/neural_network_calibration_comparison.py`
+- `src/neural_network_calibrated_subgroup_evaluation.py`
+- `src/neural_network_calibration_bootstrap_confidence_intervals.py`
+- `src/neural_network_paired_calibration_bootstrap.py`
+
+Important generated reports:
+
+- `reports/neural_network_calibration_summary.csv`
+- `reports/neural_network_calibration_comparison.csv`
+- `reports/neural_network_calibrated_gender_evaluation.csv`
+- `reports/neural_network_calibrated_age_evaluation.csv`
+- `reports/neural_network_calibration_bootstrap_ci.csv`
+- `reports/neural_network_paired_calibration_bootstrap.csv`
+
+
 ### Deep Learning Limitations
 
 - The dataset has a substantial class imbalance.
