@@ -1267,6 +1267,67 @@ The largest remaining changes were concentrated in age-based Equal Opportunity D
 This experiment provides an empirical assessment of bootstrap sensitivity and highlights the importance of subgroup-specific uncertainty analysis.
 
 **Research limitation:** This analysis uses validation data only, one fixed bootstrap seed, and a maximum of 1,000 iterations. It does not establish convergence across independent random seeds or provide evidence of fairness on unseen test data.
+### Neural Network Fairness Bootstrap Sample-Size Analysis
+
+An additional bootstrap experiment was conducted to investigate how the sample size of individual bootstrap replicates affects the precision of demographic fairness confidence intervals.
+
+**Experimental configuration:**
+- Bootstrap iterations: `1,000` per configuration
+- Bootstrap sample fractions: `25%`, `50%`, `75%`, and `100%`
+- Confidence level: `95%`
+- Bootstrap random seed: `42`
+- Sampling strategy: Stratified sampling with replacement within each demographic group
+- Classification threshold: `0.654183`
+- Demographic analyses: Gender and age
+- Fairness metrics: Demographic Parity Difference, Equal Opportunity Difference, False Positive Rate Difference, and Equalized Odds Difference
+- Evaluation data: Validation set only
+
+The original validation population contained 49,202 applicants. Gender analysis excluded the single unknown-gender record, resulting in 49,201 applicants. Age analysis included all 49,202 applicants.
+
+**Generated reports:**
+- `reports/neural_network_fairness_bootstrap_sample_size.csv`
+
+**Generated visualizations:**
+- `reports/figures/neural_network_gender_bootstrap_sample_size.png`
+- `reports/figures/neural_network_age_bootstrap_sample_size.png`
+
+The experiment evaluated eight configurations across two demographic analyses and four fairness metrics, producing 32 confidence interval records. All 1,000 bootstrap iterations were valid for every configuration.
+
+**Confidence interval width comparison:**
+
+Gender fairness:
+
+| Metric | 25% | 50% | 75% | 100% |
+|---|---:|---:|---:|---:|
+| Demographic Parity Difference | 0.028226 | 0.018974 | 0.017056 | 0.013986 |
+| Equal Opportunity Difference | 0.126870 | 0.086881 | 0.078884 | 0.064906 |
+| False Positive Rate Difference | 0.027281 | 0.019426 | 0.017207 | 0.013676 |
+| Equalized Odds Difference | 0.108008 | 0.081441 | 0.077374 | 0.064825 |
+
+Age fairness:
+
+| Metric | 25% | 50% | 75% | 100% |
+|---|---:|---:|---:|---:|
+| Demographic Parity Difference | 0.084205 | 0.064456 | 0.051868 | 0.044047 |
+| Equal Opportunity Difference | 0.304751 | 0.224621 | 0.182656 | 0.149722 |
+| False Positive Rate Difference | 0.088966 | 0.065804 | 0.055217 | 0.045310 |
+| Equalized Odds Difference | 0.304751 | 0.224621 | 0.182656 | 0.149722 |
+
+**Key findings:**
+
+- All eight fairness metrics exhibited strictly decreasing confidence interval widths as bootstrap replicate sample size increased from 25% to 100%.
+- Gender-based confidence intervals were consistently narrower than age-based confidence intervals.
+- Age-based Equal Opportunity Difference had the widest confidence intervals across all sample-size configurations.
+- Age-based Equal Opportunity Difference confidence interval width decreased from `0.304751` at 25% to `0.149722` at 100%, representing an approximately `50.9%` reduction.
+- Point estimates remained unchanged across sample-size configurations because they were calculated using the original validation population.
+
+**Interpretation:**
+
+Increasing the number of observations in each bootstrap replicate improved the precision of the estimated fairness confidence intervals in this experiment. The findings also demonstrate that uncertainty varies considerably across demographic groups and fairness metrics.
+
+This experiment evaluates statistical uncertainty, not changes in model fairness or predictive performance.
+
+**Research limitations:** The experiment uses one fixed random seed, 1,000 bootstrap iterations per configuration, and validation data only. The results do not establish generalization to unseen test data or guarantee that the observed sample-size relationship holds for other datasets and models.
 ### Deep Learning Limitations
 
 - The dataset has a substantial class imbalance.
