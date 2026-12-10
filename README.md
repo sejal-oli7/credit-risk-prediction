@@ -1371,6 +1371,44 @@ Compared bootstrap confidence intervals for demographic fairness gaps between Ge
 - `reports/neural_network_fairness_ci_comparison.csv`
 - `src/neural_network_fairness_ci_comparison.py`
 
+### Fairness Metric Threshold Sensitivity Analysis
+
+Evaluated how demographic fairness metrics change across seven classification thresholds using validation-set bootstrap results.
+
+**Configuration:**
+- Thresholds: 0.30, 0.40, 0.50, 0.60, 0.654183, 0.70, 0.80
+- Demographic groups: Gender and Age
+- Fairness metrics: Demographic Parity, Equal Opportunity, False Positive Rate, Equalized Odds
+- Confidence level: 95%
+- Bootstrap iterations: 1,000 per threshold and demographic group
+- Data source: Existing validation-only threshold-wise bootstrap report
+
+**Key Findings:**
+- All eight group-metric combinations exhibited non-monotonic behavior.
+- Age Demographic Parity had a gap range of 0.540741.
+- Age Equal Opportunity had a gap range of 0.545966.
+- Age False Positive Rate had a gap range of 0.538544.
+- Gender fairness metric ranges were considerably smaller.
+- Age False Positive Rate had a strong negative threshold-gap Pearson correlation of -0.9313.
+- Gender Equal Opportunity had a weak negative correlation of -0.1808.
+- All eight metrics reached their minimum observed gaps at threshold 0.80.
+
+**Methodology:**
+- Calculated minimum and maximum fairness gaps and their corresponding thresholds.
+- Measured fairness gap ranges and percentage changes between the first and last thresholds.
+- Calculated linear trend slopes and Pearson correlations.
+- Summarized the widths of existing 95% bootstrap confidence intervals.
+
+**Limitations:**
+- Correlation and linear slope describe overall association, not causation.
+- Non-monotonic behavior means a single linear trend does not fully describe threshold sensitivity.
+- A lower fairness gap alone does not establish a better classification threshold.
+- Results are limited to the tested validation thresholds and demographic group definitions.
+
+**Output:**
+- `reports/neural_network_fairness_metric_sensitivity.csv`
+- `src/neural_network_fairness_metric_sensitivity.py`
+
 
 **Experimental configuration:**
 - Bootstrap iterations: `1,000` per demographic group
