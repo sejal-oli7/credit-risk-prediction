@@ -1210,6 +1210,63 @@ Mean confidence interval widths across the five random seeds:
 - `reports/neural_network_fairness_seed_stability_summary.csv`
 
 The seed-specific report contains confidence interval estimates for every combination of demographic group, threshold, fairness metric, and random seed. The summary report aggregates confidence interval bounds and widths across the five seeds.
+### Neural Network Fairness Bootstrap Convergence Analysis
+
+To investigate the sensitivity of fairness confidence intervals to the number of bootstrap iterations, a cumulative bootstrap convergence analysis was performed using validation predictions.
+
+**Experimental configuration:**
+- Bootstrap random seed: `42`
+- Confidence level: `95%`
+- Bootstrap checkpoints: `100`, `250`, `500`, `750`, and `1,000`
+- Sampling strategy: Cumulative bootstrap samples, reusing earlier samples at subsequent checkpoints
+- Classification thresholds: `0.30`, `0.40`, `0.50`, `0.60`, `0.654183`, `0.70`, and `0.80`
+- Demographic groups: Gender and age
+- Fairness metrics: Demographic Parity Difference, Equal Opportunity Difference, False Positive Rate Difference, and Equalized Odds Difference
+- Evaluation data: Validation set only
+
+**Generated reports:**
+- `reports/neural_network_fairness_bootstrap_convergence.csv`
+- `reports/neural_network_fairness_bootstrap_convergence_summary.csv`
+
+The convergence report contains 280 confidence interval records covering both demographic analyses, all seven thresholds, four fairness metrics, and five bootstrap checkpoints. All 1,000 bootstrap samples were valid for both demographic analyses.
+
+**Convergence observations:**
+
+At the selected threshold of `0.654183`, the confidence interval widths changed across checkpoints:
+
+| Demographic group | Metric | 100 iterations | 250 iterations | 500 iterations | 750 iterations | 1,000 iterations |
+|---|---|---:|---:|---:|---:|---:|
+| Gender | Demographic Parity Difference | 0.013488 | 0.013631 | 0.013543 | 0.014111 | 0.014041 |
+| Gender | Equal Opportunity Difference | 0.063419 | 0.059399 | 0.063589 | 0.062904 | 0.062574 |
+| Gender | False Positive Rate Difference | 0.014152 | 0.013571 | 0.013709 | 0.014141 | 0.014020 |
+| Gender | Equalized Odds Difference | 0.060867 | 0.059399 | 0.062720 | 0.062518 | 0.062522 |
+| Age | Demographic Parity Difference | 0.037579 | 0.043725 | 0.044059 | 0.045512 | 0.045121 |
+| Age | Equal Opportunity Difference | 0.149570 | 0.146580 | 0.144513 | 0.147466 | 0.151637 |
+| Age | False Positive Rate Difference | 0.040757 | 0.043164 | 0.044226 | 0.045332 | 0.044820 |
+| Age | Equalized Odds Difference | 0.149570 | 0.146580 | 0.144513 | 0.147466 | 0.151637 |
+
+The maximum absolute changes in confidence interval width between consecutive checkpoints, across all thresholds and metrics, were:
+
+| Checkpoint transition | Maximum absolute CI-width change |
+|---|---:|
+| 100 to 250 | 0.054400 |
+| 250 to 500 | 0.014727 |
+| 500 to 750 | 0.005451 |
+| 750 to 1,000 | 0.020446 |
+
+The largest remaining changes were concentrated in age-based Equal Opportunity Difference. At threshold `0.30`, its confidence interval width changed by `0.020446` between 750 and 1,000 iterations.
+
+**Interpretation:**
+
+- Gender-based confidence intervals generally exhibited smaller widths and smaller checkpoint-to-checkpoint changes than age-based intervals.
+- Age-based Equal Opportunity Difference showed greater bootstrap variability, particularly at lower and intermediate classification thresholds.
+- Confidence interval widths did not decrease monotonically as bootstrap iterations increased. This is expected because empirical percentile estimates fluctuate with finite bootstrap samples.
+- Although some intervals showed relatively small changes, the analysis does not establish definitive convergence at 1,000 iterations.
+- Using a fixed random seed and cumulative samples makes checkpoint comparisons reproducible and ensures that earlier bootstrap samples are retained at later checkpoints.
+
+This experiment provides an empirical assessment of bootstrap sensitivity and highlights the importance of subgroup-specific uncertainty analysis.
+
+**Research limitation:** This analysis uses validation data only, one fixed bootstrap seed, and a maximum of 1,000 iterations. It does not establish convergence across independent random seeds or provide evidence of fairness on unseen test data.
 ### Deep Learning Limitations
 
 - The dataset has a substantial class imbalance.
