@@ -1021,6 +1021,36 @@ Generated report:
 
 - `reports/neural_network_fairness_bootstrap_ci.csv`
 
+#### Fairness Bootstrap Confidence Interval Visualizations
+
+Two horizontal error-bar visualizations were generated to compare fairness metric point estimates and their 95% bootstrap confidence intervals across gender and age groups.
+
+**Gender Fairness — 95% Bootstrap Confidence Intervals**
+
+![Gender Fairness Bootstrap Confidence Intervals](reports/figures/neural_network_gender_fairness_bootstrap_ci.png)
+
+**Age Fairness — 95% Bootstrap Confidence Intervals**
+
+![Age Fairness Bootstrap Confidence Intervals](reports/figures/neural_network_age_fairness_bootstrap_ci.png)
+
+The visualizations show:
+
+- Point estimates for four fairness metrics.
+- Lower and upper 95% bootstrap confidence interval boundaries.
+- A zero-difference reference line.
+- Differences in the magnitude and uncertainty of gender and age subgroup fairness gaps.
+
+These figures are descriptive summaries of validation-set bootstrap estimates. They do not establish causality or independently determine whether a model is fair.
+
+Implementation:
+
+- `src/neural_network_fairness_bootstrap_visualization.py`
+
+Generated figures:
+
+- `reports/figures/neural_network_gender_fairness_bootstrap_ci.png`
+- `reports/figures/neural_network_age_fairness_bootstrap_ci.png`
+
 ### Deep Learning Limitations
 
 - The dataset has a substantial class imbalance.
