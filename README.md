@@ -1332,6 +1332,46 @@ This experiment evaluates statistical uncertainty, not changes in model fairness
 
 A bootstrap distribution analysis was conducted to examine the variability and shape of demographic fairness gap estimates.
 
+### Fairness Confidence Interval Comparison
+
+Compared bootstrap confidence intervals for demographic fairness gaps between Gender and Age groups using validation data.
+
+**Configuration:**
+- Classification threshold: 0.654183
+- Bootstrap iterations: 1,000 per demographic group
+- Confidence level: 95%
+- Bootstrap method: Independent group-wise bootstrap resampling
+- Random state: 42
+- Metrics: Demographic Parity, Equal Opportunity, False Positive Rate, and Equalized Odds
+
+**Results:**
+
+| Fairness Metric | Gender Gap | Age Gap | Age − Gender | 95% Difference CI |
+|---|---:|---:|---:|---:|
+| Demographic Parity | 0.107669 | 0.355530 | 0.247862 | [0.224892, 0.271465] |
+| Equal Opportunity | 0.135655 | 0.629456 | 0.493801 | [0.401855, 0.573364] |
+| False Positive Rate | 0.095149 | 0.316911 | 0.221762 | [0.197668, 0.244629] |
+| Equalized Odds | 0.135655 | 0.629456 | 0.493801 | [0.401855, 0.573364] |
+
+**Key Findings:**
+- None of the four Gender and Age confidence interval pairs overlap.
+- All four bootstrap difference confidence intervals exclude zero.
+- The bootstrap proportion of Age gaps exceeding Gender gaps was 1.000 across all four metrics.
+- Age-related fairness gaps were consistently larger than Gender-related gaps in this validation analysis.
+- Equal Opportunity and Equalized Odds produced identical point-estimate differences because the TPR gap dominated the Equalized Odds calculation.
+
+**Methodological Notes:**
+- Difference intervals were calculated from independently generated bootstrap samples for Age and Gender.
+- Bootstrap iteration indices do not represent paired applicant observations.
+- Bootstrap proportions are descriptive and should not be interpreted as hypothesis-test p-values.
+- Confidence interval overlap is descriptive; the bootstrap difference interval provides the more direct comparison.
+- These results do not establish causality or prove discrimination.
+
+**Output:**
+- `reports/neural_network_fairness_ci_comparison.csv`
+- `src/neural_network_fairness_ci_comparison.py`
+
+
 **Experimental configuration:**
 - Bootstrap iterations: `1,000` per demographic group
 - Total bootstrap samples: `2,000`
