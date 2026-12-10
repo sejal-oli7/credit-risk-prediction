@@ -1150,6 +1150,66 @@ Each figure contains four panels showing fairness point estimates and their 95% 
 - `src/neural_network_fairness_threshold_bootstrap_visualization.py`
 
 These visualizations use validation predictions only and complement the threshold-wise bootstrap confidence interval CSV report.
+#### Fairness Bootstrap Random Seed Stability
+
+A bootstrap random seed stability experiment was conducted to evaluate how the random number generator affects fairness confidence interval estimates.
+
+The experiment uses the same validation predictions, demographic subgroups, fairness metrics, and classification thresholds while varying only the bootstrap random seed.
+
+**Experimental configuration:**
+
+- Random seeds: 42, 21, 100, 2026, and 7.
+- Bootstrap iterations: 1,000 per seed and demographic analysis.
+- Total iterations: 5,000 per demographic analysis.
+- Demographic analyses: Gender and age.
+- Classification thresholds: 0.30, 0.40, 0.50, 0.60, 0.654183, 0.70, and 0.80.
+- Confidence level: 95%.
+- Confidence interval method: Percentile bootstrap.
+- Resampling: Independently within each demographic subgroup while preserving observed subgroup sample sizes.
+- Data source: Validation predictions only.
+- Independent test dataset: Not used.
+
+#### Results at the Selected Threshold
+
+The selected validation threshold was 0.654183.
+
+Mean confidence interval widths across the five random seeds:
+
+| Fairness Metric | Gender Mean CI Width | Age Mean CI Width |
+|---|---:|---:|
+| Demographic Parity Difference | 0.014369 | 0.043617 |
+| Equal Opportunity Difference | 0.061181 | 0.154887 |
+| False Positive Rate Difference | 0.013993 | 0.045633 |
+| Equalized Odds Difference | 0.061119 | 0.154887 |
+
+#### Seed Stability Findings
+
+- All five random seeds completed successfully.
+- All 1,000 bootstrap iterations were valid for every seed and demographic analysis.
+- The experiment generated 280 seed-specific confidence interval records and 56 aggregated stability summaries.
+- Point estimates remained identical across all five seeds, with a maximum standard deviation of 0.000000.
+- The maximum standard deviation of confidence interval widths was 0.001428 for gender and 0.007880 for age.
+- Age-group confidence intervals generally had greater widths than gender-group confidence intervals.
+- The results indicate that the estimated fairness point disparities are unchanged by bootstrap random seed selection, while confidence interval boundaries exhibit small Monte Carlo variation.
+
+#### Limitations
+
+- The experiment measures Monte Carlo sensitivity of bootstrap confidence intervals to random seed selection, not model-training instability.
+- The intervals are conditional on the trained model, observed validation population, and demographic subgroup sizes.
+- Five random seeds provide a limited assessment of random seed sensitivity.
+- Bootstrap confidence intervals do not capture uncertainty arising from model retraining or changes in the underlying population.
+- The analysis uses validation predictions only and does not access the independent test dataset.
+
+**Implementation:**
+
+- `src/neural_network_fairness_seed_stability.py`
+
+**Generated reports:**
+
+- `reports/neural_network_fairness_seed_stability.csv`
+- `reports/neural_network_fairness_seed_stability_summary.csv`
+
+The seed-specific report contains confidence interval estimates for every combination of demographic group, threshold, fairness metric, and random seed. The summary report aggregates confidence interval bounds and widths across the five seeds.
 ### Deep Learning Limitations
 
 - The dataset has a substantial class imbalance.
