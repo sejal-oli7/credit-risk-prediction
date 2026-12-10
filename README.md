@@ -1328,6 +1328,56 @@ Increasing the number of observations in each bootstrap replicate improved the p
 This experiment evaluates statistical uncertainty, not changes in model fairness or predictive performance.
 
 **Research limitations:** The experiment uses one fixed random seed, 1,000 bootstrap iterations per configuration, and validation data only. The results do not establish generalization to unseen test data or guarantee that the observed sample-size relationship holds for other datasets and models.
+### Neural Network Fairness Bootstrap Distribution Analysis
+
+A bootstrap distribution analysis was conducted to examine the variability and shape of demographic fairness gap estimates.
+
+**Experimental configuration:**
+- Bootstrap iterations: `1,000` per demographic group
+- Total bootstrap samples: `2,000`
+- Confidence level: `95%`
+- Random seed: `42`
+- Classification threshold: `0.654183`
+- Demographic analyses: Gender and Age
+- Sampling strategy: Independent sampling with replacement within each demographic group
+- Evaluation data: Validation set only
+
+**Generated reports:**
+- `reports/neural_network_fairness_bootstrap_distribution.csv`
+- `reports/neural_network_fairness_bootstrap_distribution_samples.csv`
+
+**Generated visualizations:**
+- `reports/figures/neural_network_gender_bootstrap_distributions.png`
+- `reports/figures/neural_network_age_bootstrap_distributions.png`
+
+The individual bootstrap dataset contains 2,000 records and six columns, including demographic type, iteration number, and four fairness metrics. Validation confirmed zero missing values and zero duplicate rows.
+
+**Distribution summary:**
+
+| Demographic | Metric | Bootstrap Mean | Standard Deviation | Skewness |
+|---|---|---:|---:|---:|
+| Gender | Demographic Parity | 0.1077 | 0.0036 | 0.0830 |
+| Gender | Equal Opportunity | 0.1355 | 0.0155 | 0.0611 |
+| Gender | False Positive Rate | 0.0952 | 0.0035 | 0.1044 |
+| Gender | Equalized Odds | 0.1355 | 0.0154 | 0.0788 |
+| Age | Demographic Parity | 0.3553 | 0.0113 | 0.0342 |
+| Age | Equal Opportunity | 0.6287 | 0.0393 | -0.2011 |
+| Age | False Positive Rate | 0.3167 | 0.0115 | 0.0148 |
+| Age | Equalized Odds | 0.6287 | 0.0393 | -0.2011 |
+
+**Key findings:**
+
+- Gender bootstrap distributions showed relatively small skewness across all four metrics.
+- Age Equal Opportunity and Equalized Odds exhibited negative skewness of approximately `-0.2011`.
+- Age-based fairness estimates had greater bootstrap variability than gender-based estimates.
+- Equal Opportunity and Equalized Odds had the largest standard deviations in both demographic analyses.
+- Bootstrap means remained close to their corresponding original point estimates.
+
+**Interpretation:**
+
+The bootstrap distributions provide additional information about the variability and asymmetry of demographic fairness estimates. The results indicate greater uncertainty in age-based fairness estimates compared with gender-based estimates.
+
+**Research limitations:** The analysis uses one fixed random seed and 1,000 bootstrap iterations per demographic group. Skewness describes distribution asymmetry but does not establish normality. The analysis uses validation data only and does not represent independent test-set evaluation.
 ### Deep Learning Limitations
 
 - The dataset has a substantial class imbalance.
