@@ -1051,6 +1051,80 @@ Generated figures:
 - `reports/figures/neural_network_gender_fairness_bootstrap_ci.png`
 - `reports/figures/neural_network_age_fairness_bootstrap_ci.png`
 
+
+### Neural Network Threshold-wise Fairness Bootstrap Confidence Intervals
+
+A threshold-wise nonparametric bootstrap analysis was performed to quantify uncertainty in demographic fairness gaps across multiple classification thresholds.
+
+Unlike the previous fairness bootstrap analysis, which evaluated only the selected decision threshold, this experiment evaluates fairness metrics across seven thresholds to examine how subgroup disparities vary with classification decisions.
+
+**Experimental configuration:**
+
+- Model: Selected regularized neural network.
+- Evaluation population: 49,202 validation applicants.
+- Thresholds: 0.30, 0.40, 0.50, 0.60, 0.654183, 0.70, and 0.80.
+- Demographic analyses: Gender and age groups.
+- Gender groups: F and M; the single XNA record is excluded.
+- Age groups: Under 25, 25-34, 35-44, 45-54, 55-64, and 65+.
+- Bootstrap iterations: 1,000 per demographic analysis.
+- Confidence level: 95%.
+- Random state: 42.
+- Resampling: Independently within each demographic subgroup while preserving observed subgroup sample sizes.
+- Confidence interval method: Percentile bootstrap.
+- Data source: Validation predictions only.
+
+#### Fairness Metrics
+
+The following subgroup disparity metrics were evaluated:
+
+- Demographic Parity Difference.
+- Equal Opportunity Difference.
+- False Positive Rate Difference.
+- Equalized Odds Difference.
+
+For each metric, the difference is calculated as the maximum subgroup rate minus the minimum subgroup rate. Equalized Odds Difference is the maximum of the equal opportunity and false positive rate differences.
+
+#### Results at the Selected Threshold
+
+The selected validation threshold was 0.654183.
+
+| Fairness Metric | Gender Estimate | Gender 95% CI | Age Estimate | Age 95% CI |
+|---|---:|---:|---:|---:|
+| Demographic Parity Difference | 0.107638 | 0.100639–0.114680 | 0.355530 | 0.332081–0.377202 |
+| Equal Opportunity Difference | 0.135219 | 0.104430–0.167003 | 0.629456 | 0.547961–0.699599 |
+| False Positive Rate Difference | 0.095149 | 0.088114–0.102134 | 0.316911 | 0.293336–0.338155 |
+| Equalized Odds Difference | 0.135219 | 0.104481–0.167003 | 0.629456 | 0.547961–0.699599 |
+
+#### Findings
+
+- A total of 56 confidence intervals were generated across seven thresholds, two demographic analyses, and four fairness metrics.
+- All 1,000 bootstrap iterations were valid for both gender and age analyses.
+- Age-group fairness gaps were larger than gender-group gaps at the selected threshold.
+- The age equal opportunity difference was particularly large, with a point estimate of 0.629456.
+- Gender demographic parity difference decreased from 0.175718 at threshold 0.50 to 0.026847 at threshold 0.80.
+- Age demographic parity difference decreased from 0.593144 at threshold 0.50 to 0.085723 at threshold 0.80.
+- The results demonstrate that measured subgroup disparities depend on the classification threshold.
+- All confidence intervals at the selected threshold were above zero.
+
+#### Limitations
+
+- The analysis uses validation data and does not use the independent test dataset.
+- Bootstrap intervals are conditional on the trained model, observed validation population, and demographic subgroup sizes.
+- Saved prediction probabilities are rounded to six decimal places, which may introduce small differences compared with analyses using full-precision predictions.
+- The bootstrap procedure does not capture model-training uncertainty.
+- Changes in fairness metrics across thresholds do not necessarily indicate improvements in overall model quality.
+- These statistical estimates do not establish causality or independently determine whether a lending decision is fair or discriminatory.
+
+Implementation:
+
+- `src/neural_network_fairness_threshold_bootstrap.py`
+
+Generated report:
+
+- `reports/neural_network_fairness_threshold_bootstrap_ci.csv`
+
+The CSV contains all 56 confidence intervals, including point estimates, lower and upper confidence bounds, bootstrap iteration counts, and random-state information.
+
 ### Deep Learning Limitations
 
 - The dataset has a substantial class imbalance.
