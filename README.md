@@ -972,6 +972,55 @@ Generated figures:
 - `reports/figures/neural_network_calibration_stability_comparison.png`
 
 
+### Neural Network Fairness Bootstrap Confidence Intervals
+
+A stratified nonparametric bootstrap analysis was performed to estimate 95% confidence intervals for neural network fairness metrics across gender and age groups.
+
+**Experimental configuration:**
+
+- Model: Selected regularized neural network.
+- Decision threshold: 0.654183 (selected using validation data).
+- Evaluation population: 49,202 validation applicants.
+- Bootstrap iterations: 1,000.
+- Confidence level: 95%.
+- Random state: 42.
+- Gender analysis excludes the single XNA gender record, consistent with the original fairness analysis.
+- Bootstrap resampling preserves the observed sample size of each demographic group.
+
+#### Bootstrap Results
+
+| Fairness Metric | Gender Point Estimate | Gender 95% CI | Age Point Estimate | Age 95% CI |
+|---|---:|---:|---:|---:|
+| Demographic Parity Difference | 0.107669 | 0.100666–0.114745 | 0.355530 | 0.333286–0.377339 |
+| Equal Opportunity Difference | 0.135655 | 0.105192–0.167438 | 0.629456 | 0.546430–0.701773 |
+| False Positive Rate Difference | 0.095149 | 0.088114–0.102134 | 0.316911 | 0.294308–0.338835 |
+| Equalized Odds Difference | 0.135655 | 0.105192–0.167438 | 0.629456 | 0.546430–0.701773 |
+
+#### Findings
+
+- All 1,000 bootstrap iterations produced valid estimates for every reported metric.
+- The confidence intervals quantify sampling uncertainty in the observed subgroup fairness gaps.
+- Age-group fairness gaps were larger than gender-group gaps in this validation analysis.
+- All reported confidence intervals are above zero, indicating nonzero observed subgroup gaps under this bootstrap procedure.
+- The point estimates reproduce the existing neural network fairness summary.
+
+#### Limitations
+
+- The analysis uses the existing validation population, not an independent external dataset.
+- Bootstrap intervals are conditional on the selected model, threshold, and observed demographic group sizes.
+- The analysis does not capture model-training uncertainty or establish the causes of subgroup differences.
+- Fairness metrics depend on group definitions, sample composition, and the selected decision threshold.
+- These results do not independently establish unlawful discrimination or determine whether a lending decision is fair.
+- The independent test dataset was not accessed during this analysis.
+
+Implementation:
+
+- `src/neural_network_fairness_bootstrap.py`
+
+Generated report:
+
+- `reports/neural_network_fairness_bootstrap_ci.csv`
+
 ### Deep Learning Limitations
 
 - The dataset has a substantial class imbalance.
