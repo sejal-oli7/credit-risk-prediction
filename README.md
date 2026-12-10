@@ -1430,6 +1430,48 @@ The report contains 12 pairwise comparisons: six for Gender and six for Age. Val
 These correlations describe relationships between paired bootstrap fairness estimates, not causal relationships or direct evidence of fairness improvement. Equalized Odds Difference is defined as the maximum of the TPR and FPR gaps. Its strong relationship with Equal Opportunity Difference reflects this mathematical construction and the dominance of the TPR gap in these bootstrap samples.
 
 The analysis uses one fixed set of validation-derived bootstrap samples. It does not use the independent test set.
+### Neural Network Fairness Equalized Odds Component Dominance Analysis
+
+An additional bootstrap analysis investigated which component determines the Equalized Odds Difference across demographic groups.
+
+Equalized Odds Difference is calculated as the maximum of the Equal Opportunity Difference (TPR gap) and False Positive Rate Difference (FPR gap).
+
+**Experimental configuration:**
+- Bootstrap samples: 1,000 per demographic group
+- Total observations: 2,000
+- Demographic groups: Gender and Age
+- Dominance tolerance: `1e-10`
+- Evaluation data: Validation-set bootstrap samples only
+
+**Generated report:**
+- `reports/neural_network_fairness_equalized_odds_dominance.csv`
+
+**Results:**
+
+| Measure | Gender | Age |
+|---|---:|---:|
+| Equal Opportunity dominant | 995 (99.50%) | 1,000 (100.00%) |
+| False Positive Rate dominant | 5 (0.50%) | 0 (0.00%) |
+| Tied components | 0 (0.00%) | 0 (0.00%) |
+| Mean TPR − FPR gap | 0.040338 | 0.312017 |
+| Median TPR − FPR gap | 0.040002 | 0.314472 |
+| Standard deviation | 0.015932 | 0.040480 |
+| Minimum TPR − FPR gap | -0.010401 | 0.178253 |
+| Maximum TPR − FPR gap | 0.096502 | 0.433697 |
+
+**Key findings:**
+
+- Equal Opportunity Difference determined Equalized Odds Difference in 99.50% of Gender bootstrap samples.
+- Equal Opportunity Difference dominated in all 1,000 Age bootstrap samples.
+- False Positive Rate Difference dominated in only five Gender samples.
+- No exact ties were observed within the specified numerical tolerance.
+- The Age group showed a substantially larger positive average difference between TPR and FPR gaps.
+
+**Interpretation:**
+
+The results demonstrate that Equalized Odds Difference was predominantly determined by the TPR gap, particularly for the Age demographic group. This explains the near-perfect correlation between Equal Opportunity Difference and Equalized Odds Difference observed in the preceding bootstrap correlation analysis.
+
+**Limitations:** These findings describe the component dominance within bootstrap estimates derived from the validation set. They do not establish causal relationships or demonstrate fairness improvement. The analysis does not use the independent test set.
 ### Deep Learning Limitations
 
 - The dataset has a substantial class imbalance.
