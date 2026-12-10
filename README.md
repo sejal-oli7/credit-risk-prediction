@@ -1410,6 +1410,77 @@ Evaluated how demographic fairness metrics change across seven classification th
 - `src/neural_network_fairness_metric_sensitivity.py`
 
 
+### Fairness–Performance Trade-off Analysis
+
+A validation-only analysis was conducted to examine how classification threshold changes affect overall neural network performance and demographic fairness.
+
+**Configuration:**
+- Model: Regularized neural network (`neural_network_regularized_l2.keras`)
+- Dataset: Validation set only
+- Validation applicants: 49,202
+- Thresholds: 0.30, 0.40, 0.50, 0.60, 0.654183, 0.70, 0.80
+- Selected operating threshold: 0.654183
+- Demographic groups: Gender and Age
+- Fairness metrics: Demographic Parity Difference, Equal Opportunity Difference, False Positive Rate Difference, and Equalized Odds Difference
+
+**Methodology:**
+
+Overall performance metrics (Accuracy, Precision, Recall, F1-score, ROC-AUC, and Average Precision) were calculated from validation predictions at each threshold.
+
+Demographic fairness gaps were calculated using the existing subgroup threshold metrics. Each gap represents the maximum minus minimum metric value across groups within the corresponding demographic category.
+
+Equalized Odds Difference is defined as the maximum of the Equal Opportunity Difference and False Positive Rate Difference.
+
+Gender fairness calculations compare the F and M groups; one XNA applicant is excluded from gender subgroup analysis. Overall performance metrics use all 49,202 validation applicants. Age subgroup analysis includes all six age groups.
+
+Two undefined subgroup F1 values for the 65+ age group at thresholds 0.70 and 0.80 were retained as missing values in the source report. They do not affect this analysis because subgroup F1 is not used to calculate fairness gaps.
+
+**Overall Performance Results:**
+
+| Threshold | Accuracy | Precision | Recall | F1-score | ROC-AUC |
+|---:|---:|---:|---:|---:|---:|
+| 0.30 | 0.4371 | 0.1142 | 0.8844 | 0.2024 | 0.7484 |
+| 0.40 | 0.5796 | 0.1363 | 0.7883 | 0.2324 | 0.7484 |
+| 0.50 | 0.6923 | 0.1613 | 0.6694 | 0.2600 | 0.7484 |
+| 0.60 | 0.7912 | 0.1992 | 0.5249 | 0.2888 | 0.7484 |
+| 0.654183 | 0.8408 | 0.2357 | 0.4333 | 0.3053 | 0.7484 |
+| 0.70 | 0.8721 | 0.2649 | 0.3291 | 0.2935 | 0.7484 |
+| 0.80 | 0.9110 | 0.3480 | 0.1176 | 0.1758 | 0.7484 |
+
+**Fairness–Performance Findings:**
+
+At the selected threshold of 0.654183:
+
+| Fairness Metric | Gender | Age |
+|---|---:|---:|
+| Demographic Parity Difference | 0.1076 | 0.3555 |
+| Equal Opportunity Difference | 0.1352 | 0.6295 |
+| False Positive Rate Difference | 0.0951 | 0.3169 |
+| Equalized Odds Difference | 0.1352 | 0.6295 |
+
+Key observations:
+
+- Threshold 0.80 produced the lowest observed fairness gaps for both demographic categories.
+- However, recall decreased to 0.1176, indicating that the model identified substantially fewer actual defaulters.
+- Threshold 0.654183 achieved the highest F1-score among the seven evaluated thresholds (0.3053).
+- Age-related fairness gaps were consistently larger than gender-related gaps across all evaluated thresholds.
+- ROC-AUC remained constant across thresholds because it evaluates probability ranking rather than threshold-specific class predictions.
+- No single evaluated threshold optimized all performance and fairness objectives simultaneously.
+
+**Limitations:**
+
+- This analysis is descriptive and does not establish causal relationships.
+- Lower demographic fairness gaps do not automatically establish that a threshold is fair or appropriate.
+- Fairness metrics depend on the selected demographic grouping and threshold.
+- The analysis uses validation data only. The independent test set was not used for threshold selection or fairness analysis.
+- Predicted probabilities in the individual prediction report are rounded to six decimal places, which may cause small differences from calculations using full-precision probabilities.
+
+**Generated Report:**
+- `reports/neural_network_fairness_performance_tradeoff.csv`
+- 14 records (7 thresholds × 2 demographic categories)
+- 14 columns
+
+
 **Experimental configuration:**
 - Bootstrap iterations: `1,000` per demographic group
 - Total bootstrap samples: `2,000`
