@@ -1378,6 +1378,58 @@ The individual bootstrap dataset contains 2,000 records and six columns, includi
 The bootstrap distributions provide additional information about the variability and asymmetry of demographic fairness estimates. The results indicate greater uncertainty in age-based fairness estimates compared with gender-based estimates.
 
 **Research limitations:** The analysis uses one fixed random seed and 1,000 bootstrap iterations per demographic group. Skewness describes distribution asymmetry but does not establish normality. The analysis uses validation data only and does not represent independent test-set evaluation.
+### Neural Network Fairness Bootstrap Correlation Analysis
+
+A pairwise correlation analysis was performed to investigate relationships between demographic fairness metrics across bootstrap samples.
+
+**Experimental configuration:**
+- Bootstrap samples: 1,000 per demographic group
+- Total observations: 2,000
+- Demographic groups: Gender and Age
+- Correlation methods: Pearson and Spearman
+- Metrics: Demographic Parity Difference, Equal Opportunity Difference, False Positive Rate Difference, and Equalized Odds Difference
+- Evaluation data: Validation-set bootstrap samples only
+
+**Generated report:**
+- `reports/neural_network_fairness_bootstrap_correlation.csv`
+
+The report contains 12 pairwise comparisons: six for Gender and six for Age. Validation confirmed zero missing values and zero duplicate rows.
+
+**Gender correlation results:**
+
+| Metric Pair | Pearson | Spearman |
+|---|---:|---:|
+| Demographic Parity – Equal Opportunity | 0.3562 | 0.3266 |
+| Demographic Parity – False Positive Rate | 0.8930 | 0.8887 |
+| Demographic Parity – Equalized Odds | 0.3588 | 0.3268 |
+| Equal Opportunity – False Positive Rate | -0.0229 | -0.0206 |
+| Equal Opportunity – Equalized Odds | 0.9997 | 1.0000 |
+| False Positive Rate – Equalized Odds | -0.0201 | -0.0204 |
+
+**Age correlation results:**
+
+| Metric Pair | Pearson | Spearman |
+|---|---:|---:|
+| Demographic Parity – Equal Opportunity | 0.3323 | 0.3277 |
+| Demographic Parity – False Positive Rate | 0.9179 | 0.9104 |
+| Demographic Parity – Equalized Odds | 0.3323 | 0.3277 |
+| Equal Opportunity – False Positive Rate | 0.0446 | 0.0508 |
+| Equal Opportunity – Equalized Odds | 1.0000 | 1.0000 |
+| False Positive Rate – Equalized Odds | 0.0446 | 0.0508 |
+
+**Key findings:**
+
+- Demographic Parity Difference and False Positive Rate Difference showed strong positive correlations for both Gender and Age.
+- The DP–FPR correlation was slightly higher for Age (Pearson: 0.9179) than Gender (Pearson: 0.8930).
+- Equal Opportunity Difference and Equalized Odds Difference were almost perfectly correlated.
+- Equal Opportunity Difference and False Positive Rate Difference showed negligible correlations.
+- Pearson and Spearman coefficients showed similar patterns across the comparisons.
+
+**Interpretation and limitations:**
+
+These correlations describe relationships between paired bootstrap fairness estimates, not causal relationships or direct evidence of fairness improvement. Equalized Odds Difference is defined as the maximum of the TPR and FPR gaps. Its strong relationship with Equal Opportunity Difference reflects this mathematical construction and the dominance of the TPR gap in these bootstrap samples.
+
+The analysis uses one fixed set of validation-derived bootstrap samples. It does not use the independent test set.
 ### Deep Learning Limitations
 
 - The dataset has a substantial class imbalance.
