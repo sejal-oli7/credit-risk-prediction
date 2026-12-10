@@ -1125,6 +1125,31 @@ Generated report:
 
 The CSV contains all 56 confidence intervals, including point estimates, lower and upper confidence bounds, bootstrap iteration counts, and random-state information.
 
+#### Threshold-wise Fairness Bootstrap Visualizations
+
+Two publication-quality visualizations were generated to examine how demographic fairness disparities and their uncertainty change across seven classification thresholds.
+
+**Visualization configuration:**
+
+- Demographic analyses: Gender and age.
+- Fairness metrics: Demographic Parity Difference, Equal Opportunity Difference, False Positive Rate Difference, and Equalized Odds Difference.
+- Classification thresholds: 0.30, 0.40, 0.50, 0.60, 0.654183, 0.70, and 0.80.
+- Confidence intervals: 95% percentile bootstrap intervals.
+- Bootstrap iterations: 1,000.
+- Resolution: 300 DPI.
+
+**Generated figures:**
+
+- `reports/figures/neural_network_gender_threshold_fairness_bootstrap_ci.png`
+- `reports/figures/neural_network_age_threshold_fairness_bootstrap_ci.png`
+
+Each figure contains four panels showing fairness point estimates and their 95% confidence intervals across classification thresholds. The selected threshold (0.654183) is highlighted with a vertical reference line.
+
+**Implementation:**
+
+- `src/neural_network_fairness_threshold_bootstrap_visualization.py`
+
+These visualizations use validation predictions only and complement the threshold-wise bootstrap confidence interval CSV report.
 ### Deep Learning Limitations
 
 - The dataset has a substantial class imbalance.
