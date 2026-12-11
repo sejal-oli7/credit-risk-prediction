@@ -1,0 +1,63 @@
+Group_Type,Combination_ID,Objective_Count,Objectives,Pareto_Optimal_Count,Pareto_Optimal_Thresholds,Selected_Threshold_Is_Pareto
+Gender,1,1,F1_Score,1,0.654183,True
+Gender,2,1,Recall,1,0.300000,False
+Gender,3,1,Demographic_Parity_Difference,1,0.800000,False
+Gender,4,1,Equal_Opportunity_Difference,1,0.800000,False
+Gender,5,1,False_Positive_Rate_Difference,1,0.800000,False
+Gender,6,2,F1_Score + Recall,5,"0.300000, 0.400000, 0.500000, 0.600000, 0.654183",True
+Gender,7,2,F1_Score + Demographic_Parity_Difference,3,"0.654183, 0.700000, 0.800000",True
+Gender,8,2,F1_Score + Equal_Opportunity_Difference,4,"0.300000, 0.654183, 0.700000, 0.800000",True
+Gender,9,2,F1_Score + False_Positive_Rate_Difference,3,"0.654183, 0.700000, 0.800000",True
+Gender,10,2,Recall + Demographic_Parity_Difference,5,"0.300000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Gender,11,2,Recall + Equal_Opportunity_Difference,2,"0.300000, 0.800000",False
+Gender,12,2,Recall + False_Positive_Rate_Difference,5,"0.300000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Gender,13,2,Demographic_Parity_Difference + Equal_Opportunity_Difference,1,0.800000,False
+Gender,14,2,Demographic_Parity_Difference + False_Positive_Rate_Difference,1,0.800000,False
+Gender,15,2,Equal_Opportunity_Difference + False_Positive_Rate_Difference,1,0.800000,False
+Gender,16,3,F1_Score + Recall + Demographic_Parity_Difference,7,"0.300000, 0.400000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Gender,17,3,F1_Score + Recall + Equal_Opportunity_Difference,7,"0.300000, 0.400000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Gender,18,3,F1_Score + Recall + False_Positive_Rate_Difference,7,"0.300000, 0.400000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Gender,19,3,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference,4,"0.300000, 0.654183, 0.700000, 0.800000",True
+Gender,20,3,F1_Score + Demographic_Parity_Difference + False_Positive_Rate_Difference,3,"0.654183, 0.700000, 0.800000",True
+Gender,21,3,F1_Score + Equal_Opportunity_Difference + False_Positive_Rate_Difference,4,"0.300000, 0.654183, 0.700000, 0.800000",True
+Gender,22,3,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,5,"0.300000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Gender,23,3,Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,5,"0.300000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Gender,24,3,Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,5,"0.300000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Gender,25,3,Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,1,0.800000,False
+Gender,26,4,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,7,"0.300000, 0.400000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Gender,27,4,F1_Score + Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,7,"0.300000, 0.400000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Gender,28,4,F1_Score + Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,7,"0.300000, 0.400000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Gender,29,4,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,4,"0.300000, 0.654183, 0.700000, 0.800000",True
+Gender,30,4,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,5,"0.300000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Gender,31,5,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,7,"0.300000, 0.400000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Age,1,1,F1_Score,1,0.654183,True
+Age,2,1,Recall,1,0.300000,False
+Age,3,1,Demographic_Parity_Difference,1,0.800000,False
+Age,4,1,Equal_Opportunity_Difference,1,0.800000,False
+Age,5,1,False_Positive_Rate_Difference,1,0.800000,False
+Age,6,2,F1_Score + Recall,5,"0.300000, 0.400000, 0.500000, 0.600000, 0.654183",True
+Age,7,2,F1_Score + Demographic_Parity_Difference,3,"0.654183, 0.700000, 0.800000",True
+Age,8,2,F1_Score + Equal_Opportunity_Difference,4,"0.300000, 0.654183, 0.700000, 0.800000",True
+Age,9,2,F1_Score + False_Positive_Rate_Difference,3,"0.654183, 0.700000, 0.800000",True
+Age,10,2,Recall + Demographic_Parity_Difference,5,"0.300000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Age,11,2,Recall + Equal_Opportunity_Difference,2,"0.300000, 0.800000",False
+Age,12,2,Recall + False_Positive_Rate_Difference,6,"0.300000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Age,13,2,Demographic_Parity_Difference + Equal_Opportunity_Difference,1,0.800000,False
+Age,14,2,Demographic_Parity_Difference + False_Positive_Rate_Difference,1,0.800000,False
+Age,15,2,Equal_Opportunity_Difference + False_Positive_Rate_Difference,1,0.800000,False
+Age,16,3,F1_Score + Recall + Demographic_Parity_Difference,7,"0.300000, 0.400000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Age,17,3,F1_Score + Recall + Equal_Opportunity_Difference,7,"0.300000, 0.400000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Age,18,3,F1_Score + Recall + False_Positive_Rate_Difference,7,"0.300000, 0.400000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Age,19,3,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference,4,"0.300000, 0.654183, 0.700000, 0.800000",True
+Age,20,3,F1_Score + Demographic_Parity_Difference + False_Positive_Rate_Difference,3,"0.654183, 0.700000, 0.800000",True
+Age,21,3,F1_Score + Equal_Opportunity_Difference + False_Positive_Rate_Difference,4,"0.300000, 0.654183, 0.700000, 0.800000",True
+Age,22,3,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,5,"0.300000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Age,23,3,Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,6,"0.300000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Age,24,3,Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,6,"0.300000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Age,25,3,Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,1,0.800000,False
+Age,26,4,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,7,"0.300000, 0.400000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Age,27,4,F1_Score + Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,7,"0.300000, 0.400000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Age,28,4,F1_Score + Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,7,"0.300000, 0.400000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Age,29,4,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,4,"0.300000, 0.654183, 0.700000, 0.800000",True
+Age,30,4,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,6,"0.300000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True
+Age,31,5,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,7,"0.300000, 0.400000, 0.500000, 0.600000, 0.654183, 0.700000, 0.800000",True

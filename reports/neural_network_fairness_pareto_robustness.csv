@@ -1,0 +1,435 @@
+Group_Type,Combination_ID,Objective_Count,Objectives,Threshold,Is_Selected_Threshold,Dominated_By_Count,Is_Pareto_Optimal,Selected_Threshold_Is_Pareto,Frontier_Frequency,Frontier_Frequency_Rate
+Gender,1,1,F1_Score,0.3,False,5,False,True,20,0.6451612903225806
+Gender,1,1,F1_Score,0.4,False,4,False,True,8,0.25806451612903225
+Gender,1,1,F1_Score,0.5,False,3,False,True,8,0.25806451612903225
+Gender,1,1,F1_Score,0.6,False,2,False,True,14,0.45161290322580644
+Gender,1,1,F1_Score,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,1,1,F1_Score,0.7,False,1,False,True,20,0.6451612903225806
+Gender,1,1,F1_Score,0.8,False,6,False,True,28,0.9032258064516129
+Gender,2,1,Recall,0.3,False,0,True,False,20,0.6451612903225806
+Gender,2,1,Recall,0.4,False,1,False,False,8,0.25806451612903225
+Gender,2,1,Recall,0.5,False,2,False,False,8,0.25806451612903225
+Gender,2,1,Recall,0.6,False,3,False,False,14,0.45161290322580644
+Gender,2,1,Recall,0.654183,True,4,False,False,22,0.7096774193548387
+Gender,2,1,Recall,0.7,False,5,False,False,20,0.6451612903225806
+Gender,2,1,Recall,0.8,False,6,False,False,28,0.9032258064516129
+Gender,3,1,Demographic_Parity_Difference,0.3,False,4,False,False,20,0.6451612903225806
+Gender,3,1,Demographic_Parity_Difference,0.4,False,5,False,False,8,0.25806451612903225
+Gender,3,1,Demographic_Parity_Difference,0.5,False,6,False,False,8,0.25806451612903225
+Gender,3,1,Demographic_Parity_Difference,0.6,False,3,False,False,14,0.45161290322580644
+Gender,3,1,Demographic_Parity_Difference,0.654183,True,2,False,False,22,0.7096774193548387
+Gender,3,1,Demographic_Parity_Difference,0.7,False,1,False,False,20,0.6451612903225806
+Gender,3,1,Demographic_Parity_Difference,0.8,False,0,True,False,28,0.9032258064516129
+Gender,4,1,Equal_Opportunity_Difference,0.3,False,1,False,False,20,0.6451612903225806
+Gender,4,1,Equal_Opportunity_Difference,0.4,False,4,False,False,8,0.25806451612903225
+Gender,4,1,Equal_Opportunity_Difference,0.5,False,5,False,False,8,0.25806451612903225
+Gender,4,1,Equal_Opportunity_Difference,0.6,False,6,False,False,14,0.45161290322580644
+Gender,4,1,Equal_Opportunity_Difference,0.654183,True,3,False,False,22,0.7096774193548387
+Gender,4,1,Equal_Opportunity_Difference,0.7,False,2,False,False,20,0.6451612903225806
+Gender,4,1,Equal_Opportunity_Difference,0.8,False,0,True,False,28,0.9032258064516129
+Gender,5,1,False_Positive_Rate_Difference,0.3,False,4,False,False,20,0.6451612903225806
+Gender,5,1,False_Positive_Rate_Difference,0.4,False,6,False,False,8,0.25806451612903225
+Gender,5,1,False_Positive_Rate_Difference,0.5,False,5,False,False,8,0.25806451612903225
+Gender,5,1,False_Positive_Rate_Difference,0.6,False,3,False,False,14,0.45161290322580644
+Gender,5,1,False_Positive_Rate_Difference,0.654183,True,2,False,False,22,0.7096774193548387
+Gender,5,1,False_Positive_Rate_Difference,0.7,False,1,False,False,20,0.6451612903225806
+Gender,5,1,False_Positive_Rate_Difference,0.8,False,0,True,False,28,0.9032258064516129
+Gender,6,2,F1_Score + Recall,0.3,False,0,True,True,20,0.6451612903225806
+Gender,6,2,F1_Score + Recall,0.4,False,0,True,True,8,0.25806451612903225
+Gender,6,2,F1_Score + Recall,0.5,False,0,True,True,8,0.25806451612903225
+Gender,6,2,F1_Score + Recall,0.6,False,0,True,True,14,0.45161290322580644
+Gender,6,2,F1_Score + Recall,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,6,2,F1_Score + Recall,0.7,False,1,False,True,20,0.6451612903225806
+Gender,6,2,F1_Score + Recall,0.8,False,6,False,True,28,0.9032258064516129
+Gender,7,2,F1_Score + Demographic_Parity_Difference,0.3,False,3,False,True,20,0.6451612903225806
+Gender,7,2,F1_Score + Demographic_Parity_Difference,0.4,False,3,False,True,8,0.25806451612903225
+Gender,7,2,F1_Score + Demographic_Parity_Difference,0.5,False,3,False,True,8,0.25806451612903225
+Gender,7,2,F1_Score + Demographic_Parity_Difference,0.6,False,2,False,True,14,0.45161290322580644
+Gender,7,2,F1_Score + Demographic_Parity_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,7,2,F1_Score + Demographic_Parity_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,7,2,F1_Score + Demographic_Parity_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,8,2,F1_Score + Equal_Opportunity_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Gender,8,2,F1_Score + Equal_Opportunity_Difference,0.4,False,2,False,True,8,0.25806451612903225
+Gender,8,2,F1_Score + Equal_Opportunity_Difference,0.5,False,2,False,True,8,0.25806451612903225
+Gender,8,2,F1_Score + Equal_Opportunity_Difference,0.6,False,2,False,True,14,0.45161290322580644
+Gender,8,2,F1_Score + Equal_Opportunity_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,8,2,F1_Score + Equal_Opportunity_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,8,2,F1_Score + Equal_Opportunity_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,9,2,F1_Score + False_Positive_Rate_Difference,0.3,False,3,False,True,20,0.6451612903225806
+Gender,9,2,F1_Score + False_Positive_Rate_Difference,0.4,False,4,False,True,8,0.25806451612903225
+Gender,9,2,F1_Score + False_Positive_Rate_Difference,0.5,False,3,False,True,8,0.25806451612903225
+Gender,9,2,F1_Score + False_Positive_Rate_Difference,0.6,False,2,False,True,14,0.45161290322580644
+Gender,9,2,F1_Score + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,9,2,F1_Score + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,9,2,F1_Score + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,10,2,Recall + Demographic_Parity_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Gender,10,2,Recall + Demographic_Parity_Difference,0.4,False,1,False,True,8,0.25806451612903225
+Gender,10,2,Recall + Demographic_Parity_Difference,0.5,False,2,False,True,8,0.25806451612903225
+Gender,10,2,Recall + Demographic_Parity_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Gender,10,2,Recall + Demographic_Parity_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,10,2,Recall + Demographic_Parity_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,10,2,Recall + Demographic_Parity_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,11,2,Recall + Equal_Opportunity_Difference,0.3,False,0,True,False,20,0.6451612903225806
+Gender,11,2,Recall + Equal_Opportunity_Difference,0.4,False,1,False,False,8,0.25806451612903225
+Gender,11,2,Recall + Equal_Opportunity_Difference,0.5,False,2,False,False,8,0.25806451612903225
+Gender,11,2,Recall + Equal_Opportunity_Difference,0.6,False,3,False,False,14,0.45161290322580644
+Gender,11,2,Recall + Equal_Opportunity_Difference,0.654183,True,1,False,False,22,0.7096774193548387
+Gender,11,2,Recall + Equal_Opportunity_Difference,0.7,False,1,False,False,20,0.6451612903225806
+Gender,11,2,Recall + Equal_Opportunity_Difference,0.8,False,0,True,False,28,0.9032258064516129
+Gender,12,2,Recall + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Gender,12,2,Recall + False_Positive_Rate_Difference,0.4,False,1,False,True,8,0.25806451612903225
+Gender,12,2,Recall + False_Positive_Rate_Difference,0.5,False,1,False,True,8,0.25806451612903225
+Gender,12,2,Recall + False_Positive_Rate_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Gender,12,2,Recall + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,12,2,Recall + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,12,2,Recall + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,13,2,Demographic_Parity_Difference + Equal_Opportunity_Difference,0.3,False,1,False,False,20,0.6451612903225806
+Gender,13,2,Demographic_Parity_Difference + Equal_Opportunity_Difference,0.4,False,4,False,False,8,0.25806451612903225
+Gender,13,2,Demographic_Parity_Difference + Equal_Opportunity_Difference,0.5,False,5,False,False,8,0.25806451612903225
+Gender,13,2,Demographic_Parity_Difference + Equal_Opportunity_Difference,0.6,False,3,False,False,14,0.45161290322580644
+Gender,13,2,Demographic_Parity_Difference + Equal_Opportunity_Difference,0.654183,True,2,False,False,22,0.7096774193548387
+Gender,13,2,Demographic_Parity_Difference + Equal_Opportunity_Difference,0.7,False,1,False,False,20,0.6451612903225806
+Gender,13,2,Demographic_Parity_Difference + Equal_Opportunity_Difference,0.8,False,0,True,False,28,0.9032258064516129
+Gender,14,2,Demographic_Parity_Difference + False_Positive_Rate_Difference,0.3,False,4,False,False,20,0.6451612903225806
+Gender,14,2,Demographic_Parity_Difference + False_Positive_Rate_Difference,0.4,False,5,False,False,8,0.25806451612903225
+Gender,14,2,Demographic_Parity_Difference + False_Positive_Rate_Difference,0.5,False,5,False,False,8,0.25806451612903225
+Gender,14,2,Demographic_Parity_Difference + False_Positive_Rate_Difference,0.6,False,3,False,False,14,0.45161290322580644
+Gender,14,2,Demographic_Parity_Difference + False_Positive_Rate_Difference,0.654183,True,2,False,False,22,0.7096774193548387
+Gender,14,2,Demographic_Parity_Difference + False_Positive_Rate_Difference,0.7,False,1,False,False,20,0.6451612903225806
+Gender,14,2,Demographic_Parity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,False,28,0.9032258064516129
+Gender,15,2,Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.3,False,1,False,False,20,0.6451612903225806
+Gender,15,2,Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.4,False,4,False,False,8,0.25806451612903225
+Gender,15,2,Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.5,False,4,False,False,8,0.25806451612903225
+Gender,15,2,Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.6,False,3,False,False,14,0.45161290322580644
+Gender,15,2,Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.654183,True,2,False,False,22,0.7096774193548387
+Gender,15,2,Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.7,False,1,False,False,20,0.6451612903225806
+Gender,15,2,Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,False,28,0.9032258064516129
+Gender,16,3,F1_Score + Recall + Demographic_Parity_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Gender,16,3,F1_Score + Recall + Demographic_Parity_Difference,0.4,False,0,True,True,8,0.25806451612903225
+Gender,16,3,F1_Score + Recall + Demographic_Parity_Difference,0.5,False,0,True,True,8,0.25806451612903225
+Gender,16,3,F1_Score + Recall + Demographic_Parity_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Gender,16,3,F1_Score + Recall + Demographic_Parity_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,16,3,F1_Score + Recall + Demographic_Parity_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,16,3,F1_Score + Recall + Demographic_Parity_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,17,3,F1_Score + Recall + Equal_Opportunity_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Gender,17,3,F1_Score + Recall + Equal_Opportunity_Difference,0.4,False,0,True,True,8,0.25806451612903225
+Gender,17,3,F1_Score + Recall + Equal_Opportunity_Difference,0.5,False,0,True,True,8,0.25806451612903225
+Gender,17,3,F1_Score + Recall + Equal_Opportunity_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Gender,17,3,F1_Score + Recall + Equal_Opportunity_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,17,3,F1_Score + Recall + Equal_Opportunity_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,17,3,F1_Score + Recall + Equal_Opportunity_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,18,3,F1_Score + Recall + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Gender,18,3,F1_Score + Recall + False_Positive_Rate_Difference,0.4,False,0,True,True,8,0.25806451612903225
+Gender,18,3,F1_Score + Recall + False_Positive_Rate_Difference,0.5,False,0,True,True,8,0.25806451612903225
+Gender,18,3,F1_Score + Recall + False_Positive_Rate_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Gender,18,3,F1_Score + Recall + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,18,3,F1_Score + Recall + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,18,3,F1_Score + Recall + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,19,3,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Gender,19,3,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.4,False,2,False,True,8,0.25806451612903225
+Gender,19,3,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.5,False,2,False,True,8,0.25806451612903225
+Gender,19,3,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.6,False,2,False,True,14,0.45161290322580644
+Gender,19,3,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,19,3,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,19,3,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,20,3,F1_Score + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.3,False,3,False,True,20,0.6451612903225806
+Gender,20,3,F1_Score + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.4,False,3,False,True,8,0.25806451612903225
+Gender,20,3,F1_Score + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.5,False,3,False,True,8,0.25806451612903225
+Gender,20,3,F1_Score + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.6,False,2,False,True,14,0.45161290322580644
+Gender,20,3,F1_Score + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,20,3,F1_Score + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,20,3,F1_Score + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,21,3,F1_Score + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Gender,21,3,F1_Score + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.4,False,2,False,True,8,0.25806451612903225
+Gender,21,3,F1_Score + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.5,False,2,False,True,8,0.25806451612903225
+Gender,21,3,F1_Score + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.6,False,2,False,True,14,0.45161290322580644
+Gender,21,3,F1_Score + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,21,3,F1_Score + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,21,3,F1_Score + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,22,3,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Gender,22,3,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.4,False,1,False,True,8,0.25806451612903225
+Gender,22,3,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.5,False,2,False,True,8,0.25806451612903225
+Gender,22,3,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Gender,22,3,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,22,3,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,22,3,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,23,3,Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Gender,23,3,Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.4,False,1,False,True,8,0.25806451612903225
+Gender,23,3,Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.5,False,1,False,True,8,0.25806451612903225
+Gender,23,3,Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Gender,23,3,Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,23,3,Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,23,3,Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,24,3,Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Gender,24,3,Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.4,False,1,False,True,8,0.25806451612903225
+Gender,24,3,Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.5,False,1,False,True,8,0.25806451612903225
+Gender,24,3,Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Gender,24,3,Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,24,3,Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,24,3,Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,25,3,Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.3,False,1,False,False,20,0.6451612903225806
+Gender,25,3,Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.4,False,4,False,False,8,0.25806451612903225
+Gender,25,3,Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.5,False,4,False,False,8,0.25806451612903225
+Gender,25,3,Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.6,False,3,False,False,14,0.45161290322580644
+Gender,25,3,Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.654183,True,2,False,False,22,0.7096774193548387
+Gender,25,3,Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.7,False,1,False,False,20,0.6451612903225806
+Gender,25,3,Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,False,28,0.9032258064516129
+Gender,26,4,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Gender,26,4,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.4,False,0,True,True,8,0.25806451612903225
+Gender,26,4,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.5,False,0,True,True,8,0.25806451612903225
+Gender,26,4,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Gender,26,4,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,26,4,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,26,4,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,27,4,F1_Score + Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Gender,27,4,F1_Score + Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.4,False,0,True,True,8,0.25806451612903225
+Gender,27,4,F1_Score + Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.5,False,0,True,True,8,0.25806451612903225
+Gender,27,4,F1_Score + Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Gender,27,4,F1_Score + Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,27,4,F1_Score + Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,27,4,F1_Score + Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,28,4,F1_Score + Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Gender,28,4,F1_Score + Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.4,False,0,True,True,8,0.25806451612903225
+Gender,28,4,F1_Score + Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.5,False,0,True,True,8,0.25806451612903225
+Gender,28,4,F1_Score + Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Gender,28,4,F1_Score + Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,28,4,F1_Score + Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,28,4,F1_Score + Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,29,4,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Gender,29,4,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.4,False,2,False,True,8,0.25806451612903225
+Gender,29,4,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.5,False,2,False,True,8,0.25806451612903225
+Gender,29,4,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.6,False,2,False,True,14,0.45161290322580644
+Gender,29,4,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,29,4,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,29,4,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,30,4,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Gender,30,4,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.4,False,1,False,True,8,0.25806451612903225
+Gender,30,4,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.5,False,1,False,True,8,0.25806451612903225
+Gender,30,4,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Gender,30,4,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,30,4,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,30,4,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Gender,31,5,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Gender,31,5,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.4,False,0,True,True,8,0.25806451612903225
+Gender,31,5,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.5,False,0,True,True,8,0.25806451612903225
+Gender,31,5,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Gender,31,5,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Gender,31,5,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Gender,31,5,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,1,1,F1_Score,0.3,False,5,False,True,20,0.6451612903225806
+Age,1,1,F1_Score,0.4,False,4,False,True,8,0.25806451612903225
+Age,1,1,F1_Score,0.5,False,3,False,True,12,0.3870967741935484
+Age,1,1,F1_Score,0.6,False,2,False,True,14,0.45161290322580644
+Age,1,1,F1_Score,0.654183,True,0,True,True,22,0.7096774193548387
+Age,1,1,F1_Score,0.7,False,1,False,True,20,0.6451612903225806
+Age,1,1,F1_Score,0.8,False,6,False,True,28,0.9032258064516129
+Age,2,1,Recall,0.3,False,0,True,False,20,0.6451612903225806
+Age,2,1,Recall,0.4,False,1,False,False,8,0.25806451612903225
+Age,2,1,Recall,0.5,False,2,False,False,12,0.3870967741935484
+Age,2,1,Recall,0.6,False,3,False,False,14,0.45161290322580644
+Age,2,1,Recall,0.654183,True,4,False,False,22,0.7096774193548387
+Age,2,1,Recall,0.7,False,5,False,False,20,0.6451612903225806
+Age,2,1,Recall,0.8,False,6,False,False,28,0.9032258064516129
+Age,3,1,Demographic_Parity_Difference,0.3,False,4,False,False,20,0.6451612903225806
+Age,3,1,Demographic_Parity_Difference,0.4,False,6,False,False,8,0.25806451612903225
+Age,3,1,Demographic_Parity_Difference,0.5,False,5,False,False,12,0.3870967741935484
+Age,3,1,Demographic_Parity_Difference,0.6,False,3,False,False,14,0.45161290322580644
+Age,3,1,Demographic_Parity_Difference,0.654183,True,2,False,False,22,0.7096774193548387
+Age,3,1,Demographic_Parity_Difference,0.7,False,1,False,False,20,0.6451612903225806
+Age,3,1,Demographic_Parity_Difference,0.8,False,0,True,False,28,0.9032258064516129
+Age,4,1,Equal_Opportunity_Difference,0.3,False,1,False,False,20,0.6451612903225806
+Age,4,1,Equal_Opportunity_Difference,0.4,False,3,False,False,8,0.25806451612903225
+Age,4,1,Equal_Opportunity_Difference,0.5,False,6,False,False,12,0.3870967741935484
+Age,4,1,Equal_Opportunity_Difference,0.6,False,5,False,False,14,0.45161290322580644
+Age,4,1,Equal_Opportunity_Difference,0.654183,True,4,False,False,22,0.7096774193548387
+Age,4,1,Equal_Opportunity_Difference,0.7,False,2,False,False,20,0.6451612903225806
+Age,4,1,Equal_Opportunity_Difference,0.8,False,0,True,False,28,0.9032258064516129
+Age,5,1,False_Positive_Rate_Difference,0.3,False,5,False,False,20,0.6451612903225806
+Age,5,1,False_Positive_Rate_Difference,0.4,False,6,False,False,8,0.25806451612903225
+Age,5,1,False_Positive_Rate_Difference,0.5,False,4,False,False,12,0.3870967741935484
+Age,5,1,False_Positive_Rate_Difference,0.6,False,3,False,False,14,0.45161290322580644
+Age,5,1,False_Positive_Rate_Difference,0.654183,True,2,False,False,22,0.7096774193548387
+Age,5,1,False_Positive_Rate_Difference,0.7,False,1,False,False,20,0.6451612903225806
+Age,5,1,False_Positive_Rate_Difference,0.8,False,0,True,False,28,0.9032258064516129
+Age,6,2,F1_Score + Recall,0.3,False,0,True,True,20,0.6451612903225806
+Age,6,2,F1_Score + Recall,0.4,False,0,True,True,8,0.25806451612903225
+Age,6,2,F1_Score + Recall,0.5,False,0,True,True,12,0.3870967741935484
+Age,6,2,F1_Score + Recall,0.6,False,0,True,True,14,0.45161290322580644
+Age,6,2,F1_Score + Recall,0.654183,True,0,True,True,22,0.7096774193548387
+Age,6,2,F1_Score + Recall,0.7,False,1,False,True,20,0.6451612903225806
+Age,6,2,F1_Score + Recall,0.8,False,6,False,True,28,0.9032258064516129
+Age,7,2,F1_Score + Demographic_Parity_Difference,0.3,False,3,False,True,20,0.6451612903225806
+Age,7,2,F1_Score + Demographic_Parity_Difference,0.4,False,4,False,True,8,0.25806451612903225
+Age,7,2,F1_Score + Demographic_Parity_Difference,0.5,False,3,False,True,12,0.3870967741935484
+Age,7,2,F1_Score + Demographic_Parity_Difference,0.6,False,2,False,True,14,0.45161290322580644
+Age,7,2,F1_Score + Demographic_Parity_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,7,2,F1_Score + Demographic_Parity_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,7,2,F1_Score + Demographic_Parity_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,8,2,F1_Score + Equal_Opportunity_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Age,8,2,F1_Score + Equal_Opportunity_Difference,0.4,False,1,False,True,8,0.25806451612903225
+Age,8,2,F1_Score + Equal_Opportunity_Difference,0.5,False,3,False,True,12,0.3870967741935484
+Age,8,2,F1_Score + Equal_Opportunity_Difference,0.6,False,2,False,True,14,0.45161290322580644
+Age,8,2,F1_Score + Equal_Opportunity_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,8,2,F1_Score + Equal_Opportunity_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,8,2,F1_Score + Equal_Opportunity_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,9,2,F1_Score + False_Positive_Rate_Difference,0.3,False,4,False,True,20,0.6451612903225806
+Age,9,2,F1_Score + False_Positive_Rate_Difference,0.4,False,4,False,True,8,0.25806451612903225
+Age,9,2,F1_Score + False_Positive_Rate_Difference,0.5,False,3,False,True,12,0.3870967741935484
+Age,9,2,F1_Score + False_Positive_Rate_Difference,0.6,False,2,False,True,14,0.45161290322580644
+Age,9,2,F1_Score + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,9,2,F1_Score + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,9,2,F1_Score + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,10,2,Recall + Demographic_Parity_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Age,10,2,Recall + Demographic_Parity_Difference,0.4,False,1,False,True,8,0.25806451612903225
+Age,10,2,Recall + Demographic_Parity_Difference,0.5,False,1,False,True,12,0.3870967741935484
+Age,10,2,Recall + Demographic_Parity_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Age,10,2,Recall + Demographic_Parity_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,10,2,Recall + Demographic_Parity_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,10,2,Recall + Demographic_Parity_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,11,2,Recall + Equal_Opportunity_Difference,0.3,False,0,True,False,20,0.6451612903225806
+Age,11,2,Recall + Equal_Opportunity_Difference,0.4,False,1,False,False,8,0.25806451612903225
+Age,11,2,Recall + Equal_Opportunity_Difference,0.5,False,2,False,False,12,0.3870967741935484
+Age,11,2,Recall + Equal_Opportunity_Difference,0.6,False,2,False,False,14,0.45161290322580644
+Age,11,2,Recall + Equal_Opportunity_Difference,0.654183,True,2,False,False,22,0.7096774193548387
+Age,11,2,Recall + Equal_Opportunity_Difference,0.7,False,1,False,False,20,0.6451612903225806
+Age,11,2,Recall + Equal_Opportunity_Difference,0.8,False,0,True,False,28,0.9032258064516129
+Age,12,2,Recall + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Age,12,2,Recall + False_Positive_Rate_Difference,0.4,False,1,False,True,8,0.25806451612903225
+Age,12,2,Recall + False_Positive_Rate_Difference,0.5,False,0,True,True,12,0.3870967741935484
+Age,12,2,Recall + False_Positive_Rate_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Age,12,2,Recall + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,12,2,Recall + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,12,2,Recall + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,13,2,Demographic_Parity_Difference + Equal_Opportunity_Difference,0.3,False,1,False,False,20,0.6451612903225806
+Age,13,2,Demographic_Parity_Difference + Equal_Opportunity_Difference,0.4,False,3,False,False,8,0.25806451612903225
+Age,13,2,Demographic_Parity_Difference + Equal_Opportunity_Difference,0.5,False,5,False,False,12,0.3870967741935484
+Age,13,2,Demographic_Parity_Difference + Equal_Opportunity_Difference,0.6,False,3,False,False,14,0.45161290322580644
+Age,13,2,Demographic_Parity_Difference + Equal_Opportunity_Difference,0.654183,True,2,False,False,22,0.7096774193548387
+Age,13,2,Demographic_Parity_Difference + Equal_Opportunity_Difference,0.7,False,1,False,False,20,0.6451612903225806
+Age,13,2,Demographic_Parity_Difference + Equal_Opportunity_Difference,0.8,False,0,True,False,28,0.9032258064516129
+Age,14,2,Demographic_Parity_Difference + False_Positive_Rate_Difference,0.3,False,4,False,False,20,0.6451612903225806
+Age,14,2,Demographic_Parity_Difference + False_Positive_Rate_Difference,0.4,False,6,False,False,8,0.25806451612903225
+Age,14,2,Demographic_Parity_Difference + False_Positive_Rate_Difference,0.5,False,4,False,False,12,0.3870967741935484
+Age,14,2,Demographic_Parity_Difference + False_Positive_Rate_Difference,0.6,False,3,False,False,14,0.45161290322580644
+Age,14,2,Demographic_Parity_Difference + False_Positive_Rate_Difference,0.654183,True,2,False,False,22,0.7096774193548387
+Age,14,2,Demographic_Parity_Difference + False_Positive_Rate_Difference,0.7,False,1,False,False,20,0.6451612903225806
+Age,14,2,Demographic_Parity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,False,28,0.9032258064516129
+Age,15,2,Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.3,False,1,False,False,20,0.6451612903225806
+Age,15,2,Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.4,False,3,False,False,8,0.25806451612903225
+Age,15,2,Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.5,False,4,False,False,12,0.3870967741935484
+Age,15,2,Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.6,False,3,False,False,14,0.45161290322580644
+Age,15,2,Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.654183,True,2,False,False,22,0.7096774193548387
+Age,15,2,Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.7,False,1,False,False,20,0.6451612903225806
+Age,15,2,Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,False,28,0.9032258064516129
+Age,16,3,F1_Score + Recall + Demographic_Parity_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Age,16,3,F1_Score + Recall + Demographic_Parity_Difference,0.4,False,0,True,True,8,0.25806451612903225
+Age,16,3,F1_Score + Recall + Demographic_Parity_Difference,0.5,False,0,True,True,12,0.3870967741935484
+Age,16,3,F1_Score + Recall + Demographic_Parity_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Age,16,3,F1_Score + Recall + Demographic_Parity_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,16,3,F1_Score + Recall + Demographic_Parity_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,16,3,F1_Score + Recall + Demographic_Parity_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,17,3,F1_Score + Recall + Equal_Opportunity_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Age,17,3,F1_Score + Recall + Equal_Opportunity_Difference,0.4,False,0,True,True,8,0.25806451612903225
+Age,17,3,F1_Score + Recall + Equal_Opportunity_Difference,0.5,False,0,True,True,12,0.3870967741935484
+Age,17,3,F1_Score + Recall + Equal_Opportunity_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Age,17,3,F1_Score + Recall + Equal_Opportunity_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,17,3,F1_Score + Recall + Equal_Opportunity_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,17,3,F1_Score + Recall + Equal_Opportunity_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,18,3,F1_Score + Recall + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Age,18,3,F1_Score + Recall + False_Positive_Rate_Difference,0.4,False,0,True,True,8,0.25806451612903225
+Age,18,3,F1_Score + Recall + False_Positive_Rate_Difference,0.5,False,0,True,True,12,0.3870967741935484
+Age,18,3,F1_Score + Recall + False_Positive_Rate_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Age,18,3,F1_Score + Recall + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,18,3,F1_Score + Recall + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,18,3,F1_Score + Recall + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,19,3,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Age,19,3,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.4,False,1,False,True,8,0.25806451612903225
+Age,19,3,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.5,False,3,False,True,12,0.3870967741935484
+Age,19,3,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.6,False,2,False,True,14,0.45161290322580644
+Age,19,3,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,19,3,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,19,3,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,20,3,F1_Score + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.3,False,3,False,True,20,0.6451612903225806
+Age,20,3,F1_Score + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.4,False,4,False,True,8,0.25806451612903225
+Age,20,3,F1_Score + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.5,False,3,False,True,12,0.3870967741935484
+Age,20,3,F1_Score + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.6,False,2,False,True,14,0.45161290322580644
+Age,20,3,F1_Score + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,20,3,F1_Score + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,20,3,F1_Score + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,21,3,F1_Score + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Age,21,3,F1_Score + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.4,False,1,False,True,8,0.25806451612903225
+Age,21,3,F1_Score + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.5,False,3,False,True,12,0.3870967741935484
+Age,21,3,F1_Score + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.6,False,2,False,True,14,0.45161290322580644
+Age,21,3,F1_Score + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,21,3,F1_Score + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,21,3,F1_Score + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,22,3,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Age,22,3,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.4,False,1,False,True,8,0.25806451612903225
+Age,22,3,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.5,False,1,False,True,12,0.3870967741935484
+Age,22,3,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Age,22,3,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,22,3,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,22,3,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,23,3,Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Age,23,3,Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.4,False,1,False,True,8,0.25806451612903225
+Age,23,3,Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.5,False,0,True,True,12,0.3870967741935484
+Age,23,3,Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Age,23,3,Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,23,3,Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,23,3,Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,24,3,Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Age,24,3,Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.4,False,1,False,True,8,0.25806451612903225
+Age,24,3,Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.5,False,0,True,True,12,0.3870967741935484
+Age,24,3,Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Age,24,3,Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,24,3,Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,24,3,Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,25,3,Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.3,False,1,False,False,20,0.6451612903225806
+Age,25,3,Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.4,False,3,False,False,8,0.25806451612903225
+Age,25,3,Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.5,False,4,False,False,12,0.3870967741935484
+Age,25,3,Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.6,False,3,False,False,14,0.45161290322580644
+Age,25,3,Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.654183,True,2,False,False,22,0.7096774193548387
+Age,25,3,Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.7,False,1,False,False,20,0.6451612903225806
+Age,25,3,Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,False,28,0.9032258064516129
+Age,26,4,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Age,26,4,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.4,False,0,True,True,8,0.25806451612903225
+Age,26,4,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.5,False,0,True,True,12,0.3870967741935484
+Age,26,4,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Age,26,4,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,26,4,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,26,4,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,27,4,F1_Score + Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Age,27,4,F1_Score + Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.4,False,0,True,True,8,0.25806451612903225
+Age,27,4,F1_Score + Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.5,False,0,True,True,12,0.3870967741935484
+Age,27,4,F1_Score + Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Age,27,4,F1_Score + Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,27,4,F1_Score + Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,27,4,F1_Score + Recall + Demographic_Parity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,28,4,F1_Score + Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Age,28,4,F1_Score + Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.4,False,0,True,True,8,0.25806451612903225
+Age,28,4,F1_Score + Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.5,False,0,True,True,12,0.3870967741935484
+Age,28,4,F1_Score + Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Age,28,4,F1_Score + Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,28,4,F1_Score + Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,28,4,F1_Score + Recall + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,29,4,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Age,29,4,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.4,False,1,False,True,8,0.25806451612903225
+Age,29,4,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.5,False,3,False,True,12,0.3870967741935484
+Age,29,4,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.6,False,2,False,True,14,0.45161290322580644
+Age,29,4,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,29,4,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,29,4,F1_Score + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,30,4,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Age,30,4,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.4,False,1,False,True,8,0.25806451612903225
+Age,30,4,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.5,False,0,True,True,12,0.3870967741935484
+Age,30,4,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Age,30,4,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,30,4,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,30,4,Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129
+Age,31,5,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.3,False,0,True,True,20,0.6451612903225806
+Age,31,5,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.4,False,0,True,True,8,0.25806451612903225
+Age,31,5,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.5,False,0,True,True,12,0.3870967741935484
+Age,31,5,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.6,False,0,True,True,14,0.45161290322580644
+Age,31,5,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.654183,True,0,True,True,22,0.7096774193548387
+Age,31,5,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.7,False,0,True,True,20,0.6451612903225806
+Age,31,5,F1_Score + Recall + Demographic_Parity_Difference + Equal_Opportunity_Difference + False_Positive_Rate_Difference,0.8,False,0,True,True,28,0.9032258064516129

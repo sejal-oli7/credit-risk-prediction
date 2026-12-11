@@ -1561,6 +1561,104 @@ Age Pareto Frontier:
 - Pareto optimality does not establish fairness, eliminate discrimination, or guarantee suitability for real-world lending decisions.
 - The analysis is descriptive and does not establish causal relationships.
 - The analysis uses validation data only; the independent test set was not used.
+## Pareto Frontier Robustness Analysis
+
+### Objective
+
+Evaluated the robustness of the neural network's fairness-performance Pareto frontier under different objective combinations. The analysis investigates whether decision thresholds remain Pareto-optimal when the optimization criteria change.
+
+All experiments use validation predictions only. The independent test set was not accessed.
+
+### Methodology
+
+- **Input:** Fairness-performance trade-off results across seven decision thresholds.
+- **Demographic groups:** Gender and Age.
+- **Objectives:** Five optimization criteria:
+  - F1 Score (maximize)
+  - Recall (maximize)
+  - Demographic Parity Difference (minimize)
+  - Equal Opportunity Difference (minimize)
+  - False Positive Rate Difference (minimize)
+- **Objective combinations:** All 31 non-empty subsets of the five objectives.
+- **Total evaluations:** 434 threshold-level records (31 combinations × 7 thresholds × 2 demographic groups).
+- **Selected threshold:** 0.654183.
+- **Pareto dominance:** A solution is dominated when another solution performs at least as well across every selected objective and strictly better in at least one objective.
+
+Fairness minimization objectives were transformed into maximization objectives for consistent Pareto dominance evaluation.
+
+### Results
+
+**Selected threshold robustness**
+
+| Group | Pareto appearances | Frequency |
+|---|---:|---:|
+| Gender | 22/31 | 70.97% |
+| Age | 22/31 | 70.97% |
+
+**Threshold Pareto frequency**
+
+| Threshold | Gender | Age |
+|---:|---:|---:|
+| 0.30 | 20/31 | 20/31 |
+| 0.40 | 8/31 | 8/31 |
+| 0.50 | 8/31 | 12/31 |
+| 0.60 | 14/31 | 14/31 |
+| 0.654183 | 22/31 | 22/31 |
+| 0.70 | 20/31 | 20/31 |
+| 0.80 | 28/31 | 28/31 |
+
+The selected threshold remained Pareto-optimal in 70.97% of objective combinations for both demographic groups.
+
+Threshold 0.80 had the highest frontier frequency (28/31), but frontier frequency alone does not establish that it is the best operational threshold. Its previously measured validation recall was only 0.1176.
+
+**Objective-count sensitivity**
+
+| Objective Count | Gender Average Frontier Size | Age Average Frontier Size |
+|---:|---:|---:|
+| 1 | 1.0 | 1.0 |
+| 2 | 3.0 | 3.1 |
+| 3 | 4.8 | 5.0 |
+| 4 | 6.0 | 6.2 |
+| 5 | 7.0 | 7.0 |
+
+The average Pareto frontier size increased as more objectives were included. This is consistent with the increasing difficulty of dominating another threshold across multiple optimization criteria.
+
+### Interpretation
+
+- The selected threshold demonstrates reasonable robustness to objective selection, remaining Pareto-optimal in 22 of 31 combinations.
+- Gender and Age show identical selected-threshold robustness frequencies.
+- Threshold 0.80 appears most frequently on the frontier, but its low recall illustrates why fairness and predictive performance must be considered together.
+- Increasing the number of objectives generally produces larger Pareto frontiers because dominance becomes more difficult.
+
+These frequencies are descriptive sensitivity measures, not probabilities or statistical confidence estimates. The 31 objective combinations overlap and are not independent experiments.
+
+### Generated Reports
+
+**Scripts**
+- `src/neural_network_fairness_pareto_robustness.py`
+- `src/neural_network_fairness_pareto_robustness_visualization.py`
+
+**CSV Reports**
+- `reports/neural_network_fairness_pareto_robustness.csv`
+- `reports/neural_network_fairness_pareto_robustness_summary.csv`
+
+**Visualizations**
+
+![Threshold Pareto Frequency](reports/figures/neural_network_fairness_pareto_robustness_frequency.png)
+
+*Figure: Pareto frontier frequency across decision thresholds for Gender and Age.*
+
+![Objective Count Sensitivity](reports/figures/neural_network_fairness_pareto_robustness_objective_sensitivity.png)
+
+*Figure: Average Pareto-optimal threshold count across objective combinations.*
+
+### Data Integrity
+
+- Detailed report: 434 rows × 11 columns.
+- Summary report: 62 rows × 7 columns.
+- Missing values: 0.
+- Duplicate records: 0.
+- Independent test set: Not used.
 
 **Experimental configuration:**
 - Bootstrap iterations: `1,000` per demographic group
