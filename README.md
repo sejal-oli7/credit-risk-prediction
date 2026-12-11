@@ -1479,7 +1479,88 @@ Key observations:
 - `reports/neural_network_fairness_performance_tradeoff.csv`
 - 14 records (7 thresholds × 2 demographic categories)
 - 14 columns
+### Fairness–Performance Pareto Frontier Analysis
 
+A multi-objective Pareto frontier analysis was conducted to identify non-dominated classification thresholds across predictive performance and demographic fairness objectives.
+
+**Configuration:**
+- Model: Regularized neural network (`neural_network_regularized_l2.keras`)
+- Evaluation dataset: Validation set only
+- Validation applicants: 49,202
+- Demographic categories: Gender and Age
+- Evaluated thresholds: 0.30, 0.40, 0.50, 0.60, 0.654183, 0.70, 0.80
+- Selected operating threshold: 0.654183
+
+**Optimization Objectives:**
+
+The analysis considered five objectives simultaneously:
+
+| Objective | Optimization Direction |
+|---|---|
+| F1-score | Maximize |
+| Recall | Maximize |
+| Demographic Parity Difference | Minimize |
+| Equal Opportunity Difference | Minimize |
+| False Positive Rate Difference | Minimize |
+
+Equalized Odds Difference was excluded as a separate optimization objective because it is defined as the maximum of Equal Opportunity Difference and False Positive Rate Difference. Including it would introduce a redundant objective.
+
+**Methodology:**
+
+Each threshold was evaluated using the five objectives for Gender and Age separately.
+
+A threshold was considered Pareto-optimal if no other evaluated threshold performed at least as well across every objective and strictly better in at least one objective.
+
+Fairness gaps were converted into minimization objectives, while F1-score and Recall were treated as maximization objectives.
+
+The analysis used the previously generated validation-only performance and subgroup fairness metrics. The independent test set was not used.
+
+**Pareto Frontier Results:**
+
+| Demographic Category | Evaluated Thresholds | Pareto-Optimal Thresholds | Dominated Thresholds |
+|---|---:|---:|---:|
+| Gender | 7 | 7 | 0 |
+| Age | 7 | 7 | 0 |
+
+All seven evaluated thresholds were Pareto-optimal for both demographic categories.
+
+The selected operating threshold of `0.654183` was also Pareto-optimal for Gender and Age.
+
+**Key Findings:**
+
+- No evaluated threshold dominated another across all five optimization objectives.
+- Lower thresholds generally offered higher recall, while higher thresholds reduced demographic fairness gaps.
+- Intermediate thresholds provided stronger F1-score performance.
+- All seven thresholds remained on the Pareto frontier because improvements in some objectives involved trade-offs in others.
+- Being Pareto-optimal does not mean that a threshold is equally fair, equally useful, or suitable for deployment.
+- The Pareto frontier provides a structured way to understand competing objectives rather than identifying one universally optimal threshold.
+
+**Generated Visualizations:**
+
+Gender Pareto Frontier:
+
+![Gender Fairness Pareto Frontier](reports/figures/neural_network_gender_fairness_pareto.png)
+
+Age Pareto Frontier:
+
+![Age Fairness Pareto Frontier](reports/figures/neural_network_age_fairness_pareto.png)
+
+**Generated Report:**
+- `reports/neural_network_fairness_pareto_frontier.csv`
+- 14 records (7 thresholds × 2 demographic categories)
+- 16 columns
+
+**Generated Figures:**
+- `reports/figures/neural_network_gender_fairness_pareto.png`
+- `reports/figures/neural_network_age_fairness_pareto.png`
+
+**Limitations:**
+
+- Pareto optimality is relative only to the seven evaluated thresholds and five selected objectives.
+- A larger or continuous threshold search could identify additional trade-off solutions.
+- Pareto optimality does not establish fairness, eliminate discrimination, or guarantee suitability for real-world lending decisions.
+- The analysis is descriptive and does not establish causal relationships.
+- The analysis uses validation data only; the independent test set was not used.
 
 **Experimental configuration:**
 - Bootstrap iterations: `1,000` per demographic group
