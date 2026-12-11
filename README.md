@@ -1660,6 +1660,44 @@ These frequencies are descriptive sensitivity measures, not probabilities or sta
 - Duplicate records: 0.
 - Independent test set: Not used.
 
+### Intersectional Fairness Bootstrap Confidence Intervals
+
+To assess the sampling variability of intersectional fairness
+metrics, a stratified bootstrap analysis was performed using
+the validation-set confusion matrix counts.
+
+**Configuration:**
+- Bootstrap iterations: 2,000
+- Random seed: 42
+- Confidence level: 95%
+- Confidence interval method: Percentile Bootstrap
+- Eligible intersectional groups: 11
+- Excluded groups: 1 (insufficient positive-class support)
+
+**Bootstrap Results:**
+
+| Fairness Metric | Bootstrap Mean | 95% Confidence Interval |
+|---|---:|---:|
+| Demographic Parity Difference | 0.43855 | [0.40552, 0.47252] |
+| Equal Opportunity Difference | 0.69778 | [0.59011, 0.79612] |
+| False Positive Rate Difference | 0.40349 | [0.36796, 0.43865] |
+| Equalized Odds Difference | 0.69778 | [0.59011, 0.79612] |
+
+**Methodological Notes:**
+
+- Resampling was performed separately within each eligible
+  intersectional group's actual-default and actual-non-default
+  classes.
+- The class counts were held fixed during resampling.
+- These intervals quantify conditional variability in the
+  observed prediction outcomes, not model-training variability
+  or uncertainty in demographic group prevalence.
+- The analysis used fixed validation predictions. The independent
+  test set was not used.
+- Bootstrap confidence intervals should not be interpreted as
+  evidence of causality or as proof that disparities generalize
+  to the entire population.
+
 **Experimental configuration:**
 - Bootstrap iterations: `1,000` per demographic group
 - Total bootstrap samples: `2,000`
