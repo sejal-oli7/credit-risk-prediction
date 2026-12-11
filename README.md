@@ -1850,3 +1850,113 @@ The results demonstrate that Equalized Odds Difference was predominantly determi
 - The model has not been evaluated in a real lending environment.
 
 The Neural Network is an experimental research model and is not approved for real-world lending decisions.
+
+## Intersectional Fairness Threshold Sensitivity Analysis
+
+### Objective
+
+Evaluated how classification threshold changes affect fairness metrics and predictive performance across Gender × Age intersectional groups.
+
+The analysis uses the existing validation predictions and does not retrain the neural network or access the independent test set.
+
+### Experimental Configuration
+
+| Configuration | Value |
+|---|---|
+| Dataset | Home Credit Default Risk |
+| Prediction split | Validation |
+| Validation applicants | 49,202 |
+| Eligible intersectional applicants | 48,951 |
+| Total intersectional groups | 12 |
+| Eligible groups | 11 |
+| Excluded group | M_65+ |
+| Minimum group size | 100 |
+| Minimum class support | 20 |
+| Threshold range | 0.30–0.80 |
+| Threshold step | 0.05 |
+| Selected threshold | 0.654183 |
+| Number of thresholds | 12 |
+
+The M_65+ group was excluded from the primary fairness comparisons because it contained only 9 actual default cases, below the minimum positive-class support requirement of 20.
+
+The same 11 eligible groups were maintained across all thresholds to ensure consistent comparisons.
+
+### Evaluation Metrics
+
+**Group-level predictive performance**
+
+- Accuracy
+- Precision
+- Recall / True Positive Rate
+- False Positive Rate
+- F1-score
+- Selection rate
+- Confusion matrix counts
+
+**Intersectional fairness metrics**
+
+- Demographic Parity Difference
+- Demographic Parity Ratio
+- Equal Opportunity Difference
+- False Positive Rate Difference
+- Equalized Odds Difference
+
+Selection rate represents the proportion of applicants classified as predicted defaults, not the proportion approved for credit.
+
+### Threshold Sensitivity Results
+
+| Threshold | DP Difference | EO Difference | FPR Difference | Equalized Odds Difference | Mean Group Accuracy | Mean Group F1 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.30 | 0.6236 | 0.4062 | 0.6232 | 0.6232 | 0.4137 | 0.1978 |
+| 0.35 | 0.6705 | 0.5000 | 0.6649 | 0.6649 | 0.4843 | 0.2110 |
+| 0.40 | 0.6908 | 0.6250 | 0.6774 | 0.6774 | 0.5493 | 0.2240 |
+| 0.45 | 0.6940 | 0.6562 | 0.6761 | 0.6761 | 0.6085 | 0.2383 |
+| 0.50 | 0.6728 | 0.8362 | 0.6460 | 0.8362 | 0.6576 | 0.2412 |
+| 0.55 | 0.6347 | 0.8695 | 0.6024 | 0.8695 | 0.7088 | 0.2520 |
+| 0.60 | 0.5470 | 0.8016 | 0.5109 | 0.8016 | 0.7626 | 0.2672 |
+| 0.65 | 0.4463 | 0.7066 | 0.4111 | 0.7066 | 0.8131 | 0.2752 |
+| **0.654183** | **0.4384** | **0.6969** | **0.4034** | **0.6969** | **0.8174** | **0.2766** |
+| 0.70 | 0.3354 | 0.6408 | 0.2971 | 0.6408 | 0.8536 | 0.2595 |
+| 0.75 | 0.2376 | 0.4951 | 0.2049 | 0.4951 | 0.8822 | 0.2292 |
+| 0.80 | 0.1315 | 0.2621 | 0.1148 | 0.2621 | 0.9011 | 0.1554 |
+
+### Key Findings
+
+1. Mean group accuracy increased from 0.4137 at threshold 0.30 to 0.9011 at threshold 0.80.
+2. Equalized Odds Difference reached its highest value of 0.8695 at threshold 0.55.
+3. The lowest Equalized Odds Difference was 0.2621 at threshold 0.80.
+4. Demographic Parity Difference decreased from its maximum of 0.6940 at threshold 0.45 to 0.1315 at threshold 0.80.
+5. At the selected threshold of 0.654183, Equalized Odds Difference was 0.6969 and mean group accuracy was 0.8174.
+6. Mean group F1 reached 0.2766 at the selected threshold, compared with 0.1554 at threshold 0.80.
+
+### Interpretation
+
+The results demonstrate that fairness measurements and predictive performance are sensitive to classification threshold selection.
+
+Higher thresholds generally increased group-level accuracy while reducing the measured fairness gaps in this experiment. However, the improvement in fairness gaps at higher thresholds was accompanied by a reduction in mean group F1-score.
+
+Therefore, minimizing a single fairness metric does not necessarily produce the best overall classification outcome.
+
+Threshold selection involves trade-offs between predictive performance and multiple fairness objectives.
+
+These findings are descriptive and do not establish causal discrimination.
+
+### Methodological Notes
+
+- All threshold comparisons use the same validation applicants and eligible intersectional groups.
+- The saved `Predicted_Class` values are reused at threshold 0.654183 to preserve consistency with the original intersectional fairness report.
+- Predictions at other thresholds are recalculated using saved predicted probabilities.
+- One selected-threshold boundary mismatch was within the documented probability-rounding tolerance.
+- The independent test set was not used for threshold sensitivity analysis.
+
+### Generated Artifacts
+
+**Source code**
+
+- `src/neural_network_intersectional_threshold_sensitivity.py`
+
+**Reports**
+
+- `reports/neural_network_intersectional_threshold_group_metrics.csv`
+- `reports/neural_network_intersectional_threshold_fairness_gaps.csv`
+- `reports/neural_network_intersectional_threshold_sensitivity_summary.csv`
