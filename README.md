@@ -2075,3 +2075,180 @@ The minimum subgroup accuracy constraints are experimental evaluation requiremen
 
 - `reports/neural_network_intersectional_threshold_optimization.csv`
 - `reports/neural_network_intersectional_threshold_optimization_summary.csv`
+
+---
+
+## Intersectional Fairness Robustness Across Random Seeds
+
+### Objective
+
+Evaluate whether neural network predictive performance and Gender × Age intersectional fairness measurements remain consistent when the same model architecture is retrained using different random seeds.
+
+Unlike bootstrap-based sensitivity analysis, this experiment independently retrains the neural network five times while keeping the training and validation datasets fixed.
+
+The independent test set remains untouched.
+
+### Methodology
+
+**Random seeds:**
+
+- 42
+- 21
+- 100
+- 2026
+- 7
+
+**Experimental configuration:**
+
+| Parameter | Configuration |
+|---|---|
+| Model | Regularized neural network |
+| Architecture | 256 → 128 → 64 → 1 |
+| L2 regularization | 0.001 |
+| Dropout | 0.0 |
+| Optimizer | Adam |
+| Learning rate | 0.001 |
+| Maximum epochs | 20 |
+| Batch size | 512 |
+| Early stopping monitor | Validation AUC |
+| Early stopping patience | 3 |
+| Class weighting | Balanced, calculated from training labels |
+| Classification threshold | 0.654183 |
+| Random seeds | 5 |
+| Training applicants | 196,806 |
+| Validation applicants | 49,202 |
+| Input features | 254 |
+| Independent test set | Not accessed |
+
+**Data preparation:**
+
+- Reproduces the existing stratified training and validation split.
+- Fits preprocessing exclusively on training data.
+- Applies the fitted preprocessing pipeline to validation data.
+- Calculates class weights using training labels only.
+- Keeps the same training and validation applicants across all five runs.
+- Uses different TensorFlow random seeds for model initialization and training randomness.
+
+**Fairness evaluation:**
+
+The analysis evaluates 12 Gender × Age intersectional groups using the existing eligibility requirements:
+
+- Minimum group size: 100 applicants.
+- Minimum actual positive support: 20.
+- Minimum actual negative support: 20.
+
+Eleven groups satisfy all eligibility requirements. The M_65+ group is excluded from aggregate fairness comparisons because its actual positive support is below 20.
+
+The validation set contains 32,464 female applicants, 16,737 male applicants, and one XNA applicant. The XNA applicant is not included in the F/M intersectional groups.
+
+Therefore:
+
+- Total validation applicants: 49,202.
+- Applicants represented in F/M intersectional groups: 49,201.
+- Applicants in the 11 eligible groups: 48,951.
+- Eligible groups: 11.
+- Excluded groups: 1.
+
+### Model Performance Across Five Seeds
+
+| Seed | Accuracy | Precision | Recall | F1 Score | ROC-AUC | Average Precision |
+|---:|---:|---:|---:|---:|---:|---:|
+| 42 | 0.8408 | 0.2356 | 0.4330 | 0.3051 | 0.7484 | 0.2237 |
+| 21 | 0.8444 | 0.2395 | 0.4262 | 0.3067 | 0.7483 | 0.2241 |
+| 100 | 0.8383 | 0.2312 | 0.4315 | 0.3011 | 0.7487 | 0.2228 |
+| 2026 | 0.8426 | 0.2353 | 0.4220 | 0.3021 | 0.7485 | 0.2243 |
+| 7 | 0.8442 | 0.2385 | 0.4242 | 0.3054 | 0.7483 | 0.2218 |
+
+### Performance Stability Summary
+
+| Metric | Mean | Standard Deviation | Range |
+|---|---:|---:|---:|
+| Accuracy | 0.8421 | 0.0026 | 0.0062 |
+| Precision | 0.2360 | 0.0033 | 0.0083 |
+| Recall | 0.4274 | 0.0047 | 0.0111 |
+| F1 Score | 0.3041 | 0.0024 | 0.0056 |
+| ROC-AUC | 0.7484 | 0.0002 | 0.0005 |
+| Average Precision | 0.2233 | 0.0010 | 0.0026 |
+
+### Intersectional Fairness Stability
+
+All five runs use the same classification threshold of 0.654183 and the same 11 eligible intersectional groups.
+
+| Fairness Metric | Mean | Standard Deviation | Range |
+|---|---:|---:|---:|
+| Demographic Parity Difference | 0.4325 | 0.0046 | 0.0098 |
+| Demographic Parity Ratio | 0.0316 | 0.0041 | 0.0093 |
+| Equal Opportunity Difference | 0.7066 | 0.0097 | 0.0194 |
+| False Positive Rate Difference | 0.3957 | 0.0058 | 0.0135 |
+| Equalized Odds Difference | 0.7066 | 0.0097 | 0.0194 |
+| Mean Group Accuracy | 0.8197 | 0.0031 | 0.0069 |
+| Mean Group F1 | 0.2761 | 0.0025 | 0.0065 |
+
+### Key Findings
+
+1. **Strong ROC-AUC stability:** ROC-AUC has a mean of 0.7484 and a standard deviation of approximately 0.0002 across five independently trained models.
+2. **Consistent predictive performance:** The F1-score ranges from 0.3011 to 0.3067, indicating relatively small variation across random seeds.
+3. **Stable fairness measurements:** Equal Opportunity Difference ranges from approximately 0.6969 to 0.7163 across the five runs.
+4. **Persistent demographic disparities:** Demographic Parity Difference averages 0.4325, while Equalized Odds Difference averages 0.7066. These substantial gaps remain present across all five runs.
+5. **Consistent subgroup eligibility:** All five runs retain the same 11 eligible groups and the same excluded M_65+ group.
+6. **Limited seed sensitivity:** The observed performance and fairness metrics vary only modestly across the five random seeds.
+
+### Interpretation
+
+The results indicate that the selected neural network's predictive performance is relatively stable across the five tested random seeds.
+
+The intersectional fairness measurements are also relatively stable. However, stability does not imply fairness.
+
+The consistently large Demographic Parity and Equalized Odds differences indicate that substantial disparities remain across the evaluated Gender × Age groups, regardless of the random seed used for model training.
+
+These findings suggest that the observed intersectional disparities are not merely an artifact of one particular model initialization.
+
+This experiment evaluates robustness to training randomness under a fixed data split and classification threshold. It does not establish fairness, eliminate bias, or demonstrate generalization to unseen populations.
+
+### Methodological Notes and Limitations
+
+- All five models use the same training and validation split.
+- Only the random seed changes between training runs.
+- The selected classification threshold of 0.654183 is fixed across all five runs for comparability. It was selected in earlier validation-based analysis.
+- Consequently, these results are validation-based robustness measurements, not independent estimates of generalization performance.
+- The independent test set is never accessed.
+- The five random seeds provide a limited descriptive assessment of training variability, not a statistical guarantee across all possible random initializations.
+- The XNA applicant is excluded rather than assigned to either the female or male category.
+- M_65+ is retained in group-level reporting but excluded from aggregate fairness comparisons because its actual positive support is below the eligibility requirement.
+- Demographic Parity Difference measures differences in predicted-default rates, not credit approval rates.
+- Fairness metrics are descriptive and do not establish causal discrimination.
+- Stable fairness gaps should not be interpreted as evidence that the model is fair.
+
+### Visualizations
+
+**Model performance stability**
+
+![Performance stability](reports/figures/neural_network_intersectional_seed_performance_stability.png)
+
+**Intersectional fairness stability**
+
+![Fairness stability](reports/figures/neural_network_intersectional_seed_fairness_stability.png)
+
+**Metric variability across random seeds**
+
+![Metric variability](reports/figures/neural_network_intersectional_seed_metric_variability.png)
+
+### Generated Artifacts
+
+**Implementation:**
+
+- `src/neural_network_intersectional_model_seed_stability.py`
+- `src/neural_network_intersectional_model_seed_stability_visualization.py`
+
+**Reports:**
+
+- `reports/neural_network_intersectional_seed_performance.csv`
+- `reports/neural_network_intersectional_seed_group_metrics.csv`
+- `reports/neural_network_intersectional_seed_fairness.csv`
+- `reports/neural_network_intersectional_seed_stability_summary.csv`
+
+**Visualizations:**
+
+- `reports/figures/neural_network_intersectional_seed_performance_stability.png`
+- `reports/figures/neural_network_intersectional_seed_fairness_stability.png`
+- `reports/figures/neural_network_intersectional_seed_metric_variability.png`
