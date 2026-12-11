@@ -1,0 +1,4 @@
+Gender,Applicant_Count,Included_In_Primary_Analysis,Reason
+F,32464,True,Included
+M,16737,True,Included
+XNA,1,False,Outside F/M primary comparison
