@@ -1960,3 +1960,118 @@ These findings are descriptive and do not establish causal discrimination.
 - `reports/neural_network_intersectional_threshold_group_metrics.csv`
 - `reports/neural_network_intersectional_threshold_fairness_gaps.csv`
 - `reports/neural_network_intersectional_threshold_sensitivity_summary.csv`
+
+---
+
+## Intersectional Fairness Threshold Optimization
+
+### Objective
+
+Identify Pareto-optimal classification thresholds for the neural network using intersectional Gender × Age fairness and subgroup performance metrics.
+
+The analysis evaluates three competing objectives while enforcing minimum subgroup accuracy constraints.
+
+All experiments use validation predictions only. The independent test set remains untouched.
+
+### Methodology
+
+**Optimization objectives:**
+
+| Objective | Direction | Description |
+|---|---|---|
+| Mean Group F1 | Maximize | Average F1 across 11 eligible intersectional groups |
+| Equalized Odds Difference | Minimize | Maximum of the TPR gap and FPR gap |
+| Demographic Parity Difference | Minimize | Difference between maximum and minimum predicted-default rates |
+
+**Accuracy constraints:**
+
+Three minimum subgroup accuracy constraints are evaluated:
+
+- 0.50 — relaxed constraint
+- 0.60 — primary constraint
+- 0.70 — stricter constraint
+
+A threshold is feasible only when the minimum accuracy across all 11 eligible intersectional groups meets the specified constraint.
+
+**Pareto optimization:**
+
+- Uses dominance-based Pareto frontier identification.
+- Maximizes Mean Group F1.
+- Minimizes Equalized Odds Difference and Demographic Parity Difference.
+- Identifies a separate Pareto frontier for each accuracy constraint.
+- Does not use an arbitrary weighted fairness-performance score.
+
+### Experimental Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Model | Regularized neural network with L2 |
+| Prediction source | Saved validation predictions |
+| Selected threshold | 0.654183 |
+| Candidate thresholds | 12 |
+| Eligible intersectional groups | 11 |
+| Applicants evaluated | 48,951 |
+| Accuracy constraints | 0.50, 0.60, 0.70 |
+| Pareto tolerance | 1e-12 |
+| Independent test set | Not accessed |
+
+### Optimization Results
+
+| Minimum Accuracy | Feasible Thresholds | Pareto-optimal Thresholds |
+|---:|---:|---:|
+| 0.50 | 6 | 4 |
+| 0.60 | 4 | 4 |
+| 0.70 | 2 | 2 |
+
+**Pareto-optimal candidates:**
+
+| Threshold | Mean Group F1 | Equalized Odds Difference | Demographic Parity Difference | Minimum Group Accuracy |
+|---:|---:|---:|---:|---:|
+| 0.654183 | 0.2766 | 0.6969 | 0.4384 | 0.6015 |
+| 0.700000 | 0.2595 | 0.6408 | 0.3354 | 0.6876 |
+| 0.750000 | 0.2292 | 0.4951 | 0.2376 | 0.7583 |
+| 0.800000 | 0.1554 | 0.2621 | 0.1315 | 0.8135 |
+
+The same four thresholds form the Pareto frontier under both the 0.50 and 0.60 constraints.
+
+Under the stricter 0.70 constraint, only thresholds 0.75 and 0.80 remain feasible and Pareto-optimal.
+
+### Key Findings
+
+1. **Performance-oriented candidate:** Threshold 0.654183 achieves the highest Mean Group F1 of 0.2766 among feasible candidates under the 0.60 constraint.
+2. **Fairness-gap-oriented candidate:** Threshold 0.80 achieves the lowest Equalized Odds Difference (0.2621) and Demographic Parity Difference (0.1315).
+3. **Performance-fairness trade-off:** Increasing the threshold reduces measured fairness gaps but also reduces Mean Group F1. At 0.80, Mean Group F1 decreases to 0.1554.
+4. **Constraint sensitivity:** The previously selected threshold 0.654183 is feasible and Pareto-optimal under the 0.50 and 0.60 constraints, but infeasible under the 0.70 constraint.
+5. **No universally optimal threshold:** Multiple Pareto-optimal candidates remain because performance and fairness objectives compete.
+
+### Interpretation
+
+Under the primary minimum subgroup accuracy constraint of 0.60, threshold 0.654183 remains a defensible performance-oriented choice.
+
+Threshold 0.80 offers smaller measured fairness gaps, but its substantially lower Mean Group F1 illustrates the cost of prioritizing these objectives.
+
+Pareto optimality indicates that no other feasible candidate is at least as good across every selected objective and strictly better in at least one. It does not establish that a model is fair, unbiased, or free from discrimination.
+
+The minimum subgroup accuracy constraints are experimental evaluation requirements, not universal fairness standards.
+
+### Methodological Notes and Limitations
+
+- All optimization uses existing validation-only intersectional reports.
+- The independent test set is never accessed.
+- The same 11 eligible intersectional groups are evaluated across all thresholds.
+- Mean Group F1 gives equal weight to each eligible subgroup rather than weighting by subgroup population.
+- The 12 candidate thresholds form a discrete search space; the analysis does not establish a globally optimal continuous threshold.
+- Demographic Parity Difference measures differences in predicted-default rates, not credit approval rates.
+- Fairness metrics are descriptive and do not establish causal discrimination.
+- The 0.50, 0.60, and 0.70 constraints are sensitivity-analysis settings.
+
+### Generated Artifacts
+
+**Implementation:**
+
+- `src/neural_network_intersectional_threshold_optimization.py`
+
+**Reports:**
+
+- `reports/neural_network_intersectional_threshold_optimization.csv`
+- `reports/neural_network_intersectional_threshold_optimization_summary.csv`

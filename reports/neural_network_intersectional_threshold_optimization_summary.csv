@@ -1,0 +1,4 @@
+Minimum_Accuracy_Constraint,Feasible_Threshold_Count,Pareto_Optimal_Count,Feasible_Thresholds,Pareto_Optimal_Thresholds,Highest_Mean_Group_F1_Thresholds,Lowest_Equalized_Odds_Thresholds,Lowest_Demographic_Parity_Thresholds,Selected_Threshold_Feasible,Selected_Threshold_Pareto_Optimal
+0.5,6,4,"0.600000, 0.650000, 0.654183, 0.700000, 0.750000, 0.800000","0.654183, 0.700000, 0.750000, 0.800000",0.654183,0.800000,0.800000,True,True
+0.6,4,4,"0.654183, 0.700000, 0.750000, 0.800000","0.654183, 0.700000, 0.750000, 0.800000",0.654183,0.800000,0.800000,True,True
+0.7,2,2,"0.750000, 0.800000","0.750000, 0.800000",0.750000,0.800000,0.800000,False,False
