@@ -1,0 +1,18 @@
+Group_Type,Group,Applicant_Count,Actual_Default_Support,Actual_Non_Default_Support,Eligible_For_Calibration,Exclusion_Reason
+Gender,F,32464,,,,
+Gender,M,16737,,,,
+Gender,XNA,1,,,,
+Gender x Age,F_Under25,1041,131.0,910.0,True,Eligible
+Gender x Age,F_25-34,6725,651.0,6074.0,True,Eligible
+Gender x Age,F_35-44,8493,681.0,7812.0,True,Eligible
+Gender x Age,F_45-54,7798,450.0,7348.0,True,Eligible
+Gender x Age,F_55-64,7400,347.0,7053.0,True,Eligible
+Gender x Age,F_65+,1007,32.0,975.0,True,Eligible
+Gender x Age,M_Under25,906,103.0,803.0,True,Eligible
+Gender x Age,M_25-34,4733,573.0,4160.0,True,Eligible
+Gender x Age,M_35-44,5022,500.0,4522.0,True,Eligible
+Gender x Age,M_45-54,3563,335.0,3228.0,True,Eligible
+Gender x Age,M_55-64,2263,160.0,2103.0,True,Eligible
+Gender x Age,M_65+,250,9.0,241.0,False,Insufficient default support
+Population,Validation,49202,,,True,
+Population,Eligible Intersectional Groups,48951,,,True,

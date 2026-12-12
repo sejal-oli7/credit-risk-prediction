@@ -2431,3 +2431,155 @@ Prediction confidence should not be interpreted as proof of prediction reliabili
 
 - `reports/neural_network_intersectional_prediction_confidence.csv`
 - `reports/neural_network_intersectional_prediction_confidence_audit.csv`
+
+---
+
+## Contribution 22: Intersectional Prediction Calibration and Reliability Analysis
+
+This experiment evaluates whether the selected neural network's predicted default probabilities align with observed default rates across Gender × Age groups.
+
+The objective is to investigate probability calibration at both the overall validation-population level and the intersectional subgroup level.
+
+### Methodology
+
+The analysis uses the saved validation predictions and evaluates the following calibration metrics:
+
+- Brier Score.
+- Mean predicted probability.
+- Observed default rate.
+- Calibration Gap.
+- Expected Calibration Error (ECE).
+- Maximum Calibration Error (MCE).
+
+Calibration Gap is defined as:
+
+\[
+Calibration\ Gap =
+Mean\ Predicted\ Probability
+-
+Observed\ Default\ Rate
+\]
+
+A positive calibration gap indicates that predicted default probabilities exceed the observed default rate on average.
+
+The Brier Score measures the mean squared difference between predicted probabilities and actual binary outcomes:
+
+\[
+Brier\ Score =
+\frac{1}{N}
+\sum_{i=1}^{N}(p_i-y_i)^2
+\]
+
+Where:
+
+- \(p_i\) represents the predicted probability of default.
+- \(y_i\) represents the actual binary outcome.
+- \(N\) represents the number of applicants.
+
+The reliability analysis uses ten fixed-width probability bins:
+
+- 0.0–0.1
+- 0.1–0.2
+- 0.2–0.3
+- 0.3–0.4
+- 0.4–0.5
+- 0.5–0.6
+- 0.6–0.7
+- 0.7–0.8
+- 0.8–0.9
+- 0.9–1.0
+
+Expected Calibration Error is calculated as the weighted average of the absolute differences between mean predicted probabilities and observed default rates across non-empty bins.
+
+Maximum Calibration Error represents the largest absolute calibration gap across non-empty bins.
+
+The analysis also evaluates calibration separately for the overall validation population and each eligible Gender × Age intersection.
+
+The existing group eligibility requirements are retained:
+
+- Minimum group size: 100 applicants.
+- Minimum actual default support: 20 applicants.
+- Minimum actual non-default support: 20 applicants.
+
+Eleven intersectional groups are eligible for calibration analysis. M_65+ remains in the audit report but is excluded from eligible comparisons because it has only nine actual default cases.
+
+### Key Findings
+
+The overall validation population contains 49,202 applicants.
+
+| Metric | Overall result |
+|---|---:|
+| Brier Score | 0.193155 |
+| Mean Predicted Probability | 0.404250 |
+| Observed Default Rate | 0.080728 |
+| Calibration Gap | +0.323522 |
+| Expected Calibration Error | 0.323522 |
+| Maximum Calibration Error | 0.512188 |
+
+The overall reliability analysis shows substantial overprediction across all ten probability bins.
+
+**Selected subgroup findings:**
+
+1. M_Under25 has the highest calibration gap at approximately 0.489845.
+2. F_65+ has the lowest calibration gap at approximately 0.224096.
+3. M_Under25 has the highest Brier Score at approximately 0.345975.
+4. F_65+ has the lowest Brier Score at approximately 0.093226.
+5. The overall observed default rate is approximately 8.07%, while the mean predicted default probability is approximately 40.43%.
+
+### Reliability Analysis
+
+Selected overall probability-bin results:
+
+| Probability Bin | Mean Predicted Probability | Observed Default Rate |
+|---|---:|---:|
+| 0.0–0.1 | 0.076303 | 0.013231 |
+| 0.5–0.6 | 0.550606 | 0.095428 |
+| 0.7–0.8 | 0.746041 | 0.233853 |
+| 0.9–1.0 | 0.915271 | 0.500000 |
+
+The observed default rate increases across higher probability bins, indicating that the model retains some ability to rank applicants by predicted risk.
+
+However, the predicted probabilities substantially exceed the corresponding observed default rates in every overall probability bin.
+
+### Interpretation
+
+The results indicate substantial probability overprediction in the validation population.
+
+The overall mean predicted probability is approximately 40.43%, compared with an observed default rate of approximately 8.07%.
+
+The subgroup analysis also reveals differences in calibration quality across Gender × Age intersections.
+
+M_Under25 has the largest average calibration gap, whereas F_65+ has the smallest average calibration gap among eligible groups.
+
+These differences are descriptive and should not be interpreted as evidence of causal demographic effects.
+
+The Brier Score and calibration metrics measure different aspects of probabilistic prediction quality. A lower Brier Score does not necessarily imply a smaller calibration gap.
+
+### Methodological Notes and Limitations
+
+- Only saved validation predictions are used.
+- Actual validation labels are obtained from the saved prediction file.
+- Demographic information is restricted to applicant ID, gender and date of birth.
+- The source TARGET column is not loaded by this analysis.
+- The independent test set is not accessed.
+- No model retraining or probability recalibration is performed.
+- No classification threshold is optimized.
+- The existing Gender × Age grouping and eligibility rules are reused.
+- XNA is excluded from the primary F/M intersectional comparison.
+- Ten fixed-width probability bins are used for reliability analysis.
+- ECE and MCE depend on the selected binning strategy.
+- MCE can be sensitive to bins containing relatively few applicants.
+- The analysis evaluates probability calibration, not epistemic uncertainty.
+- The results are descriptive and do not establish causal discrimination or fairness.
+
+### Generated Artifacts
+
+**Implementation:**
+
+- `src/neural_network_intersectional_calibration.py`
+
+**Reports:**
+
+- `reports/neural_network_intersectional_calibration.csv`
+- `reports/neural_network_intersectional_calibration_reliability.csv`
+- `reports/neural_network_intersectional_calibration_audit.csv`
