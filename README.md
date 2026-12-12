@@ -2930,3 +2930,187 @@ The results provide evidence about reproducibility under the selected bootstrap 
 - `reports/figures/neural_network_intersectional_calibration_mean_ci_width.png`
 - `reports/figures/neural_network_intersectional_calibration_endpoint_variability.png`
 - `reports/figures/neural_network_intersectional_calibration_ci_width_range.png`
+## Contribution 25: Intersectional Calibration Robustness Analysis
+
+This analysis evaluates whether intersectional calibration conclusions remain consistent under different equal-width reliability-bin configurations.
+
+Four configurations are compared: 5, 10, 15, and 20 probability bins.
+
+The analysis examines the sensitivity of Expected Calibration Error (ECE) and Maximum Calibration Error (MCE) while checking metrics that should remain independent of reliability-bin configuration.
+
+Only saved neural network validation predictions are used. The independent test set is not accessed.
+
+### Objectives
+
+- Evaluate calibration metric sensitivity to the number of reliability bins.
+- Compare ECE and MCE across four bin configurations.
+- Verify that Brier Score and other bin-independent metrics remain unchanged.
+- Examine how increasing the number of bins affects applicant counts within occupied bins.
+- Identify extreme calibration errors associated with sparse reliability bins.
+
+### Methodology
+
+The analysis reuses:
+
+- Saved neural network validation predictions.
+- Applicant IDs and demographic information.
+- Existing Gender × Age intersectional groups.
+- Existing population eligibility criteria.
+- The same validation-only analysis methodology used in previous contributions.
+
+The four equal-width bin configurations are:
+
+1. 5 bins.
+2. 10 bins (baseline).
+3. 15 bins.
+4. 20 bins.
+
+The following metrics are calculated for each population and configuration:
+
+1. Brier Score.
+2. Mean Predicted Probability.
+3. Observed Default Rate.
+4. Calibration Gap.
+5. Expected Calibration Error (ECE).
+6. Maximum Calibration Error (MCE).
+
+ECE measures the weighted average absolute difference between predicted probabilities and observed default rates across occupied bins.
+
+MCE measures the largest absolute calibration gap among occupied bins.
+
+The analysis also records:
+
+- Number of occupied bins.
+- Number of empty bins.
+- Mean occupied-bin applicant count.
+- Minimum occupied-bin applicant count.
+- Maximum occupied-bin applicant count.
+- Absolute and relative changes in ECE and MCE compared with the 10-bin baseline.
+
+### Experimental Configuration
+
+| Configuration | Value |
+|---|---:|
+| Bin configurations | 5, 10, 15, 20 |
+| Baseline configuration | 10 bins |
+| Total analyzed populations | 12 |
+| Eligible intersectional groups | 11 |
+| Overall population | 1 |
+| Calibration summary rows | 48 |
+| Reliability records | 600 |
+| Audit records | 15 |
+| Minimum group size | 100 |
+| Minimum actual default support | 20 |
+| Minimum actual non-default support | 20 |
+
+The same intersectional eligibility criteria from previous analyses are retained.
+
+M_65+ remains excluded because it has only nine actual default cases, below the minimum required support of 20.
+
+### Mean Calibration Metrics Across Populations
+
+| Number of Bins | Mean ECE | Mean MCE | Mean Brier Score |
+|---:|---:|---:|---:|
+| 5 | 0.338193 | 0.543320 | 0.206937 |
+| 10 | 0.338207 | 0.652930 | 0.206937 |
+| 15 | 0.338207 | 0.644185 | 0.206937 |
+| 20 | 0.338215 | 0.752344 | 0.206937 |
+
+### Overall Population Results
+
+| Metric | 5 Bins | 10 Bins | 15 Bins | 20 Bins |
+|---|---:|---:|---:|---:|
+| ECE | 0.323522 | 0.323522 | 0.323522 | 0.323522 |
+| MCE | 0.509182 | 0.512188 | 0.621682 | 0.990233 |
+| Brier Score | 0.193155 | 0.193155 | 0.193155 | 0.193155 |
+
+### Key Findings
+
+1. **ECE stability:** Mean ECE ranges from 0.338193 to 0.338215 across the four configurations. The difference between the highest and lowest mean ECE is only 0.000022.
+
+2. **Overall ECE consistency:** Overall ECE remains 0.323522 across all four configurations.
+
+3. **MCE sensitivity:** Mean MCE increases from 0.543320 with five bins to 0.752344 with 20 bins. The largest observed MCE is 0.990233.
+
+4. **Brier Score invariance:** Mean Brier Score remains 0.206937 across all configurations because it is calculated directly from individual predicted probabilities and actual outcomes, independently of binning.
+
+5. **Sparse reliability bins:** Increasing the number of bins reduces the median number of applicants per occupied bin across the analyzed populations.
+
+### Occupied-Bin Population Distribution
+
+| Number of Bins | Minimum Applicants | Median Applicants | Maximum Applicants |
+|---:|---:|---:|---:|
+| 5 | 1 | 752.5 | 16,546 |
+| 10 | 1 | 339 | 8,771 |
+| 15 | 1 | 272 | 6,272 |
+| 20 | 1 | 198 | 4,898 |
+
+These results demonstrate that finer binning produces smaller occupied-bin populations, making individual bin-level calibration estimates more sensitive to a small number of observations.
+
+### Interpretation
+
+ECE is highly stable across the four tested bin configurations. This suggests that the overall weighted calibration-error conclusions are not materially affected by the selected number of equal-width bins in this experiment.
+
+MCE is considerably more sensitive to binning. With more bins, a small number of applicants can occupy an extreme probability interval and produce a large maximum calibration gap.
+
+For example, some extreme bins contain only one or two applicants and have no observed defaults despite high mean predicted probabilities. Such observations can produce very high MCE values.
+
+These sparse-bin estimates should not be interpreted as reliable population-level calibration conclusions.
+
+The distinction between the metrics is important:
+
+- **Brier Score:** Individual-level probability prediction error, independent of reliability binning.
+- **ECE:** Weighted average calibration error across occupied bins.
+- **MCE:** Largest calibration gap in any occupied bin, making it sensitive to sparse bins.
+- **Calibration Gap:** Difference between overall mean predicted probability and observed default rate.
+
+### Generated Visualizations
+
+**ECE Stability Across Bin Configurations**
+
+![Intersectional ECE robustness](reports/figures/neural_network_intersectional_calibration_robustness_ece.png)
+
+**MCE Sensitivity Across Bin Configurations**
+
+![Intersectional MCE robustness](reports/figures/neural_network_intersectional_calibration_robustness_mce.png)
+
+**Applicant Distribution Across Occupied Bins**
+
+![Occupied bin population distribution](reports/figures/neural_network_intersectional_calibration_robustness_bin_population.png)
+
+### Methodological Notes and Limitations
+
+- Only saved validation predictions are used.
+- Demographic information is restricted to applicant ID, gender, and date of birth.
+- The source TARGET column is not loaded by the analysis.
+- The independent test set is not accessed.
+- No model retraining is performed.
+- No probability recalibration is performed.
+- No classification threshold is optimized.
+- The same intersectional populations and eligibility criteria are retained.
+- Equal-width probability bins are used for all configurations.
+- Empty reliability bins have no applicants and therefore have undefined bin-level calibration gaps.
+- Brier Score, mean predicted probability, observed default rate, and overall calibration gap are independent of bin configuration.
+- ECE and MCE are dependent on the selected binning procedure.
+- Sparse bins can produce unstable maximum calibration-error estimates.
+- The findings are conditional on the saved validation predictions and the selected binning configurations.
+- This analysis does not establish causal demographic effects or prove fairness.
+
+### Generated Artifacts
+
+**Implementation:**
+
+- `src/neural_network_intersectional_calibration_robustness.py`
+- `src/neural_network_intersectional_calibration_robustness_visualization.py`
+
+**Reports:**
+
+- `reports/neural_network_intersectional_calibration_robustness.csv`
+- `reports/neural_network_intersectional_calibration_robustness_reliability.csv`
+- `reports/neural_network_intersectional_calibration_robustness_audit.csv`
+
+**Visualizations:**
+
+- `reports/figures/neural_network_intersectional_calibration_robustness_ece.png`
+- `reports/figures/neural_network_intersectional_calibration_robustness_mce.png`
+- `reports/figures/neural_network_intersectional_calibration_robustness_bin_population.png`
