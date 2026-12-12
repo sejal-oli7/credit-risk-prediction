@@ -2739,3 +2739,194 @@ The confidence intervals describe sampling uncertainty under the specified boots
 
 - `reports/neural_network_intersectional_calibration_uncertainty.csv`
 - `reports/neural_network_intersectional_calibration_uncertainty_audit.csv`
+
+---
+
+## Contribution 24: Intersectional Calibration Bootstrap Seed Stability Analysis
+
+### Objective
+
+This analysis evaluates the sensitivity of intersectional calibration bootstrap confidence intervals to random seed selection.
+
+The objective is to determine whether confidence interval endpoints and widths remain consistent when the same applicant-level bootstrap procedure is repeated using different random seeds.
+
+This is a Monte Carlo sensitivity analysis conditional on the saved validation predictions. It does not measure model-training uncertainty or replace the bootstrap sampling uncertainty analysis in Contribution 23.
+
+### Methodology
+
+The analysis reuses:
+
+- Saved neural network validation predictions.
+- Validation applicant IDs.
+- Gender and date-of-birth demographic information.
+- Existing Gender × Age intersectional grouping.
+- Existing group eligibility criteria.
+- Bootstrap metric calculations from Contribution 23.
+
+Five independent random seeds are evaluated:
+
+- 21
+- 42
+- 100
+- 2026
+- 500
+
+For each seed, 500 applicant-level bootstrap repetitions are performed independently within each analyzed population.
+
+The following five metrics are evaluated:
+
+1. Brier Score.
+2. Mean Predicted Probability.
+3. Observed Default Rate.
+4. Calibration Gap.
+5. Expected Calibration Error (ECE).
+
+For each seed and population, the analysis calculates percentile-based 95% bootstrap confidence intervals.
+
+The stability summary includes:
+
+- Original point estimate.
+- Number of random seeds.
+- Mean lower confidence interval endpoint.
+- Standard deviation of lower endpoints.
+- Minimum and maximum lower endpoints.
+- Mean upper confidence interval endpoint.
+- Standard deviation of upper endpoints.
+- Minimum and maximum upper endpoints.
+- Mean confidence interval width.
+- Standard deviation of confidence interval widths.
+- Minimum and maximum confidence interval widths.
+- Confidence interval width range.
+- Mean bootstrap standard error.
+
+### Experimental Configuration
+
+| Configuration | Value |
+|---|---:|
+| Random seeds | 5 |
+| Seeds | 21, 42, 100, 2026, 500 |
+| Bootstrap repetitions per seed | 500 |
+| Total bootstrap repetitions | 12,500 |
+| Confidence level | 95% |
+| Confidence interval method | Percentile bootstrap |
+| Metrics | 5 |
+| Eligible intersectional groups | 11 |
+| Overall population | 1 |
+| Total analyzed populations | 12 |
+| Detailed result rows | 300 |
+| Summary result rows | 60 |
+
+The same population definitions and eligibility criteria from the previous intersectional analyses are retained.
+
+M_65+ remains excluded because it has only nine actual default cases, below the minimum required support of 20.
+
+### Reproducibility Validation
+
+Seed 42 is used as a reproduction check against Contribution 23.
+
+The confidence interval estimates generated with seed 42 reproduce the original Contribution 23 results within an absolute numerical tolerance of 1e-8.
+
+This confirms that the shared bootstrap calculation and random-number generation methodology remain consistent with the previous uncertainty analysis.
+
+### Overall Calibration Gap Stability
+
+| Measurement | Result |
+|---|---:|
+| Point Estimate | 0.323522 |
+| Mean CI Lower | 0.320888 |
+| Mean CI Upper | 0.326240 |
+| Standard Deviation of Lower Endpoints | 0.000208 |
+| Standard Deviation of Upper Endpoints | 0.000210 |
+| Mean CI Width | 0.005351 |
+| CI Width Range | 0.000749 |
+
+The overall calibration-gap confidence interval shows relatively low variation across the five random seeds.
+
+The confidence interval width range of 0.000749 indicates that the difference between the widest and narrowest interval is small for the overall validation population.
+
+### Intersectional Calibration Gap Seed Stability
+
+The following table summarizes confidence interval width variability across the five seeds.
+
+| Intersectional Group | Applicants | Point Estimate | Mean CI Width | CI Width Range |
+|---|---:|---:|---:|---:|
+| M_55-64 | 2,263 | 0.307239 | 0.022889 | 0.004397 |
+| F_65+ | 1,007 | 0.224096 | 0.025511 | 0.004284 |
+| F_Under25 | 1,041 | 0.412387 | 0.040223 | 0.003274 |
+| M_Under25 | 906 | 0.489845 | 0.043285 | 0.002495 |
+| M_35-44 | 5,022 | 0.351904 | 0.017143 | 0.002333 |
+| M_25-34 | 4,733 | 0.391726 | 0.019370 | 0.001731 |
+| F_25-34 | 6,725 | 0.357861 | 0.015064 | 0.001614 |
+| F_45-54 | 7,798 | 0.294916 | 0.011706 | 0.001297 |
+| F_55-64 | 7,400 | 0.267841 | 0.011163 | 0.001135 |
+| M_45-54 | 3,563 | 0.337604 | 0.020306 | 0.000844 |
+| Overall | 49,202 | 0.323522 | 0.005351 | 0.000749 |
+| F_35-44 | 8,493 | 0.299379 | 0.012534 | 0.000667 |
+
+### Key Findings
+
+1. **Overall stability:** The overall calibration-gap confidence interval has a width range of only 0.000749 across the five seeds.
+
+2. **Highest width variation:** M_55-64 has the largest confidence interval width range at 0.004397.
+
+3. **Second-highest variation:** F_65+ has a width range of 0.004284.
+
+4. **Widest average interval:** M_Under25 has the largest mean calibration-gap confidence interval width at 0.043285.
+
+5. **Small-group variability:** F_Under25 and M_Under25 also have relatively high mean confidence interval widths.
+
+6. **Lower variation:** F_35-44 has the smallest confidence interval width range at 0.000667.
+
+These findings show that confidence interval width and seed sensitivity are different properties. A population can have a wide average interval without having the largest variation in interval width across random seeds.
+
+### Interpretation
+
+The overall calibration-gap estimate is relatively insensitive to the five tested bootstrap random seeds.
+
+Some intersectional groups show greater Monte Carlo variation in their confidence interval widths, particularly M_55-64 and F_65+.
+
+The results also demonstrate why confidence interval width should not be interpreted as the same quantity as seed sensitivity.
+
+- Mean CI Width describes the average uncertainty interval size across seeds.
+- CI Width Range measures the difference between the widest and narrowest intervals across seeds.
+- Standard deviations of CI endpoints describe how much the estimated interval boundaries vary across seeds.
+
+The results provide evidence about reproducibility under the selected bootstrap configuration, but five seeds are not sufficient to establish universal random-seed stability.
+
+### Methodological Notes and Limitations
+
+- Only saved validation predictions are used.
+- Demographic information is restricted to applicant ID, gender, and date of birth.
+- The source TARGET column is not loaded by this analysis.
+- The independent test set is not accessed.
+- No model retraining or probability recalibration is performed.
+- No classification threshold is optimized.
+- Five random seeds are evaluated.
+- Each seed uses 500 bootstrap repetitions per analyzed population.
+- Bootstrap resampling is performed at the applicant level with replacement.
+- The original point estimates are calculated from the unresampled populations.
+- Seed 42 is checked against Contribution 23 for reproducibility.
+- Results are conditional on the saved validation predictions and the selected bootstrap procedure.
+- The analysis measures Monte Carlo random-seed sensitivity, not model-training uncertainty.
+- It does not establish causal demographic effects, discrimination, or fairness.
+- A small confidence interval width range does not prove population-level or model-level stability.
+- More seeds and bootstrap repetitions could provide a more comprehensive sensitivity assessment.
+
+### Generated Artifacts
+
+**Implementation:**
+
+- `src/neural_network_intersectional_calibration_seed_stability.py`
+- `src/neural_network_intersectional_calibration_seed_stability_visualization.py`
+
+**Reports:**
+
+- `reports/neural_network_intersectional_calibration_seed_stability.csv`
+- `reports/neural_network_intersectional_calibration_seed_stability_summary.csv`
+- `reports/neural_network_intersectional_calibration_seed_stability_audit.csv`
+
+**Visualizations:**
+
+- `reports/figures/neural_network_intersectional_calibration_mean_ci_width.png`
+- `reports/figures/neural_network_intersectional_calibration_endpoint_variability.png`
+- `reports/figures/neural_network_intersectional_calibration_ci_width_range.png`
