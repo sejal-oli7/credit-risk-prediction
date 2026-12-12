@@ -2583,3 +2583,159 @@ The Brier Score and calibration metrics measure different aspects of probabilist
 - `reports/neural_network_intersectional_calibration.csv`
 - `reports/neural_network_intersectional_calibration_reliability.csv`
 - `reports/neural_network_intersectional_calibration_audit.csv`
+
+---
+
+## Contribution 23: Intersectional Calibration Uncertainty Analysis
+
+### Objective
+
+This analysis evaluates the statistical uncertainty of neural network probability calibration metrics across the overall validation population and eligible Gender × Age intersectional groups.
+
+Applicant-level bootstrap resampling is used to estimate 95% confidence intervals for calibration-related metrics.
+
+The purpose is to assess how much the estimated calibration metrics vary under repeated resampling of the available validation applicants.
+
+### Methodology
+
+The analysis uses:
+
+- Saved neural network validation predictions.
+- Validation applicant IDs.
+- Actual validation labels from the saved prediction file.
+- Gender and date-of-birth demographic information.
+- Applicant-level bootstrap resampling with replacement.
+
+The following metrics are evaluated:
+
+1. **Brier Score:** Measures the mean squared error of predicted probabilities.
+2. **Mean Predicted Probability:** Average predicted probability of default.
+3. **Observed Default Rate:** Actual proportion of applicants with recorded payment difficulties.
+4. **Calibration Gap:** Difference between mean predicted probability and observed default rate.
+5. **Expected Calibration Error (ECE):** Weighted average of absolute differences between mean predicted probabilities and observed default rates across non-empty probability bins.
+
+For each metric, the analysis calculates:
+
+- Original point estimate.
+- Lower 95% bootstrap confidence bound.
+- Upper 95% bootstrap confidence bound.
+- Confidence interval width.
+
+### Bootstrap Configuration
+
+| Configuration | Value |
+|---|---:|
+| Bootstrap repetitions | 500 |
+| Confidence level | 95% |
+| Random seed | 42 |
+| Resampling method | Applicant-level sampling with replacement |
+| Confidence interval method | Percentile bootstrap |
+| Overall validation applicants | 49,202 |
+| Eligible intersectional groups | 11 |
+| Total analyzed populations | 12 |
+
+Bootstrap samples are generated separately within each analyzed population.
+
+The overall validation population and each eligible intersectional group are evaluated independently.
+
+The existing intersectional eligibility requirements are retained:
+
+- Minimum group size: 100 applicants.
+- Minimum actual default support: 20 applicants.
+- Minimum actual non-default support: 20 applicants.
+
+M_65+ is excluded because it contains only nine actual default cases.
+
+### Overall Bootstrap Results
+
+| Metric | Point Estimate | 95% CI Lower | 95% CI Upper | CI Width |
+|---|---:|---:|---:|---:|
+| Brier Score | 0.193155 | 0.191715 | 0.194750 | 0.003035 |
+| Mean Predicted Probability | 0.404250 | 0.402575 | 0.405951 | 0.003376 |
+| Observed Default Rate | 0.080728 | 0.078249 | 0.083250 | 0.005001 |
+| Calibration Gap | 0.323522 | 0.320780 | 0.326369 | 0.005590 |
+| Expected Calibration Error | 0.323522 | 0.320780 | 0.326369 | 0.005590 |
+
+The overall calibration gap has a 95% bootstrap confidence interval of [0.320780, 0.326369].
+
+The entire interval is above zero, indicating that the positive calibration gap remains present across the bootstrap resamples.
+
+The overall mean predicted probability is approximately 40.43%, compared with an observed default rate of approximately 8.07%.
+
+### Intersectional Uncertainty Findings
+
+**Calibration Gap:**
+
+| Intersectional Group | Applicant Count | Point Estimate | 95% CI Lower | 95% CI Upper | CI Width |
+|---|---:|---:|---:|---:|---:|
+| M_Under25 | 906 | 0.489845 | 0.466909 | 0.510631 | 0.043722 |
+| F_Under25 | 1,041 | 0.412387 | 0.391645 | 0.430768 | 0.039123 |
+| F_65+ | 1,007 | 0.224096 | 0.211071 | 0.236797 | 0.025727 |
+| M_55-64 | 2,263 | 0.307239 | 0.296078 | 0.319408 | 0.023330 |
+| M_45-54 | 3,563 | 0.337604 | 0.327044 | 0.346827 | 0.019783 |
+| M_25-34 | 4,733 | 0.391726 | 0.382506 | 0.402081 | 0.019575 |
+| M_35-44 | 5,022 | 0.351904 | 0.343069 | 0.360322 | 0.017253 |
+| F_25-34 | 6,725 | 0.357861 | 0.349778 | 0.365629 | 0.015851 |
+| F_35-44 | 8,493 | 0.299379 | 0.293139 | 0.305878 | 0.012740 |
+| F_45-54 | 7,798 | 0.294916 | 0.288375 | 0.300195 | 0.011820 |
+| F_55-64 | 7,400 | 0.267841 | 0.262001 | 0.273460 | 0.011458 |
+
+**Key observations:**
+
+1. M_Under25 has the widest calibration-gap confidence interval, with a width of 0.043722.
+2. F_Under25 has the second-widest interval, with a width of 0.039123.
+3. F_55-64 has the narrowest calibration-gap interval among eligible intersectional groups, with a width of 0.011458.
+4. The overall population has a narrower interval than every individual intersectional group.
+5. Smaller intersectional populations generally show wider bootstrap intervals in this analysis.
+
+**Brier Score uncertainty:**
+
+- M_Under25 has the widest Brier Score confidence interval, with a width of 0.029619.
+- F_Under25 follows with a width of 0.022267.
+- F_55-64 has the narrowest Brier Score interval among eligible intersectional groups, with a width of 0.005873.
+
+Expected Calibration Error also shows wider intervals for smaller groups, with M_Under25 having the widest interval at 0.043722.
+
+### Interpretation
+
+The bootstrap analysis provides additional information about the uncertainty surrounding the intersectional calibration estimates.
+
+The overall calibration-gap interval is relatively narrow, while smaller intersectional populations have wider intervals.
+
+M_Under25 has the widest intervals for calibration gap, Brier Score, and Expected Calibration Error. This indicates comparatively greater sampling variability in its estimated calibration metrics.
+
+The results also show that uncertainty should be considered when interpreting differences between intersectional groups. A difference between two point estimates alone does not establish a statistically meaningful difference.
+
+The confidence intervals describe sampling uncertainty under the specified bootstrap procedure. They do not establish causal demographic effects or guarantee generalization to other populations.
+
+### Methodological Notes and Limitations
+
+- Only saved validation predictions are used.
+- Bootstrap resampling is performed at the applicant level with replacement.
+- Each analyzed population uses 500 bootstrap repetitions.
+- A fixed random seed of 42 is used for reproducibility.
+- Percentile-based 95% confidence intervals are reported.
+- The original point estimates are calculated from the corresponding unresampled populations.
+- Demographic information is restricted to applicant ID, gender, and date of birth.
+- The source TARGET column is not loaded by this analysis.
+- The independent test set is not accessed.
+- No model retraining or probability recalibration is performed.
+- No classification threshold is optimized.
+- Existing Gender × Age grouping and eligibility rules are retained.
+- XNA is excluded from the primary F/M intersectional comparison.
+- M_65+ is excluded because of insufficient actual default support.
+- Bootstrap intervals quantify sampling variability conditional on the saved validation predictions.
+- They do not capture uncertainty arising from model training, model selection, or changes in the training dataset.
+- The analysis does not establish causal discrimination or fairness.
+- The results should not be interpreted as evidence of statistically significant differences between groups without an appropriate direct comparison procedure.
+
+### Generated Artifacts
+
+**Implementation:**
+
+- `src/neural_network_intersectional_calibration_uncertainty.py`
+
+**Reports:**
+
+- `reports/neural_network_intersectional_calibration_uncertainty.csv`
+- `reports/neural_network_intersectional_calibration_uncertainty_audit.csv`

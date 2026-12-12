@@ -1,0 +1,13 @@
+Intersectional_Group,Applicant_Count,Actual_Default_Support,Actual_Non_Default_Support,Eligible_For_Bootstrap,Exclusion_Reason
+F_Under25,1041,131,910,True,Eligible
+F_25-34,6725,651,6074,True,Eligible
+F_35-44,8493,681,7812,True,Eligible
+F_45-54,7798,450,7348,True,Eligible
+F_55-64,7400,347,7053,True,Eligible
+F_65+,1007,32,975,True,Eligible
+M_Under25,906,103,803,True,Eligible
+M_25-34,4733,573,4160,True,Eligible
+M_35-44,5022,500,4522,True,Eligible
+M_45-54,3563,335,3228,True,Eligible
+M_55-64,2263,160,2103,True,Eligible
+M_65+,250,9,241,False,Insufficient default support
