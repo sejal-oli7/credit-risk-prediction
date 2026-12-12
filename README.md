@@ -2252,3 +2252,182 @@ This experiment evaluates robustness to training randomness under a fixed data s
 - `reports/figures/neural_network_intersectional_seed_performance_stability.png`
 - `reports/figures/neural_network_intersectional_seed_fairness_stability.png`
 - `reports/figures/neural_network_intersectional_seed_metric_variability.png`
+
+---
+
+## Contribution 20: Intersectional Fairness Error Analysis and Error Burden
+
+This experiment extends the neural network's intersectional fairness evaluation by examining classification errors across Gender × Age groups.
+
+Rather than evaluating fairness metrics alone, this analysis investigates how false-positive and false-negative errors are distributed across demographic intersections.
+
+### Methodology
+
+- Uses the saved validation predictions from the selected regularized neural network.
+- Matches validation applicants with their original demographic attributes.
+- Groups applicants by gender and age.
+- Uses the existing classification threshold of 0.654183.
+- Calculates True Negatives, False Positives, False Negatives and True Positives.
+- Evaluates False Positive Rate, False Negative Rate, False Discovery Rate and False Omission Rate.
+- Measures the contribution of each group to the total false-positive, false-negative and overall error burden.
+
+Group eligibility requirements:
+
+- Minimum group size: 100 applicants.
+- Minimum actual default support: 20 applicants.
+- Minimum actual non-default support: 20 applicants.
+
+Eleven groups are eligible for comparison. M_65+ is excluded from aggregate comparisons because its actual default support is below 20.
+
+The single XNA applicant is excluded from the primary F/M intersectional analysis.
+
+### Key Findings
+
+Across the 11 eligible groups:
+
+- False positives: 5,578.
+- False negatives: 2,243.
+- Total classification errors: 7,821.
+
+**Largest false-positive burdens:**
+
+- M_25-34: 1,079 false positives (19.34%).
+- F_25-34: 1,038 false positives (18.61%).
+- M_35-44: 803 false positives (14.40%).
+
+**Largest false-negative burdens:**
+
+- F_35-44: 441 false negatives (19.66%).
+- F_45-54: 315 false negatives (14.04%).
+- F_25-34: 310 false negatives (13.82%).
+
+**Largest overall error burdens:**
+
+- F_25-34: 1,348 errors (17.24%).
+- M_25-34: 1,326 errors (16.95%).
+- F_35-44: 1,218 errors (15.57%).
+
+### Interpretation
+
+The distribution of classification errors varies across demographic intersections.
+
+Some groups contribute more false positives, while others contribute more false negatives. This distinction is important because the two error types represent different prediction outcomes.
+
+These findings identify where classification errors are concentrated. They do not establish the causes of those disparities or demonstrate discriminatory intent.
+
+### Methodological Notes and Limitations
+
+- The analysis uses validation predictions only.
+- The selected classification threshold remains fixed at 0.654183.
+- The independent test set is not accessed.
+- XNA is excluded from the primary F/M comparison.
+- Groups failing minimum support requirements are retained in reporting but excluded from eligible comparisons.
+- Error counts depend on the selected classification threshold.
+- Error burden and error rates are descriptive measurements, not causal evidence of discrimination.
+
+### Generated Artifacts
+
+**Implementation:**
+
+- `src/neural_network_intersectional_error_analysis.py`
+- `src/neural_network_intersectional_error_burden.py`
+
+**Reports:**
+
+- `reports/neural_network_intersectional_error_analysis.csv`
+- `reports/neural_network_intersectional_error_analysis_audit.csv`
+- `reports/neural_network_intersectional_error_burden.csv`
+
+---
+
+## Contribution 21: Intersectional Prediction Confidence and High-Confidence Error Analysis
+
+This experiment investigates how confidently the selected neural network makes correct and incorrect predictions across Gender × Age groups.
+
+The objective is to identify demographic intersections where the model assigns relatively high probability to an incorrect predicted class.
+
+### Methodology
+
+The analysis uses the saved validation predictions and defines prediction confidence as the probability assigned to the predicted class:
+
+\[
+Confidence =
+\begin{cases}
+p, & \text{if predicted class}=1\\
+1-p, & \text{if predicted class}=0
+\end{cases}
+\]
+
+Where \(p\) represents the predicted probability of default.
+
+The experiment evaluates:
+
+- Mean and median prediction confidence.
+- Mean confidence of correct predictions.
+- Mean and median confidence of incorrect predictions.
+- False-positive confidence.
+- False-negative confidence.
+- High-confidence errors at thresholds of 80%, 90% and 95%.
+- High-confidence false positives and false negatives.
+- Confidence differences across Gender × Age groups.
+
+The analysis retains the existing group eligibility requirements:
+
+- Minimum group size: 100 applicants.
+- Minimum actual default support: 20 applicants.
+- Minimum actual non-default support: 20 applicants.
+
+Eleven groups are eligible for comparison. M_65+ remains in the report but is excluded from eligible comparisons.
+
+### Key Findings
+
+Across the 11 eligible groups:
+
+| Confidence threshold | High-confidence errors |
+|---|---:|
+| ≥80% | 1,057 |
+| ≥90% | 37 |
+| ≥95% | 2 |
+
+**Subgroup findings:**
+
+1. M_Under25 has the highest mean confidence among incorrect predictions, approximately 0.7300.
+2. M_Under25 has 93 incorrect predictions with confidence of at least 80%.
+3. M_25-34 has the largest number of high-confidence errors at the 80% threshold, with 211.
+4. Only 37 errors across eligible groups have confidence of at least 90%.
+5. Only two errors across eligible groups have confidence of at least 95%.
+
+These findings indicate that the frequency and confidence of incorrect predictions vary across demographic intersections.
+
+### Interpretation
+
+High-confidence errors deserve attention because they represent incorrect predictions for which the model assigns a relatively strong probability to its predicted class.
+
+The M_Under25 group has the highest mean confidence among incorrect predictions, while M_25-34 contributes the largest number of errors at the 80% threshold.
+
+These are different measurements: one describes average confidence among errors, while the other describes the number of high-confidence errors.
+
+Prediction confidence should not be interpreted as proof of prediction reliability. A high-confidence prediction can still be incorrect.
+
+### Methodological Notes and Limitations
+
+- Only saved validation predictions are used.
+- The original predicted classes are retained.
+- The independent test set is not accessed.
+- The existing Gender × Age grouping and eligibility rules are reused.
+- XNA is excluded from the primary F/M comparison.
+- The confidence thresholds of 80%, 90% and 95% are descriptive analysis thresholds.
+- Prediction confidence is not equivalent to calibration, epistemic uncertainty or guaranteed reliability.
+- The analysis does not establish the causes of subgroup differences.
+- The results are descriptive and do not establish causal discrimination or fairness.
+
+### Generated Artifacts
+
+**Implementation:**
+
+- `src/neural_network_intersectional_prediction_confidence.py`
+
+**Reports:**
+
+- `reports/neural_network_intersectional_prediction_confidence.csv`
+- `reports/neural_network_intersectional_prediction_confidence_audit.csv`
