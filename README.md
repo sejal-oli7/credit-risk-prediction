@@ -3114,3 +3114,186 @@ The distinction between the metrics is important:
 - `reports/figures/neural_network_intersectional_calibration_robustness_ece.png`
 - `reports/figures/neural_network_intersectional_calibration_robustness_mce.png`
 - `reports/figures/neural_network_intersectional_calibration_robustness_bin_population.png`
+
+---
+
+## Contribution 26: Intersectional Calibration Subgroup Ranking and Comparative Analysis
+
+### Objective
+
+This analysis evaluates and comparatively ranks the calibration performance of eligible gender-age intersectional subgroups using previously generated neural-network validation calibration results.
+
+The objective is to identify differences in calibration performance across demographic subgroups and compare individual subgroup metrics against the overall validation population.
+
+Four calibration-related metrics are independently ranked:
+
+1. Brier Score
+2. Expected Calibration Error (ECE)
+3. Maximum Calibration Error (MCE)
+4. Absolute Calibration Gap
+
+A descriptive composite ranking is additionally calculated by averaging the four individual metric ranks.
+
+### Data and Population
+
+The analysis uses:
+
+- Saved neural-network validation predictions.
+- Existing intersectional calibration results.
+- Gender and age-group demographic information.
+- Previously established subgroup eligibility criteria.
+
+**Validation population:** 49,202 applicants.
+
+**Eligible intersectional subgroups:** 11.
+
+**Independent test set:** Not accessed.
+
+The overall population is used as a reference for subgroup comparisons and is not included in the subgroup ranking.
+
+### Ranking Methodology
+
+Each eligible subgroup receives an independent rank for each metric.
+
+Lower metric values indicate better relative performance.
+
+The ranking uses ascending order with average ranking for ties.
+
+| Metric | Ranking Column | Interpretation |
+|---|---|---|
+| Brier Score | Brier_Rank | Lower individual-level probability prediction error |
+| ECE | ECE_Rank | Lower weighted average calibration error |
+| MCE | MCE_Rank | Lower maximum calibration error |
+| Absolute Calibration Gap | Calibration_Gap_Rank | Smaller difference between mean predicted probability and observed default rate |
+
+The mean rank is calculated as:
+
+\[
+MeanRank_i =
+\frac{
+R_{Brier,i}+
+R_{ECE,i}+
+R_{MCE,i}+
+R_{Gap,i}
+}{4}
+\]
+
+The composite rank is determined by ascending order of the mean rank.
+
+This composite is a descriptive comparison rather than a formally validated fairness metric.
+
+### Composite Subgroup Ranking Results
+
+| Rank | Intersectional Group | Mean Rank | Composite Rank |
+|---:|---|---:|---:|
+| 1 | F_65+ | 2.75 | 1 |
+| 2 | F_55-64 | 3.00 | 2 |
+| 3 | M_45-54 | 4.75 | 3 |
+| 4 | F_45-54 | 5.00 | 4 |
+| 5 | F_35-44 | 5.50 | 5 |
+| 6 | M_35-44 | 6.00 | 6.5 |
+| 7 | M_55-64 | 6.00 | 6.5 |
+| 8 | F_25-34 | 6.50 | 8 |
+| 9 | M_25-34 | 7.75 | 9 |
+| 10 | F_Under25 | 8.75 | 10 |
+| 11 | M_Under25 | 10.00 | 11 |
+
+### Best and Worst Relative Results
+
+**Best composite-ranked subgroup: F_65+**
+
+- Brier rank: 1
+- ECE rank: 1
+- MCE rank: 8
+- Calibration gap rank: 1
+- Mean rank: 2.75
+
+**Worst composite-ranked subgroup: M_Under25**
+
+- Brier rank: 11
+- ECE rank: 11
+- MCE rank: 7
+- Calibration gap rank: 11
+- Mean rank: 10.00
+
+The subgroup rankings indicate that calibration performance varies across gender-age populations.
+
+### Metric-wise Ranking Observations
+
+- F_65+ achieves the best Brier Score, ECE, and Absolute Calibration Gap ranks.
+- M_45-54 achieves the best MCE rank.
+- F_45-54 receives the worst MCE rank despite ranking fourth in the composite comparison.
+- M_35-44 and M_55-64 have the same mean rank but different metric-level ranking patterns.
+- Brier Score, ECE, and Absolute Calibration Gap produce similar ranking patterns in this experiment.
+- MCE produces a different ordering, demonstrating the influence of maximum bin-level calibration deviations.
+
+### Overall Population Comparison
+
+Each eligible subgroup is compared against the overall validation population using:
+
+- Brier Score
+- Expected Calibration Error
+- Maximum Calibration Error
+- Absolute Calibration Gap
+
+The comparison report includes:
+
+- Subgroup metric values.
+- Overall population reference values.
+- Absolute differences from overall metrics.
+- Relative percentage differences where the reference value is non-zero.
+
+A positive difference indicates that the subgroup metric is higher than the overall reference value. Since lower values are preferable for these metrics, a positive difference generally indicates worse relative performance.
+
+### Generated Visualizations
+
+**1. Composite Calibration Subgroup Ranking**
+
+![Composite intersectional calibration ranking](reports/figures/neural_network_intersectional_calibration_composite_ranking.png)
+
+**2. Metric-wise Subgroup Ranking Comparison**
+
+![Metric-wise intersectional calibration ranking](reports/figures/neural_network_intersectional_calibration_metric_rankings.png)
+
+**3. Subgroup Versus Overall Population Comparison**
+
+![Intersectional calibration overall comparison](reports/figures/neural_network_intersectional_calibration_overall_comparison.png)
+
+### Methodological Notes and Limitations
+
+- Only saved validation predictions and existing validation calibration results are used.
+- The independent test set is not accessed.
+- No model retraining is performed.
+- No probability recalibration is performed.
+- No classification threshold is optimized.
+- The existing subgroup eligibility criteria are retained.
+- Only 11 eligible gender-age subgroups are included in the ranking.
+- The overall population is used as a comparison reference, not as a subgroup ranking entry.
+- Lower metric values are treated as better for all four ranking metrics.
+- Brier Score measures individual-level probability prediction error and is not a pure calibration metric.
+- ECE depends on the calibration binning procedure.
+- MCE is particularly sensitive to sparse probability bins.
+- The composite ranking assigns equal weight to four metric ranks and is not a validated fairness score.
+- Differences in subgroup sample sizes and default support can affect the reliability of comparisons.
+- Ranking does not establish statistical significance.
+- These findings do not establish causal demographic effects or prove algorithmic fairness.
+- Results are conditional on the saved validation predictions and the selected subgroup definitions.
+
+### Generated Artifacts
+
+**Implementation:**
+
+- `src/neural_network_intersectional_calibration_ranking.py`
+- `src/neural_network_intersectional_calibration_ranking_visualization.py`
+
+**Reports:**
+
+- `reports/neural_network_intersectional_calibration_ranking.csv`
+- `reports/neural_network_intersectional_calibration_ranking_comparison.csv`
+- `reports/neural_network_intersectional_calibration_ranking_audit.csv`
+
+**Visualizations:**
+
+- `reports/figures/neural_network_intersectional_calibration_composite_ranking.png`
+- `reports/figures/neural_network_intersectional_calibration_metric_rankings.png`
+- `reports/figures/neural_network_intersectional_calibration_overall_comparison.png`
