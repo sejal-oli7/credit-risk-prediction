@@ -1,0 +1,15 @@
+Check,Observed_Value,Expected_Value,Passed,Description
+Input source,reports/neural_network_intersectional_calibration_ranking_stability.csv,reports/neural_network_intersectional_calibration_ranking_stability.csv,True,Only previously generated validation bootstrap rankings are used.
+Independent test set access,Not accessed,Not accessed,True,No independent test predictions or labels are loaded.
+Bootstrap record count,5500,5500,True,Expected 500 repetitions multiplied by 11 groups.
+Bootstrap repetition count,500,500,True,All expected bootstrap iterations are present.
+Eligible subgroup count,11,11,True,The existing 11 eligible subgroups are retained.
+Duplicate iteration-group records,0,0,True,Each subgroup occurs once per bootstrap iteration.
+Pairwise comparison count,55,55,True,All unique unordered subgroup pairs are compared.
+Total paired observations,27500,27500,True,Each pair is compared in all 500 matching iterations.
+Pairwise outcome reconciliation,True,True,True,"Wins, losses, and ties sum to 500 for every pair."
+Pairwise probability sums,True,True,True,"Win, loss, and tie probabilities sum to one."
+Finite probability values,True,True,True,All estimated probabilities are finite.
+Probability bounds,True,True,True,"Every estimated probability lies in [0, 1]."
+Summary record count,11,11,True,One aggregate pairwise summary per subgroup.
+Summary comparison count,55000,55000,True,Each subgroup is compared with 10 opponents over 500 iterations.
