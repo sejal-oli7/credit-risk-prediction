@@ -1,0 +1,14 @@
+Check,Observed_Value,Expected_Value,Passed,Description
+Validation prediction source,reports/neural_network_individual_predictions.csv,reports/neural_network_individual_predictions.csv,True,Only saved validation predictions are used.
+Independent test set access,Not accessed,Not accessed,True,No independent test predictions or labels are loaded.
+Validation applicant count,49202,49202,True,Expected validation prediction population.
+Eligible subgroup count,11,11,True,Existing gender-age eligibility criteria.
+Bootstrap repetition count,500,500,True,All configured bootstrap repetitions completed.
+Bootstrap record count,5500,5500,True,One record per subgroup per bootstrap repetition.
+Unique repetition-group combinations,0,0,True,No duplicate subgroup records per repetition.
+Per-repetition rank consistency,True,True,True,Metric ranks are calculated across all 11 subgroups.
+Bootstrap metric validity,True,True,True,"All four calibration metrics are finite and in [0, 1]."
+Summary record count,55,55,True,Four metric rankings and one composite ranking per subgroup.
+Eligibility audit population,12,12,True,All gender-age combinations are audited.
+Baseline calibration records,12,12,True,Baseline contains 11 eligible subgroups and Overall.
+Baseline ranking records,11,11,True,Existing subgroup ranking is used as reference.
