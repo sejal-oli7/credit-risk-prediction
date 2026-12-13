@@ -3297,3 +3297,197 @@ A positive difference indicates that the subgroup metric is higher than the over
 - `reports/figures/neural_network_intersectional_calibration_composite_ranking.png`
 - `reports/figures/neural_network_intersectional_calibration_metric_rankings.png`
 - `reports/figures/neural_network_intersectional_calibration_overall_comparison.png`
+
+## Contribution 27: Bootstrap-based Intersectional Subgroup Ranking Stability
+
+### Objective
+
+This analysis evaluates the stability and uncertainty of intersectional calibration subgroup rankings under repeated applicant-level bootstrap resampling.
+
+The objective is to determine whether the relative calibration rankings observed in the original validation population remain consistent when applicants are resampled.
+
+The analysis extends the previous intersectional calibration subgroup ranking by examining:
+
+1. Bootstrap variability of individual calibration metric rankings.
+2. Bootstrap variability of composite subgroup rankings.
+3. Percentile-based uncertainty intervals for composite ranks.
+4. Frequency of subgroups appearing among the best-ranked groups.
+5. Stability of relative subgroup rankings across repeated resampling.
+
+### Data and Population
+
+The analysis uses:
+
+- Saved neural-network validation predictions.
+- Existing intersectional calibration subgroup definitions.
+- Previously established subgroup eligibility criteria.
+- Existing bootstrap ranking methodology.
+
+**Validation population:** 49,202 applicants.
+
+**Eligible intersectional subgroups:** 11.
+
+**Bootstrap repetitions:** 500.
+
+**Confidence level:** 95%.
+
+**Independent test set:** Not accessed.
+
+The same 11 eligible gender-age intersectional subgroups from Contribution 26 are retained.
+
+### Bootstrap Methodology
+
+Applicant-level bootstrap resampling is performed independently within each eligible subgroup.
+
+For every bootstrap repetition:
+
+1. Applicants are resampled with replacement within each subgroup.
+2. Calibration metrics are recalculated using the resampled applicants.
+3. Each subgroup receives a ranking for each calibration metric.
+4. A mean rank is calculated from the four individual metric rankings.
+5. Composite subgroup rankings are calculated across all 11 eligible groups.
+
+The four ranking metrics are:
+
+- Brier Score.
+- Expected Calibration Error (ECE).
+- Maximum Calibration Error (MCE).
+- Absolute Calibration Gap.
+
+Lower metric values indicate better relative calibration performance.
+
+The composite mean rank is calculated as:
+
+\[
+MeanRank_i =
+\frac{
+R_{Brier,i}+
+R_{ECE,i}+
+R_{MCE,i}+
+R_{Gap,i}
+}{4}
+\]
+
+Subgroups are ranked in ascending order of their mean ranks, using average ranking for ties.
+
+A total of 500 bootstrap repetitions produce:
+
+- 5,500 subgroup-level bootstrap ranking records.
+- 55 subgroup-metric summary records.
+
+### Composite Ranking Stability
+
+The bootstrap composite ranking distribution is summarized using:
+
+- Original baseline rank.
+- Bootstrap mean rank.
+- Bootstrap median rank.
+- Bootstrap rank standard deviation.
+- 95% percentile confidence interval.
+- Top-one frequency.
+- Top-three frequency.
+- Bottom-one frequency.
+- Bottom-three frequency.
+
+The percentile interval is calculated from the empirical distribution of bootstrap composite ranks.
+
+### Composite Ranking Stability Results
+
+| Intersectional Group | Baseline Rank | Bootstrap Mean Rank | Rank Std | 95% Percentile Interval | Top-3 Frequency |
+|---|---:|---:|---:|---:|---:|
+| F_55-64 | 2 | 1.401 | 0.484 | 1.0–2.5 | 99.6% |
+| F_65+ | 1 | 1.658 | 0.438 | 1.0–2.5 | 100.0% |
+| F_45-54 | 4 | 3.675 | 0.816 | 2.5–5.0 | 42.2% |
+| M_45-54 | 3 | 4.257 | 1.132 | 3.0–7.0 | 23.0% |
+| F_35-44 | 5 | 5.117 | 1.203 | 3.0–7.0 | 12.2% |
+| M_55-64 | 6.5 | 5.734 | 1.225 | 3.0–7.0 | 9.4% |
+| M_35-44 | 6.5 | 6.596 | 1.161 | 4.5–8.5 | 0.0% |
+| F_25-34 | 8 | 7.671 | 0.844 | 5.5–9.5 | 0.0% |
+| M_25-34 | 9 | 9.168 | 0.468 | 8.0–10.0 | 0.0% |
+| F_Under25 | 10 | 9.724 | 0.476 | 8.5–10.0 | 0.0% |
+| M_Under25 | 11 | 10.999 | 0.022 | 11.0–11.0 | 0.0% |
+
+### Ranking Stability Observations
+
+- F_55-64 has the lowest bootstrap mean composite rank of 1.401 and appears in the top three in 99.6% of repetitions.
+- F_65+ maintains strong ranking stability, appearing in the top three in 100% of bootstrap repetitions.
+- F_45-54 has a bootstrap mean rank of 3.675 and appears in the top three in 42.2% of repetitions.
+- M_45-54 has a baseline rank of 3 but a bootstrap mean rank of 4.257, indicating that its original ranking is less stable under resampling.
+- F_35-44 and M_55-64 show greater variability in their composite ranks than the leading subgroups.
+- M_25-34 and F_Under25 generally remain in the lower-ranked portion of the composite ranking distribution.
+- M_Under25 has a bootstrap mean rank of 10.999 and a rank standard deviation of approximately 0.022, indicating an extremely consistent bottom-ranked position in this experiment.
+
+These findings describe ranking stability under the selected bootstrap procedure and do not establish statistically significant differences between subgroups.
+
+### Metric-wise Ranking Stability
+
+Bootstrap distributions are examined separately for:
+
+1. Brier Score rank.
+2. ECE rank.
+3. MCE rank.
+4. Absolute Calibration Gap rank.
+
+Each eligible subgroup has 500 bootstrap rank observations for each metric.
+
+The metric-wise distributions help identify whether subgroup rankings remain consistent across resampling and whether particular calibration metrics produce greater ranking variability.
+
+MCE deserves particular attention because maximum bin-level calibration deviations can be sensitive to changes in calibration-bin population.
+
+### Generated Visualizations
+
+**1. Composite Calibration Ranking Stability**
+
+Displays bootstrap mean composite ranks, 95% percentile intervals, and original baseline rankings.
+
+![Bootstrap composite calibration ranking stability](reports/figures/neural_network_intersectional_calibration_composite_rank_stability.png)
+
+**2. Top-Three Composite Ranking Frequency**
+
+Shows how frequently each subgroup appears among the three highest-ranked subgroups across 500 bootstrap repetitions.
+
+![Bootstrap top-three calibration ranking frequency](reports/figures/neural_network_intersectional_calibration_top_three_frequency.png)
+
+**3. Metric-wise Bootstrap Ranking Stability**
+
+Displays the bootstrap rank distributions for Brier Score, ECE, MCE, and Absolute Calibration Gap.
+
+![Metric-wise bootstrap calibration ranking stability](reports/figures/neural_network_intersectional_calibration_metric_rank_stability.png)
+
+### Methodological Notes and Limitations
+
+- Only saved validation predictions are used.
+- The independent test set is never accessed.
+- No model retraining is performed.
+- No probability recalibration is performed.
+- No classification threshold is optimized.
+- The existing 11 eligible intersectional subgroups are retained.
+- Bootstrap sampling is performed independently within each subgroup.
+- The analysis uses 500 bootstrap repetitions.
+- Percentile intervals describe empirical bootstrap ranking variability and should not automatically be interpreted as formal hypothesis-testing confidence intervals.
+- Bootstrap rankings are dependent on the selected validation population, subgroup definitions, and resampling procedure.
+- Ranking stability does not establish statistical significance.
+- Stable relative rankings do not imply that the underlying calibration performance is sufficiently good.
+- The composite ranking assigns equal weight to four metric ranks and is a descriptive comparison, not a validated fairness metric.
+- Differences in subgroup sample sizes and default support can affect ranking variability.
+- These results do not establish causal demographic effects or prove algorithmic fairness.
+- Findings are conditional on the saved validation predictions and the selected subgroup definitions.
+
+### Generated Artifacts
+
+**Implementation:**
+
+- `src/neural_network_intersectional_calibration_ranking_stability.py`
+- `src/neural_network_intersectional_calibration_ranking_stability_visualization.py`
+
+**Reports:**
+
+- `reports/neural_network_intersectional_calibration_ranking_stability.csv`
+- `reports/neural_network_intersectional_calibration_ranking_stability_summary.csv`
+- `reports/neural_network_intersectional_calibration_ranking_stability_audit.csv`
+
+**Visualizations:**
+
+- `reports/figures/neural_network_intersectional_calibration_composite_rank_stability.png`
+- `reports/figures/neural_network_intersectional_calibration_top_three_frequency.png`
+- `reports/figures/neural_network_intersectional_calibration_metric_rank_stability.png`
