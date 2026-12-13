@@ -1,0 +1,56 @@
+Intersectional_Group,Ranking_Metric,Underlying_Metric,Baseline_Rank,Bootstrap_Mean_Rank,Bootstrap_Median_Rank,Bootstrap_Rank_Std,Rank_CI_Lower,Rank_CI_Upper,Top_1_Frequency,Top_3_Frequency,Bottom_1_Frequency,Bottom_3_Frequency,Bootstrap_Repetitions,Confidence_Level
+F_65+,Brier_Rank,Brier_Score,1.0,1.0,1.0,0.0,1.0,1.0,100.0,100.0,0.0,0.0,500,0.95
+F_55-64,Brier_Rank,Brier_Score,2.0,2.0,2.0,0.0,2.0,2.0,0.0,100.0,0.0,0.0,500,0.95
+F_45-54,Brier_Rank,Brier_Score,3.0,3.0,3.0,0.0,3.0,3.0,0.0,100.0,0.0,0.0,500,0.95
+M_55-64,Brier_Rank,Brier_Score,4.0,4.024,4.0,0.15320229072624056,4.0,4.0,0.0,0.0,0.0,0.0,500,0.95
+F_35-44,Brier_Rank,Brier_Score,5.0,4.976,5.0,0.15320229072624056,5.0,5.0,0.0,0.0,0.0,0.0,500,0.95
+M_45-54,Brier_Rank,Brier_Score,6.0,6.0,6.0,0.0,6.0,6.0,0.0,0.0,0.0,0.0,500,0.95
+M_35-44,Brier_Rank,Brier_Score,7.0,7.17,7.0,0.37600899660920634,7.0,8.0,0.0,0.0,0.0,0.0,500,0.95
+F_25-34,Brier_Rank,Brier_Score,8.0,7.83,8.0,0.37600899660920634,7.0,8.0,0.0,0.0,0.0,0.0,500,0.95
+M_25-34,Brier_Rank,Brier_Score,9.0,9.02,9.0,0.14014021035061358,9.0,9.0,0.0,0.0,0.0,100.0,500,0.95
+F_Under25,Brier_Rank,Brier_Score,10.0,9.98,10.0,0.14014021035061358,10.0,10.0,0.0,0.0,0.0,100.0,500,0.95
+M_Under25,Brier_Rank,Brier_Score,11.0,11.0,11.0,0.0,11.0,11.0,0.0,0.0,100.0,100.0,500,0.95
+F_65+,Calibration_Gap_Rank,Absolute_Calibration_Gap,1.0,1.0,1.0,0.0,1.0,1.0,100.0,100.0,0.0,0.0,500,0.95
+F_55-64,Calibration_Gap_Rank,Absolute_Calibration_Gap,2.0,2.0,2.0,0.0,2.0,2.0,0.0,100.0,0.0,0.0,500,0.95
+F_45-54,Calibration_Gap_Rank,Absolute_Calibration_Gap,3.0,3.154,3.0,0.37758328654292034,3.0,4.0,0.0,85.2,0.0,0.0,500,0.95
+F_35-44,Calibration_Gap_Rank,Absolute_Calibration_Gap,4.0,3.98,4.0,0.4980925540346588,3.0,5.0,0.0,13.4,0.0,0.0,500,0.95
+M_55-64,Calibration_Gap_Rank,Absolute_Calibration_Gap,5.0,4.866,5.0,0.3799113914199748,4.0,5.0,0.0,1.4000000000000001,0.0,0.0,500,0.95
+M_45-54,Calibration_Gap_Rank,Absolute_Calibration_Gap,6.0,6.032,6.0,0.18720601535305628,6.0,7.0,0.0,0.0,0.0,0.0,500,0.95
+M_35-44,Calibration_Gap_Rank,Absolute_Calibration_Gap,7.0,7.134,7.0,0.41034224925426105,6.47500000000001,8.0,0.0,0.0,0.0,0.0,500,0.95
+F_25-34,Calibration_Gap_Rank,Absolute_Calibration_Gap,8.0,7.834,8.0,0.38306327799712125,7.0,8.0,0.0,0.0,0.0,0.0,500,0.95
+M_25-34,Calibration_Gap_Rank,Absolute_Calibration_Gap,9.0,9.064,9.0,0.24499805733146618,9.0,10.0,0.0,0.0,0.0,100.0,500,0.95
+F_Under25,Calibration_Gap_Rank,Absolute_Calibration_Gap,10.0,9.936,10.0,0.24499805733146618,9.0,10.0,0.0,0.0,0.0,100.0,500,0.95
+M_Under25,Calibration_Gap_Rank,Absolute_Calibration_Gap,11.0,11.0,11.0,0.0,11.0,11.0,0.0,0.0,100.0,100.0,500,0.95
+F_55-64,Composite_Rank,Mean of four metric ranks,2.0,1.401,1.0,0.4839083949151313,1.0,2.5,50.6,99.6,0.0,0.0,500,0.95
+F_65+,Composite_Rank,Mean of four metric ranks,1.0,1.658,2.0,0.4375143856781748,1.0,2.5,23.799999999999997,100.0,0.0,0.0,500,0.95
+F_45-54,Composite_Rank,Mean of four metric ranks,4.0,3.675,3.5,0.8162152993111923,2.5,5.0,0.2,42.199999999999996,0.0,0.0,500,0.95
+M_45-54,Composite_Rank,Mean of four metric ranks,3.0,4.257,4.0,1.1322610255855847,3.0,7.0,0.0,23.0,0.0,0.0,500,0.95
+F_35-44,Composite_Rank,Mean of four metric ranks,5.0,5.117,5.0,1.2032067207365704,3.0,7.0,0.4,12.2,0.0,0.0,500,0.95
+M_55-64,Composite_Rank,Mean of four metric ranks,6.5,5.734,6.0,1.2252536443471498,3.0,7.0,0.0,9.4,0.0,0.0,500,0.95
+M_35-44,Composite_Rank,Mean of four metric ranks,6.5,6.596,7.0,1.1616724865175485,4.5,8.5,0.0,0.0,0.0,2.0,500,0.95
+F_25-34,Composite_Rank,Mean of four metric ranks,8.0,7.671,8.0,0.8442063543574373,5.5,9.5,0.0,0.0,0.0,4.0,500,0.95
+M_25-34,Composite_Rank,Mean of four metric ranks,9.0,9.168,9.0,0.46820340543156613,8.0,10.0,0.0,0.0,0.0,92.80000000000001,500,0.95
+F_Under25,Composite_Rank,Mean of four metric ranks,10.0,9.724,10.0,0.4756853509476747,8.5,10.0,0.0,0.0,0.0,97.2,500,0.95
+M_Under25,Composite_Rank,Mean of four metric ranks,11.0,10.999,11.0,0.022360679774997897,11.0,11.0,0.0,0.0,99.8,100.0,500,0.95
+F_65+,ECE_Rank,Expected_Calibration_Error,1.0,1.0,1.0,0.0,1.0,1.0,100.0,100.0,0.0,0.0,500,0.95
+F_55-64,ECE_Rank,Expected_Calibration_Error,2.0,2.0,2.0,0.0,2.0,2.0,0.0,100.0,0.0,0.0,500,0.95
+F_45-54,ECE_Rank,Expected_Calibration_Error,3.0,3.154,3.0,0.37758328654292034,3.0,4.0,0.0,85.2,0.0,0.0,500,0.95
+F_35-44,ECE_Rank,Expected_Calibration_Error,4.0,3.98,4.0,0.4980925540346588,3.0,5.0,0.0,13.4,0.0,0.0,500,0.95
+M_55-64,ECE_Rank,Expected_Calibration_Error,5.0,4.866,5.0,0.3799113914199748,4.0,5.0,0.0,1.4000000000000001,0.0,0.0,500,0.95
+M_45-54,ECE_Rank,Expected_Calibration_Error,6.0,6.032,6.0,0.18720601535305628,6.0,7.0,0.0,0.0,0.0,0.0,500,0.95
+M_35-44,ECE_Rank,Expected_Calibration_Error,7.0,7.134,7.0,0.41034224925426105,6.47500000000001,8.0,0.0,0.0,0.0,0.0,500,0.95
+F_25-34,ECE_Rank,Expected_Calibration_Error,8.0,7.834,8.0,0.38306327799712125,7.0,8.0,0.0,0.0,0.0,0.0,500,0.95
+M_25-34,ECE_Rank,Expected_Calibration_Error,9.0,9.064,9.0,0.24499805733146618,9.0,10.0,0.0,0.0,0.0,100.0,500,0.95
+F_Under25,ECE_Rank,Expected_Calibration_Error,10.0,9.936,10.0,0.24499805733146618,9.0,10.0,0.0,0.0,0.0,100.0,500,0.95
+M_Under25,ECE_Rank,Expected_Calibration_Error,11.0,11.0,11.0,0.0,11.0,11.0,0.0,0.0,100.0,100.0,500,0.95
+M_45-54,MCE_Rank,Maximum_Calibration_Error,1.0,2.53,2.0,1.8826014917537663,1.0,7.0,45.4,73.0,0.0,0.2,500,0.95
+F_25-34,MCE_Rank,Maximum_Calibration_Error,2.0,3.322,3.0,2.0005800761985424,1.0,11.0,11.200000000000001,64.8,3.2,3.2,500,0.95
+M_35-44,MCE_Rank,Maximum_Calibration_Error,3.0,3.35,3.0,2.0861937610916286,1.0,10.0,19.6,60.6,0.8,3.0,500,0.95
+F_55-64,MCE_Rank,Maximum_Calibration_Error,6.0,4.536,5.0,1.8750294586864185,1.0,8.0,7.000000000000001,29.4,0.0,0.4,500,0.95
+F_Under25,MCE_Rank,Maximum_Calibration_Error,5.0,4.582,5.0,1.9200649204121183,1.0,8.0,8.799999999999999,28.799999999999997,0.0,0.4,500,0.95
+M_25-34,MCE_Rank,Maximum_Calibration_Error,4.0,5.022,5.0,1.7457408806706938,2.0,8.0,0.4,21.8,0.2,2.0,500,0.95
+M_Under25,MCE_Rank,Maximum_Calibration_Error,7.0,7.308,7.0,0.9995670405415908,5.0,9.0,0.0,0.0,1.0,8.4,500,0.95
+F_65+,MCE_Rank,Maximum_Calibration_Error,8.0,8.532,8.0,0.7362473227390923,7.0,10.0,0.0,0.0,0.8,47.8,500,0.95
+F_35-44,MCE_Rank,Maximum_Calibration_Error,9.0,8.796,10.0,2.677446814202996,1.0,11.0,3.2,11.200000000000001,14.2,84.2,500,0.95
+M_55-64,MCE_Rank,Maximum_Calibration_Error,10.0,8.878,10.0,2.5416601016155345,1.0,11.0,4.2,8.0,15.6,83.39999999999999,500,0.95
+F_45-54,MCE_Rank,Maximum_Calibration_Error,11.0,9.144,11.0,2.705161695647637,4.0,11.0,0.2,2.4,64.2,67.0,500,0.95
