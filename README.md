@@ -3491,3 +3491,129 @@ Displays the bootstrap rank distributions for Brier Score, ECE, MCE, and Absolut
 - `reports/figures/neural_network_intersectional_calibration_composite_rank_stability.png`
 - `reports/figures/neural_network_intersectional_calibration_top_three_frequency.png`
 - `reports/figures/neural_network_intersectional_calibration_metric_rank_stability.png`
+
+## Contribution 28: Pairwise Intersectional Subgroup Ranking Probability Analysis
+
+### Objective
+
+This analysis compares all eligible intersectional subgroups pairwise to quantify how frequently one subgroup achieves a better composite calibration rank than another across matched bootstrap repetitions.
+
+The objective is to move beyond individual subgroup ranking stability and examine relative ranking outcomes between every possible pair of eligible groups.
+
+### Methodology
+
+- Uses the existing 5,500 bootstrap ranking records generated in Contribution 27.
+- Retains all 11 eligible Gender × Age intersectional subgroups.
+- Evaluates all 55 unique subgroup pairs.
+- Uses 500 matched bootstrap repetitions for every pair.
+- Compares composite ranks from the same bootstrap iteration to preserve paired resampling structure.
+- A lower composite rank represents better relative calibration ranking.
+- Records wins, losses, and ties for each pair.
+- Calculates pairwise win, loss, and tie probabilities.
+- Computes mean and median composite rank differences.
+- Aggregates pairwise outcomes across the 10 opponents of each subgroup.
+
+No model retraining, prediction regeneration, or independent test-set evaluation is performed.
+
+### Pairwise Ranking Probability Results
+
+The overall win probability represents the proportion of matched bootstrap comparisons in which a subgroup achieves a better composite rank than its opponent, averaged across its 10 opponents.
+
+| Intersectional Group | Overall Win Probability | Overall Loss Probability | Overall Tie Probability |
+|---|---:|---:|---:|
+| F_55-64 | 94.56% | 2.58% | 2.86% |
+| F_65+ | 92.02% | 5.18% | 2.80% |
+| F_45-54 | 72.14% | 25.64% | 2.22% |
+| M_45-54 | 65.76% | 30.90% | 3.34% |
+| F_35-44 | 56.18% | 38.52% | 5.30% |
+| M_55-64 | 49.82% | 44.50% | 5.68% |
+| M_35-44 | 41.76% | 53.68% | 4.56% |
+| F_25-34 | 32.24% | 65.66% | 2.10% |
+| M_25-34 | 17.68% | 81.04% | 1.28% |
+| F_Under25 | 12.18% | 86.66% | 1.16% |
+| M_Under25 | 0.00% | 99.98% | 0.02% |
+
+### Pairwise Ranking Observations
+
+- F_55-64 achieves the highest overall pairwise win probability of 94.56%, indicating consistently better composite ranks than most other subgroups across matched bootstrap comparisons.
+- F_65+ follows with a 92.02% overall win probability.
+- F_45-54 and M_45-54 also show relatively strong pairwise ranking outcomes, with win probabilities of 72.14% and 65.76%, respectively.
+- F_35-44 has a win probability above 50%, while M_55-64 has nearly balanced win and loss probabilities.
+- M_25-34 and F_Under25 lose most pairwise comparisons.
+- M_Under25 has a 99.98% loss probability, indicating an almost consistently lower-ranked position against the other eligible subgroups in this bootstrap experiment.
+
+These probabilities describe relative ranking outcomes under the selected bootstrap procedure. They do not represent statistical significance, causal demographic effects, or proof of algorithmic fairness.
+
+### Generated Visualizations
+
+**1. Pairwise Subgroup Win Probability**
+
+Displays each subgroup's overall probability of achieving a better composite rank against its opponents.
+
+![Pairwise subgroup win probability](reports/figures/neural_network_intersectional_calibration_pairwise_win_probability.png)
+
+**2. Pairwise Win Probability Heatmap**
+
+Compares pairwise ranking outcomes across all 11 eligible intersectional subgroups. Each cell represents the probability that the row subgroup achieves a better composite rank than the column subgroup. Ties are split equally for heatmap presentation.
+
+![Pairwise subgroup win probability heatmap](reports/figures/neural_network_intersectional_calibration_pairwise_win_heatmap.png)
+
+**3. Pairwise Outcome Comparison**
+
+Compares win, loss, and tie probabilities across the eligible intersectional subgroups.
+
+![Pairwise subgroup outcome comparison](reports/figures/neural_network_intersectional_calibration_pairwise_outcome_comparison.png)
+
+### Methodological Notes and Limitations
+
+- Only the existing Contribution 27 bootstrap composite ranking results are used.
+- The analysis contains 11 eligible intersectional subgroups and 55 unique pairs.
+- Each pair is compared using 500 matched bootstrap iterations.
+- The analysis produces 27,500 pairwise observations.
+- The independent test set is never accessed.
+- No model retraining or prediction regeneration is performed.
+- No probability recalibration or classification threshold optimization is performed.
+- Lower composite rank indicates better relative ranking.
+- Pairwise comparisons preserve the matched bootstrap iteration between the two subgroups.
+- Win, loss, and tie probabilities are descriptive bootstrap quantities, not hypothesis-testing results.
+- Pairwise ranking outcomes depend on the validation population, subgroup eligibility criteria, and bootstrap procedure.
+- The composite ranking remains a descriptive combination of four calibration metric ranks, not a validated fairness metric.
+- Differences in subgroup sample sizes and default support may affect ranking stability.
+- Better relative ranking does not necessarily imply acceptable absolute calibration performance.
+- These findings do not establish causal relationships or prove algorithmic fairness.
+
+### Audit Results
+
+All 14 automated audit checks passed.
+
+The audit verifies:
+
+- Correct use of the Contribution 27 bootstrap ranking input.
+- 5,500 source ranking records.
+- 500 bootstrap repetitions.
+- 11 eligible intersectional subgroups.
+- 55 unique subgroup pairs.
+- 27,500 matched pairwise observations.
+- Consistency of win, loss, and tie counts.
+- Valid probability ranges and probability sums.
+- Correct 11-row subgroup summary.
+- No access to the independent test set.
+
+### Generated Artifacts
+
+**Implementation:**
+
+- `src/neural_network_intersectional_calibration_pairwise_ranking_probability.py`
+- `src/neural_network_intersectional_calibration_pairwise_ranking_probability_visualization.py`
+
+**Reports:**
+
+- `reports/neural_network_intersectional_calibration_pairwise_probability.csv`
+- `reports/neural_network_intersectional_calibration_pairwise_probability_summary.csv`
+- `reports/neural_network_intersectional_calibration_pairwise_probability_audit.csv`
+
+**Visualizations:**
+
+- `reports/figures/neural_network_intersectional_calibration_pairwise_win_probability.png`
+- `reports/figures/neural_network_intersectional_calibration_pairwise_win_heatmap.png`
+- `reports/figures/neural_network_intersectional_calibration_pairwise_outcome_comparison.png`
