@@ -1,0 +1,11 @@
+Check,Passed,Details
+Expected bootstrap records,True,Observed records: 5500
+Expected bootstrap repetitions,True,Observed repetitions: 500
+Expected subgroup count,True,Observed groups: 11
+Expected pair count,True,Observed pairs: 55
+Comparisons per pair,True,Each pair must contain 500 comparisons.
+Margin outcome reconciliation,True,"Positive, negative and tie counts reconcile."
+Probability sums,True,Pairwise probabilities sum to one.
+Finite numeric outputs,True,No non-finite numeric values.
+Expected summary groups,True,Observed summary rows: 11
+Summary opponent counts,True,Each subgroup has ten opponents.
