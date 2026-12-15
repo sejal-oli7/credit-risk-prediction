@@ -1,0 +1,7 @@
+Metric_A,Metric_B,Spearman_Correlation,Kendall_Tau_B,Mean_Absolute_Rank_Difference,Maximum_Absolute_Rank_Difference,Exact_Rank_Matches,Subgroup_Count
+Brier_Score,Expected_Calibration_Error,0.990909090909091,0.9636363636363636,0.18181818181818182,1.0,9,11
+Brier_Score,Maximum_Calibration_Error,-0.4727272727272727,-0.23636363636363636,5.2727272727272725,8.0,0,11
+Brier_Score,Absolute_Calibration_Gap,0.990909090909091,0.9636363636363636,0.18181818181818182,1.0,9,11
+Expected_Calibration_Error,Maximum_Calibration_Error,-0.46363636363636374,-0.2,5.2727272727272725,8.0,0,11
+Expected_Calibration_Error,Absolute_Calibration_Gap,1.0,1.0,0.0,0.0,11,11
+Maximum_Calibration_Error,Absolute_Calibration_Gap,-0.46363636363636374,-0.2,5.2727272727272725,8.0,0,11
