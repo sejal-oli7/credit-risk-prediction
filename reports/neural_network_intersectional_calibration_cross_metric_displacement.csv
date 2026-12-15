@@ -1,0 +1,12 @@
+Intersectional_Group,Applicant_Count,Mean_Metric_Rank,Median_Metric_Rank,Rank_Standard_Deviation,Minimum_Metric_Rank,Maximum_Metric_Rank,Rank_Range,Best_Metric,Worst_Metric
+F_45-54,7798,5.0,3.0,3.4641016151377544,3.0,11.0,8.0,Brier_Score,Maximum_Calibration_Error
+F_65+,1007,2.75,1.0,3.031088913245535,1.0,8.0,7.0,Brier_Score,Maximum_Calibration_Error
+F_25-34,6725,6.5,8.0,2.598076211353316,2.0,8.0,6.0,Maximum_Calibration_Error,Brier_Score
+M_55-64,2263,6.0,5.0,2.345207879911715,4.0,10.0,6.0,Brier_Score,Maximum_Calibration_Error
+F_Under25,1041,8.75,10.0,2.165063509461097,5.0,10.0,5.0,Maximum_Calibration_Error,Brier_Score
+M_25-34,4733,7.75,9.0,2.165063509461097,4.0,9.0,5.0,Maximum_Calibration_Error,Brier_Score
+M_45-54,3563,4.75,6.0,2.165063509461097,1.0,6.0,5.0,Maximum_Calibration_Error,Brier_Score
+F_35-44,8493,5.5,4.5,2.0615528128088303,4.0,9.0,5.0,Expected_Calibration_Error,Maximum_Calibration_Error
+F_55-64,7400,3.0,2.0,1.7320508075688772,2.0,6.0,4.0,Brier_Score,Maximum_Calibration_Error
+M_35-44,5022,6.0,7.0,1.7320508075688772,3.0,7.0,4.0,Maximum_Calibration_Error,Brier_Score
+M_Under25,906,10.0,11.0,1.7320508075688772,7.0,11.0,4.0,Maximum_Calibration_Error,Brier_Score
