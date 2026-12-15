@@ -1,0 +1,7 @@
+Audit_Check,Observed_Value,Expected_Value,Passed
+Expected subgroup count,11,11,True
+Expected metric pair count,6,6,True
+Expected displacement records,11,11,True
+Finite Spearman correlations,6,6,True
+Finite Kendall correlations,6,6,True
+Independent test accessed,False,False,True
