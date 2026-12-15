@@ -3617,3 +3617,119 @@ The audit verifies:
 - `reports/figures/neural_network_intersectional_calibration_pairwise_win_probability.png`
 - `reports/figures/neural_network_intersectional_calibration_pairwise_win_heatmap.png`
 - `reports/figures/neural_network_intersectional_calibration_pairwise_outcome_comparison.png`
+## Contribution 29: Pairwise Intersectional Ranking Margin Distribution Analysis
+
+### Objective
+
+This analysis examines the magnitude and distribution of pairwise differences in bootstrap composite ranking positions across eligible intersectional demographic subgroups.
+
+Unlike pairwise win probability analysis, this contribution quantifies the ranking margin between two subgroups and evaluates how consistently the relative ranking advantage is maintained across matched bootstrap iterations.
+
+### Methodology
+
+- Uses the existing Contribution 27 bootstrap composite ranking results.
+- Includes 11 eligible intersectional subgroups.
+- Evaluates all 55 unique subgroup pairs.
+- Performs 500 matched bootstrap comparisons per pair.
+- Produces 27,500 pairwise margin observations.
+- Calculates mean, median, standard deviation, minimum, maximum, and quartile margins.
+- Calculates positive, negative, and tied margin counts and probabilities.
+- Uses validation-derived bootstrap rankings only.
+- Does not access the independent test set.
+
+### Pairwise Ranking Margin Definition
+
+For each pair of subgroups A and B:
+
+`Margin = Rank_B - Rank_A`
+
+Interpretation:
+
+- Positive margin: Group A has a better composite rank.
+- Negative margin: Group B has a better composite rank.
+- Zero margin: Both groups have the same composite rank.
+- Larger absolute margins indicate greater separation between the two subgroup rankings.
+
+### Mean Pairwise Ranking Margin Results
+
+| Intersectional Group | Mean Margin |
+|---|---:|
+| F_55-64 | 5.0589 |
+| F_65+ | 4.7762 |
+| F_45-54 | 2.5575 |
+| M_45-54 | 1.9173 |
+| F_35-44 | 0.9713 |
+| M_55-64 | 0.2926 |
+| M_35-44 | -0.6556 |
+| F_25-34 | -1.8381 |
+| M_25-34 | -3.4848 |
+| F_Under25 | -4.0964 |
+| M_Under25 | -5.4989 |
+
+These values summarize the average pairwise margin direction across each subgroup's comparisons. Positive values indicate a relative ranking advantage, while negative values indicate a relative disadvantage.
+
+### Generated Visualizations
+
+**1. Mean Pairwise Ranking Margin**
+
+Displays the average ranking margin across subgroup pairs.
+
+![Mean pairwise ranking margin](reports/figures/pairwise_ranking_margin_mean.png)
+
+**2. Pairwise Ranking Margin Distribution**
+
+Shows the distribution of ranking margins across the matched bootstrap comparisons.
+
+![Pairwise ranking margin distribution](reports/figures/pairwise_ranking_margin_distribution.png)
+
+**3. Pairwise Ranking Outcome Probabilities**
+
+Displays the probabilities of positive, negative, and tied ranking margins.
+
+![Pairwise ranking margin outcome probabilities](reports/figures/pairwise_ranking_margin_outcome_probabilities.png)
+
+**4. Largest Pairwise Ranking Differences**
+
+Highlights subgroup pairs with the largest observed ranking differences.
+
+![Largest pairwise ranking differences](reports/figures/pairwise_ranking_margin_largest_differences.png)
+
+### Methodological Notes and Limitations
+
+- The analysis reuses existing bootstrap composite ranking results and does not retrain the neural network.
+- All comparisons use matched bootstrap iterations.
+- The analysis contains 11 eligible subgroups and 55 unique pairs.
+- Each pair contains 500 bootstrap comparisons.
+- The independent test set remains untouched.
+- No prediction regeneration, probability recalibration, or threshold optimization is performed.
+- Positive and negative margins describe relative ranking positions, not absolute model performance.
+- Margin distributions depend on subgroup eligibility, validation population composition, and bootstrap sampling.
+- A larger ranking margin does not establish statistical significance.
+- The composite ranking is a descriptive combination of calibration metric ranks, not a validated fairness metric.
+- These results do not establish causal demographic effects or prove algorithmic fairness.
+
+### Audit Results
+
+The analysis audit checks the expected subgroup pairs, bootstrap comparison counts, margin calculations, outcome counts, probability consistency, and validation-only data usage.
+
+The audit output is stored in the pairwise margin audit CSV.
+
+### Generated Artifacts
+
+**Implementation:**
+
+- `src/neural_network_intersectional_calibration_pairwise_ranking_margin.py`
+- `src/neural_network_intersectional_calibration_pairwise_ranking_margin_visualization.py`
+
+**Reports:**
+
+- `reports/neural_network_intersectional_calibration_pairwise_margin.csv`
+- `reports/neural_network_intersectional_calibration_pairwise_margin_summary.csv`
+- `reports/neural_network_intersectional_calibration_pairwise_margin_audit.csv`
+
+**Visualizations:**
+
+- `reports/figures/pairwise_ranking_margin_mean.png`
+- `reports/figures/pairwise_ranking_margin_distribution.png`
+- `reports/figures/pairwise_ranking_margin_outcome_probabilities.png`
+- `reports/figures/pairwise_ranking_margin_largest_differences.png`
