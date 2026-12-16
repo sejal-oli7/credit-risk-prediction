@@ -1,0 +1,28 @@
+Group_Type,Group,Applicant_Count,Default_Support,Non_Default_Support,Eligible_For_Analysis,Exclusion_Reason
+Overall,Overall,49202,3972.0,45230.0,True,Eligible
+Gender,F,32464,2292.0,30172.0,True,Eligible
+Gender,M,16737,1680.0,15057.0,True,Eligible
+Gender,XNA,1,0.0,1.0,False,Insufficient group size or class support
+Age,Under 25,1947,234.0,1713.0,True,Eligible
+Age,25-34,11459,1224.0,10235.0,True,Eligible
+Age,35-44,13515,1181.0,12334.0,True,Eligible
+Age,45-54,11361,785.0,10576.0,True,Eligible
+Age,55-64,9663,507.0,9156.0,True,Eligible
+Age,65+,1257,41.0,1216.0,True,Eligible
+Gender x Age,F_Under25,1041,131.0,910.0,True,Eligible
+Gender x Age,F_25-34,6725,651.0,6074.0,True,Eligible
+Gender x Age,F_35-44,8493,681.0,7812.0,True,Eligible
+Gender x Age,F_45-54,7798,450.0,7348.0,True,Eligible
+Gender x Age,F_55-64,7400,347.0,7053.0,True,Eligible
+Gender x Age,F_65+,1007,32.0,975.0,True,Eligible
+Gender x Age,M_Under25,906,103.0,803.0,True,Eligible
+Gender x Age,M_25-34,4733,573.0,4160.0,True,Eligible
+Gender x Age,M_35-44,5022,500.0,4522.0,True,Eligible
+Gender x Age,M_45-54,3563,335.0,3228.0,True,Eligible
+Gender x Age,M_55-64,2263,160.0,2103.0,True,Eligible
+Audit,Validation predictions only,49202,,,True,PASS: PASS: saved validation predictions were used.
+Audit,Raw demographic columns only,49202,,,True,PASS: PASS: demographic loader excludes TARGET.
+Audit,Finite residual values,49202,,,True,PASS: All residual values must be finite.
+Audit,Residual bounds,49202,,,True,PASS: Residuals must remain between -1 and 1.
+Audit,Overall applicant count,49202,,,True,PASS: Overall group count must match validation count.
+Audit,Overall mean residual,49202,,,True,PASS: Overall mean residual must match direct calculation.
