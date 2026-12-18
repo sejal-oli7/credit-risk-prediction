@@ -1,0 +1,7 @@
+Audit_Check,Status,Details
+Prediction input validation,PASS,49202 validation predictions loaded.
+Applicant demographic matching,PASS,All 49202 applicants matched successfully.
+Raw target access,PASS,"Only SK_ID_CURR, CODE_GENDER and DAYS_BIRTH were loaded."
+Overall class support,PASS,Non-default=45230; Default=3972.
+Intersectional group eligibility,PASS,11 eligible groups; 12 total analysis records (including Overall).
+Output file,PASS,Saved 12 records to reports/neural_network_probability_distribution_separation.csv.
