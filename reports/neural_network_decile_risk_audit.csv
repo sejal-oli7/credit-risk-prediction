@@ -1,0 +1,10 @@
+Audit_Check,Status,Details
+Validation prediction input,PASS,49202 validation predictions loaded.
+Applicant ID uniqueness,PASS,Each applicant appears exactly once.
+Probability range,PASS,"All probabilities are within [0, 1]."
+Risk ranking direction,PASS,Decile 1 contains the highest-risk applicants.
+Decile coverage,PASS,All ten deciles are present.
+Applicant count consistency,PASS,All applicants are assigned exactly once.
+Default count consistency,PASS,All observed defaults are retained.
+Cumulative capture consistency,PASS,Final cumulative capture rate equals 100%.
+Output file verification,PASS,Decile and cumulative results files exist.
