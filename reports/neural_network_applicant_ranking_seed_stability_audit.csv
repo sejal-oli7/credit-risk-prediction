@@ -1,0 +1,12 @@
+Check,Status,Details
+Input applicant count,PASS,Applicants: 49202
+Unique applicant IDs,PASS,Unique IDs: 49202
+No missing values,PASS,Missing values: 0
+Five seed probability columns,PASS,"Seeds: [42, 21, 100, 2026, 7]"
+Valid probability ranges,PASS,"All seed probabilities within [0, 1]."
+Five applicant ranking columns,PASS,"Ranking shape: (49202, 6)"
+All ten pairwise seed comparisons,PASS,Pairwise comparisons: 10
+All top-k overlap comparisons,PASS,"Expected 30, found 30"
+Applicant-level output count,PASS,Output applicants: 49202
+No invalid applicant variability,PASS,Applicant-level variability values are finite.
+Independent test set untouched,PASS,Only saved validation predictions were analyzed.
