@@ -3895,3 +3895,100 @@ The corresponding files are stored in:
 - Subgroup metrics do not establish legal or ethical fairness.
 - Validation results should not be interpreted as guaranteed future performance.
 - The model is an experimental research project and must not be used as an automated loan approval system.
+
+### Neural Network Decision Curve Analysis
+
+Decision Curve Analysis (DCA) was conducted to examine the potential decision utility of the Neural Network model using validation predictions.
+
+The analysis compared three strategies:
+
+- **Neural Network:** Uses predicted default probabilities to identify applicants above each decision threshold.
+- **Treat All:** Treats every applicant as a positive case.
+- **Treat None:** Does not flag any applicant as a positive case.
+
+#### Evaluation Setup
+
+- Evaluation dataset: Neural Network validation predictions.
+- Number of validation applicants: 49,202.
+- Observed defaults: 3,972.
+- Observed non-defaults: 45,230.
+- Default prevalence: 8.0728%.
+- Threshold range: 0.01–0.99.
+- Threshold interval: 0.01.
+- Total thresholds evaluated: 99.
+- Independent test set accessed: No.
+
+#### Net Benefit Calculation
+
+The Neural Network net benefit was calculated as:
+
+\[
+NB = \frac{TP}{N} -
+\frac{FP}{N}\times\frac{p_t}{1-p_t}
+\]
+
+Where:
+
+- \(TP\): True positives.
+- \(FP\): False positives.
+- \(N\): Total number of applicants.
+- \(p_t\): Decision threshold probability.
+
+The Treat-All net benefit was calculated as:
+
+\[
+NB_{all} = prevalence -
+(1-prevalence)\times\frac{p_t}{1-p_t}
+\]
+
+The Treat-None strategy has a net benefit of zero.
+
+#### Decision Curve Analysis Results
+
+The validation analysis found that the Neural Network achieved a higher net benefit than both Treat-All and Treat-None at only six of the 99 evaluated thresholds.
+
+| Metric | Result |
+|---|---:|
+| Validation applicants | 49,202 |
+| Default prevalence | 8.0728% |
+| Thresholds evaluated | 99 |
+| Thresholds better than both strategies | 6 |
+| Proportion of thresholds | 6.06% |
+| Minimum qualifying threshold | 0.03 |
+| Maximum qualifying threshold | 0.08 |
+
+The model outperformed both baseline strategies only within the narrow threshold range of 0.03–0.08.
+
+This indicates that the model's potential decision utility depends strongly on the selected threshold. Its performance does not demonstrate consistent decision-utility improvement across the full threshold range.
+
+#### Visualizations
+
+Two decision curve visualizations were generated:
+
+1. Full threshold range (0.01–0.99):
+   `reports/figures/neural_network_decision_curve_analysis.png`
+
+2. Zoomed low-threshold region (0.01–0.12):
+   `reports/figures/neural_network_decision_curve_analysis_zoomed.png`
+
+The zoomed visualization provides a clearer comparison of the Neural Network and baseline strategies in the low-threshold region.
+
+#### Generated Reports
+
+- `reports/neural_network_decision_curve_analysis.csv`
+- `reports/neural_network_decision_curve_summary.csv`
+- `reports/neural_network_decision_curve_audit.csv`
+
+Implementation:
+
+- `src/neural_network_decision_curve_analysis.py`
+
+#### Interpretation and Limitations
+
+- The analysis uses validation predictions only.
+- The independent test set was not accessed.
+- The model outperformed both baseline strategies at only 6.06% of evaluated thresholds.
+- Decision utility is sensitive to threshold selection and the relative consequences of false-positive and false-negative decisions.
+- This is an illustrative adaptation of decision curve analysis, not a validated lending-policy evaluation.
+- Flagging an applicant in this analysis represents a hypothetical review or intervention decision, not an automatic loan approval or rejection.
+- Further independent evaluation and domain-specific validation are necessary before considering any operational application.

@@ -1,0 +1,2 @@
+Evaluation_Dataset,Input_File,Validation_Applicants,Positive_Examples,Negative_Examples,Missing_Values,Independent_Test_Set_Accessed,Threshold_Start,Threshold_End,Threshold_Step,Threshold_Count,Strategies_Compared
+Neural Network validation predictions,reports/neural_network_individual_predictions.csv,49202,3972,45230,0,False,0.01,0.99,0.01,99,Neural Network; Treat All; Treat None
