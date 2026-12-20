@@ -1,0 +1,12 @@
+Analysis,Category,Applicant_Count,Applicant_Percentage
+Consistency Category,Consistently Correct,40276,81.85846103816918
+Consistency Category,Consistently Incorrect,6694,13.605138002520222
+Consistency Category,Mixed Across Seeds,2232,4.536400959310597
+Error Frequency,Incorrect in 0 seeds,40276,81.85846103816918
+Error Frequency,Incorrect in 1 seeds,689,1.4003495792853948
+Error Frequency,Incorrect in 2 seeds,498,1.0121539774805903
+Error Frequency,Incorrect in 3 seeds,479,0.9735376610706882
+Error Frequency,Incorrect in 4 seeds,566,1.150359741473924
+Error Frequency,Incorrect in 5 seeds,6694,13.605138002520222
+Persistent Error,Persistent False Positive,4594,9.337018820373155
+Persistent Error,Persistent False Negative,2100,4.268119182147067
