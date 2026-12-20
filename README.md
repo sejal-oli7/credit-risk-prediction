@@ -4047,3 +4047,90 @@ Weighted confusion-matrix counts represent expected weighted counts under the hy
 - The threshold remains fixed at 0.654183 across all scenarios; it is not re-optimized for each prevalence.
 - This analysis uses validation data only and does not access the independent test set.
 - Results are for research and stress-testing purposes, not an approved lending policy or automated credit decision system.
+### Neural Network Error Consistency Across Random Seeds
+
+This analysis investigates whether the neural network makes consistent classification errors across different random seeds. It identifies applicants who are consistently classified correctly, consistently misclassified, or classified differently across repeated seed-based predictions.
+
+The analysis uses validation predictions only. The independent test set was not accessed.
+
+#### Evaluation setup
+
+- Validation applicants: 49,202
+- Random seeds: 42, 21, 100, 2026, and 7.
+- Classification threshold: 0.654183.
+- Prediction source: `reports/neural_network_applicant_seed_predictions.csv`.
+- Number of seed comparisons: 10 pairwise comparisons.
+
+For each applicant, the analysis calculates the number of correct and incorrect predictions across all five seeds.
+
+Applicants are categorized into:
+
+1. **Consistently Correct:** correctly classified across all five seeds.
+2. **Consistently Incorrect:** incorrectly classified across all five seeds.
+3. **Mixed Across Seeds:** classification correctness changes across seeds.
+
+Persistent errors are additionally separated into false positives and false negatives using the actual target.
+
+#### Key findings
+
+| Consistency category | Applicants | Percentage |
+|---|---:|---:|
+| Consistently Correct | 40,276 | 81.86% |
+| Consistently Incorrect | 6,694 | 13.61% |
+| Mixed Across Seeds | 2,232 | 4.54% |
+
+Persistent error analysis:
+
+- Persistent false positives: 4,594 (9.34%).
+- Persistent false negatives: 2,100 (4.27%).
+
+Seed-wise performance:
+
+- Accuracy ranges from approximately 83.83% to 84.44%.
+- F1-score ranges from approximately 0.3011 to 0.3067.
+- ROC-AUC ranges from approximately 0.7483 to 0.7487.
+- Total classification errors range from 7,654 to 7,958.
+
+Pairwise error agreement:
+
+- Error Jaccard similarity ranges from approximately 0.8630 to 0.8792.
+- Cohen's kappa ranges from approximately 0.9126 to 0.9238.
+- Exact error-pattern agreement ranges from approximately 97.27% to 97.99%.
+
+These results indicate substantial agreement in applicant-level error patterns across random seeds. However, 6,694 applicants remain incorrectly classified across all five seeds, suggesting persistent classification limitations that are not resolved by changing the random seed.
+
+#### Generated reports
+
+- `reports/neural_network_error_consistency_applicants.csv`
+- `reports/neural_network_error_consistency_summary.csv`
+- `reports/neural_network_error_consistency_seed_metrics.csv`
+- `reports/neural_network_error_consistency_pairwise_agreement.csv`
+- `reports/neural_network_error_consistency_audit.csv`
+
+#### Visualizations
+
+Three visualizations were generated:
+
+1. Error frequency across random seeds:
+   `reports/figures/neural_network_error_consistency_frequency.png`
+2. Seed-wise performance comparison:
+   `reports/figures/neural_network_error_consistency_seed_metrics.png`
+3. Pairwise error agreement:
+   `reports/figures/neural_network_error_consistency_agreement.png`
+
+Implementation:
+
+- `src/neural_network_error_consistency_across_seeds.py`
+
+#### Audit and limitations
+
+- All 12 audit checks passed.
+- Applicant IDs were verified as unique.
+- All five probability columns were checked for finite values within [0, 1].
+- Applicant-level correct and incorrect seed counts were reconciled.
+- The classification threshold was fixed at 0.654183.
+- The analysis uses validation predictions only; the independent test set was not accessed.
+- High agreement across seeds does not establish that predictions are correct or reliable.
+- Persistent errors may reflect limitations in the learned decision boundary, available features, or the selected threshold.
+- The results describe model behavior across the evaluated seeds and do not establish performance on unseen populations.
+- This is a research analysis, not an approved lending policy or automated credit decision system.
