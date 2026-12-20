@@ -3733,3 +3733,165 @@ The audit output is stored in the pairwise margin audit CSV.
 - `reports/figures/pairwise_ranking_margin_distribution.png`
 - `reports/figures/pairwise_ranking_margin_outcome_probabilities.png`
 - `reports/figures/pairwise_ranking_margin_largest_differences.png`
+
+## Neural Network Risk Prediction
+
+A regularized feed-forward Neural Network was developed as an additional model experiment using the Home Credit Default Risk dataset.
+
+The experiment used:
+
+- L2 regularization: 0.001
+- Dropout: 0.0
+- Maximum epochs: 20
+- Batch size: 512
+- Early stopping with patience: 3
+- Learning rate: 0.001
+- Class weighting to address class imbalance
+
+The model used the three-way stratified split described earlier:
+
+- Training: 196,806 applicants
+- Validation: 49,202 applicants
+- Independent test: 61,503 applicants
+
+The validation threshold was selected using validation predictions only.
+
+### Neural Network Validation Performance
+
+The selected validation threshold was 0.654183.
+
+| Metric | Validation Result |
+|---|---:|
+| Accuracy | 84.08% |
+| Precision | 23.57% |
+| Recall | 43.33% |
+| F1 Score | 30.53% |
+| ROC-AUC | 74.84% |
+| Average Precision | 22.37% |
+
+These results represent validation performance, not independent test performance.
+
+The threshold represents an experimental operating point. Its suitability depends on the relative costs of false-positive and false-negative predictions.
+
+### Neural Network Probability Calibration
+
+Probability calibration was investigated to evaluate whether predicted risk probabilities correspond to observed default frequencies.
+
+The original validation predictions showed:
+
+| Metric | Original Model |
+|---|---:|
+| Brier Score | 0.193155 |
+| Log Loss | 0.566464 |
+| Expected Calibration Error (ECE) | 0.323522 |
+| Mean Predicted Probability | 0.404250 |
+| Observed Default Rate | 0.080728 |
+
+Platt scaling and isotonic regression were also investigated.
+
+| Calibration Method | Brier Score |
+|---|---:|
+| Original | 0.193155 |
+| Platt Scaling | 0.068338 |
+| Isotonic Regression | 0.068239 |
+
+The calibration experiments indicate substantial differences between the original and calibrated validation probabilities.
+
+Calibration results must be interpreted carefully. Calibration fitted and assessed using the same validation observations does not establish independent calibration performance. Further independent evaluation is required before operational use.
+
+### Intersectional Fairness Analysis
+
+Intersectional evaluation examined model behavior across gender and age groups using validation predictions.
+
+The analysis considered:
+
+- Gender groups: Female and Male.
+- Age groups: Under 25, 25–34, 35–44, 45–54, 55–64, and 65+.
+- Minimum subgroup size: 100 applicants.
+- Minimum class support: 20 positive and 20 negative observations.
+
+Eleven eligible gender-age subgroups were analyzed. One subgroup was excluded because it did not meet the minimum positive-class support requirement.
+
+The analysis explored:
+
+- Accuracy and F1 score.
+- ROC-AUC.
+- Equal opportunity differences.
+- Demographic parity differences.
+- Probability calibration gaps.
+- Brier score and calibration error.
+- Bootstrap uncertainty.
+- Random-seed stability.
+
+These results are diagnostic fairness assessments, not proof that the model is fair or suitable for lending decisions. Group comparisons can be affected by sample size, class prevalence, threshold selection, and limitations in the available demographic data.
+
+### Decile-Wise Risk Concentration
+
+Applicants were ranked by predicted default probability and divided into ten risk deciles.
+
+Decile 1 represents the highest predicted-risk group.
+
+The validation analysis found:
+
+- Top 10% highest-risk applicants contained 32.80% of all observed defaults.
+- Top 20% contained 50.58% of all observed defaults.
+- Top 50% contained 81.27% of all observed defaults.
+- The top-decile cumulative lift was approximately 3.28.
+
+This analysis evaluates how effectively the model concentrates observed defaults among higher-ranked applicants. It measures ranking performance rather than probability calibration or fairness.
+
+### Applicant-Level Risk Ranking Stability
+
+The consistency of applicant risk rankings was evaluated across five independently trained Neural Network runs using random seeds:
+
+`[42, 21, 100, 2026, 7]`
+
+The analysis used the same 49,202 validation applicants for all five runs.
+
+Key results:
+
+| Metric | Result |
+|---|---:|
+| Number of random seeds | 5 |
+| Mean pairwise Spearman correlation | 0.989208 |
+| Mean top 10% overlap | 91.94% |
+| Mean top 20% overlap | 93.24% |
+| Mean top 30% overlap | 94.44% |
+| Mean applicant probability standard deviation | 0.017551 |
+| Mean applicant rank standard deviation | 1,209.46 |
+
+The high average Spearman correlation indicates strong overall consistency in applicant ordering across the tested random seeds.
+
+However, individual applicants can still experience substantial changes in predicted probability or ranking position. High overall rank correlation does not imply that every applicant receives a stable ranking.
+
+The top-K overlap and Jaccard similarity provide additional information about the consistency of the highest-risk applicant groups.
+
+### Neural Network Analysis Outputs
+
+The following reports and visualizations were generated:
+
+- Applicant-level predictions across random seeds.
+- Pairwise Spearman ranking correlations.
+- Pairwise top-K overlap and Jaccard similarity.
+- Applicant-level ranking variability.
+- Ranking stability summary and audit reports.
+- Spearman correlation heatmap.
+- Top-K overlap comparison.
+- Probability variability distribution.
+- Ranking variability distribution.
+
+The corresponding files are stored in:
+
+- `reports/`
+- `reports/figures/`
+- `src/`
+
+### Neural Network Evaluation Limitations
+
+- The advanced applicant-level ranking stability analysis uses validation predictions only.
+- The independent test set was not used in the ranking stability analysis.
+- Results across five random seeds measure sensitivity to model initialization and training randomness under the tested setup.
+- High ranking consistency does not establish probability calibration.
+- Subgroup metrics do not establish legal or ethical fairness.
+- Validation results should not be interpreted as guaranteed future performance.
+- The model is an experimental research project and must not be used as an automated loan approval system.
