@@ -1,0 +1,14 @@
+Check,Status,Details
+Input file,PASS,Loaded 49202 validation prediction records.
+Applicant ID uniqueness,PASS,All applicant IDs are present and unique.
+Binary target validation,PASS,Target contains only 0 and 1.
+Probability validation,PASS,"All probabilities are finite and within [0, 1]."
+Independent test-set isolation,PASS,Only the validation prediction CSV was accessed.
+Source prevalence,PASS,Observed validation prevalence=0.080728.
+Prevalence scenario coverage,PASS,Evaluated 8 unique prevalence scenarios.
+Importance-weight validation,PASS,Weights were calculated from source and target prevalence.
+Prior-probability adjustment,PASS,Applied Bayes prior correction under the label-shift assumption.
+Class-conditional metric invariance,PASS,Original-score recall and specificity remained unchanged.
+Threshold consistency,PASS,All scenarios used threshold 0.654183.
+Calibration interpretation,PASS,"Prior adjustment is a hypothetical label-shift correction, not proof of calibration."
+Visualization generation,PASS,"Generated neural_network_prevalence_shift_precision.png, neural_network_prevalence_shift_workload.png and neural_network_prevalence_shift_probability.png."
