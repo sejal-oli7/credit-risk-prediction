@@ -1,0 +1,13 @@
+Audit_Check,Status,Detail
+Input file exists,PASS,reports/neural_network_applicant_seed_predictions.csv
+Expected validation applicant count,PASS,49202
+Applicant IDs are unique,PASS,49202
+Actual targets are binary,PASS,"[0, 1]"
+Five seed columns are available,PASS,"['Probability_Seed_42', 'Probability_Seed_21', 'Probability_Seed_100', 'Probability_Seed_2026', 'Probability_Seed_7']"
+"All probabilities are finite and within [0, 1]",PASS,All five probability columns checked.
+Applicant-level counts reconcile,PASS,Correct seeds + error seeds = 5 for every applicant.
+Consistency categories reconcile,PASS,"{'Consistently Correct': 40276, 'Consistently Incorrect': 6694, 'Mixed Across Seeds': 2232}"
+Persistent error labels reconcile,PASS,Persistent errors classified by actual target.
+Fixed threshold applied,PASS,0.654183
+Independent test set not accessed,PASS,No independent test data or test predictions were loaded.
+Validation predictions only,PASS,reports/neural_network_applicant_seed_predictions.csv
