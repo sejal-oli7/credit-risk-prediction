@@ -3992,3 +3992,58 @@ Implementation:
 - This is an illustrative adaptation of decision curve analysis, not a validated lending-policy evaluation.
 - Flagging an applicant in this analysis represents a hypothetical review or intervention decision, not an automatic loan approval or rejection.
 - Further independent evaluation and domain-specific validation are necessary before considering any operational application.
+
+### Neural Network Prevalence-Shift Stress Testing
+
+This analysis evaluates how the neural network's validation performance and predicted review workload may change under hypothetical default-prevalence scenarios.
+
+The analysis uses validation predictions only. The independent test set was not accessed.
+
+#### Evaluation setup
+
+- Validation applicants: 49,202
+- Validation defaults: 3,972
+- Source default prevalence: 8.07284257%
+- Target prevalence scenarios: 2%, 4%, 6%, source prevalence (8.07284257%), 10%, 12%, 15%, and 20%.
+- Fixed classification threshold: 0.654183.
+- Assumption: class-conditional score distributions remain unchanged while default prevalence changes.
+
+Two approaches are compared:
+
+1. **Importance-weighted evaluation:** evaluates the original model probabilities using weights that reflect the target prevalence.
+2. **Prior-probability adjustment:** adjusts the original probabilities for the hypothetical target prevalence, then evaluates the adjusted probabilities using importance weights.
+
+The importance weights are:
+
+- Default class: target prevalence / source prevalence.
+- Non-default class: (1 - target prevalence) / (1 - source prevalence).
+
+#### Key findings
+
+- Under the original probabilities, weighted precision increases from approximately 6.69% at 2% default prevalence to 46.74% at 20%.
+- Original weighted recall remains approximately 43.33% across scenarios because the class-conditional score distributions and threshold are fixed.
+- Original weighted specificity remains approximately 87.66%.
+- The original predicted-positive rate changes from approximately 12.96% at 2% prevalence to 18.54% at 20%.
+- Prior-adjusted weighted precision ranges from approximately 17.60% to 30.97%.
+- Prior-adjusted review workload changes substantially across prevalence scenarios.
+- At the source-prevalence baseline, both importance weights equal 1.0, and the original and prior-adjusted evaluation metrics are identical.
+
+Weighted confusion-matrix counts represent expected weighted counts under the hypothetical prevalence, not actual applicant counts.
+
+#### Generated outputs
+
+- `reports/neural_network_prevalence_shift_stress_testing.csv`
+- `reports/neural_network_prevalence_shift_stress_testing_audit.csv`
+- `reports/figures/neural_network_prevalence_shift_precision.png`
+- `reports/figures/neural_network_prevalence_shift_workload.png`
+- `reports/figures/neural_network_prevalence_shift_probability.png`
+
+#### Limitations and interpretation
+
+- These are hypothetical label-shift scenarios, not evidence that future applicant populations will have these default rates.
+- The analysis assumes that class-conditional score distributions remain unchanged. Real-world changes may also involve covariate shift or concept drift.
+- Prior-probability adjustment assumes calibrated source probabilities. However, the model's validation calibration is poor: mean predicted probability is approximately 0.40425 compared with an observed default prevalence of 0.08073; the Brier score is 0.193155 and log loss is 0.566464.
+- Therefore, prior-adjusted results are exploratory illustrations, not reliable corrected probabilities or guaranteed future performance estimates.
+- The threshold remains fixed at 0.654183 across all scenarios; it is not re-optimized for each prevalence.
+- This analysis uses validation data only and does not access the independent test set.
+- Results are for research and stress-testing purposes, not an approved lending policy or automated credit decision system.
