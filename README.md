@@ -4240,3 +4240,83 @@ Implementation:
 - The vote proportion is a discrete consensus score, not a calibrated default probability.
 - Results describe model behavior across the evaluated seeds and do not establish performance on unseen populations.
 - This is a research analysis, not an approved lending policy or automated credit decision system.
+
+### Neural Network Consensus-Based Selective Prediction Analysis
+
+This analysis evaluates whether prediction consensus across five neural network models can support selective prediction by accepting high-agreement predictions and abstaining on lower-agreement predictions.
+
+#### Methodology
+
+- Input: `reports/neural_network_cross_seed_consensus_applicants.csv`
+- Five random-seed models: `[42, 21, 100, 2026, 7]`.
+- Consensus strength: Maximum number of identical predictions divided by five.
+- Minimum consensus thresholds: 60%, 80%, and 100%.
+- Predictions below the selected consensus threshold are classified as abstentions.
+- Evaluation includes coverage, selective risk, selective accuracy, precision, recall, F1-score, balanced accuracy, and class-wise coverage.
+- Only validation predictions were used. The independent test set was not accessed.
+
+#### Overall selective prediction results
+
+| Minimum consensus | Accepted | Abstained | Coverage | Selective accuracy | Selective risk |
+|---|---:|---:|---:|---:|---:|
+| 60% | 49,202 | 0 | 100.00% | 84.27% | 15.73% |
+| 80% | 48,225 | 977 | 98.01% | 84.95% | 15.05% |
+| 100% | 46,970 | 2,232 | 95.46% | 85.75% | 14.25% |
+
+#### Classification performance
+
+| Minimum consensus | Precision | Recall | F1-score | Balanced accuracy |
+|---|---:|---:|---:|---:|
+| 60% | 0.2370 | 0.4272 | 0.3049 | 0.6532 |
+| 80% | 0.2439 | 0.4237 | 0.3096 | 0.6550 |
+| 100% | 0.2502 | 0.4220 | 0.3141 | 0.6580 |
+
+At 100% consensus, the accepted predictions achieved 85.75% selective accuracy, compared with 84.27% at full coverage. Selective risk decreased from 15.73% to 14.25%.
+
+However, higher consensus also reduced the number of accepted applicants.
+
+#### Class-wise coverage
+
+At the 100% consensus threshold:
+
+- Actual non-default applicants: 43,337 of 45,230 were accepted (95.81% coverage).
+- Actual default applicants: 3,633 of 3,972 were accepted (91.47% coverage).
+- Default applicants had lower acceptance coverage than non-default applicants.
+
+This difference is important because abstention does not affect both classes equally. Selective prediction should therefore be evaluated alongside class-wise coverage and fairness considerations.
+
+#### Generated reports
+
+- `reports/neural_network_selective_prediction_applicants.csv`
+- `reports/neural_network_selective_prediction_coverage.csv`
+- `reports/neural_network_selective_prediction_classwise.csv`
+- `reports/neural_network_selective_prediction_risk_coverage.csv`
+- `reports/neural_network_selective_prediction_summary.csv`
+- `reports/neural_network_selective_prediction_audit.csv`
+
+#### Visualizations
+
+1. Class-wise selective prediction:
+   `reports/figures/neural_network_selective_prediction_classwise.png`
+2. Coverage comparison:
+   `reports/figures/neural_network_selective_prediction_coverage.png`
+3. Risk-coverage analysis:
+   `reports/figures/neural_network_selective_prediction_risk_coverage.png`
+
+#### Implementation
+
+- `src/neural_network_consensus_selective_prediction.py`
+
+#### Audit and limitations
+
+- All 22 audit checks passed.
+- All 49,202 validation applicants were preserved.
+- The analysis used consensus predictions from five random-seed models.
+- Coverage, accepted predictions, and abstentions were evaluated at three consensus thresholds.
+- Class-wise acceptance and classification performance were examined.
+- The independent test set was not accessed.
+- Consensus strength measures model agreement, not prediction probability or guaranteed correctness.
+- Higher consensus improved accepted-set accuracy modestly but reduced coverage.
+- Default applicants had lower acceptance coverage than non-default applicants.
+- These findings are exploratory and do not establish generalization to unseen populations.
+- This analysis is not an approved lending policy or automated credit decision system.
