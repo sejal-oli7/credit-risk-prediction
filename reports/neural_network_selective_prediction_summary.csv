@@ -1,0 +1,12 @@
+Metric,Value
+Total Validation Applicants,49202
+Baseline Coverage Percentage,100.0
+Baseline Selective Accuracy,0.8427096459493516
+80 Percent Consensus Coverage,98.01430836144873
+Unanimous Consensus Coverage,95.4635990406894
+Unanimous Selective Accuracy,0.8574835001064509
+Unanimous Selective Risk,0.1425164998935491
+Unanimous Accepted Applicants,46970.0
+Unanimous Abstained Applicants,2232.0
+Actual Default Coverage at Unanimous Level,91.46525679758308
+Independent Test Set Accessed,No
