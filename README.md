@@ -4134,3 +4134,109 @@ Implementation:
 - Persistent errors may reflect limitations in the learned decision boundary, available features, or the selected threshold.
 - The results describe model behavior across the evaluated seeds and do not establish performance on unseen populations.
 - This is a research analysis, not an approved lending policy or automated credit decision system.
+### Neural Network Cross-Seed Prediction Consensus Analysis
+
+This analysis evaluates the agreement of five independently trained neural network models when classifying the same validation applicants. It investigates voting patterns, consensus strength, class-wise agreement, and the performance of majority voting compared with individual seed models.
+
+The analysis uses validation predictions only. The independent test set was not accessed.
+
+#### Evaluation setup
+
+- Validation applicants: 49,202
+- Random seeds: 42, 21, 100, 2026, and 7.
+- Classification threshold for each seed: 0.654183.
+- Majority voting rule: at least 3 out of 5 models predict default.
+- Prediction source: `reports/neural_network_applicant_seed_predictions.csv`.
+
+For each applicant, the analysis calculates:
+
+- Number of default and non-default votes.
+- Default vote proportion.
+- Consensus strength, defined as the proportion of votes supporting the majority class.
+- Voting pattern, such as 0–5, 3–2, or 5–0.
+- Majority-vote prediction and its correctness.
+
+The six possible voting patterns range from unanimous non-default predictions (0–5) to unanimous default predictions (5–0).
+
+#### Key findings
+
+Overall consensus:
+
+| Metric | Applicants / Value |
+|---|---:|
+| Unanimous agreement | 46,970 (95.46%) |
+| Disagreement | 2,232 (4.54%) |
+| Majority-vote accuracy | 84.27% |
+| Mean consensus percentage | 98.70% |
+
+Voting patterns:
+
+| Default votes | Non-default votes | Applicants | Percentage |
+|---:|---:|---:|---:|
+| 0 | 5 | 40,843 | 83.01% |
+| 1 | 4 | 708 | 1.44% |
+| 2 | 3 | 490 | 1.00% |
+| 3 | 2 | 487 | 0.99% |
+| 4 | 1 | 547 | 1.11% |
+| 5 | 0 | 6,127 | 12.45% |
+
+Class-wise consensus:
+
+- Actual non-default applicants: 45,230. Unanimous agreement was 95.81%, and majority-vote correctness was 87.92%.
+- Actual default applicants: 3,972. Unanimous agreement was 91.47%, and majority-vote correctness was 42.72%.
+
+#### Individual models versus majority voting
+
+| Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| Seed 42 | 0.8408 | 0.2356 | 0.4330 | 0.3051 | 0.7484 |
+| Seed 21 | 0.8444 | 0.2395 | 0.4262 | 0.3067 | 0.7483 |
+| Seed 100 | 0.8383 | 0.2312 | 0.4315 | 0.3011 | 0.7487 |
+| Seed 2026 | 0.8426 | 0.2353 | 0.4220 | 0.3021 | 0.7485 |
+| Seed 7 | 0.8442 | 0.2385 | 0.4242 | 0.3054 | 0.7483 |
+| Majority vote | 0.8427 | 0.2370 | 0.4272 | 0.3049 | 0.6677 |
+
+Majority voting achieved an accuracy of 84.27%, which is comparable to individual seed models. However, its ROC-AUC and average precision were lower.
+
+For majority voting, the default vote proportion was used as the ranking score for ROC-AUC and average precision. This score has only six possible values and is not a calibrated probability. Therefore, these ranking metrics should not be interpreted as directly equivalent to the individual models' continuous probability scores.
+
+#### Generated reports
+
+- `reports/neural_network_cross_seed_consensus_applicants.csv`
+- `reports/neural_network_cross_seed_consensus_patterns.csv`
+- `reports/neural_network_cross_seed_consensus_classwise.csv`
+- `reports/neural_network_cross_seed_consensus_metrics.csv`
+- `reports/neural_network_cross_seed_consensus_summary.csv`
+- `reports/neural_network_cross_seed_consensus_audit.csv`
+
+#### Visualizations
+
+Three visualizations were generated:
+
+1. Voting pattern distribution:
+   `reports/figures/neural_network_cross_seed_consensus_patterns.png`
+2. Consensus strength distribution:
+   `reports/figures/neural_network_cross_seed_consensus_strength.png`
+3. Individual seed versus majority-vote performance:
+   `reports/figures/neural_network_cross_seed_consensus_performance.png`
+
+Implementation:
+
+- `src/neural_network_cross_seed_prediction_consensus.py`
+
+#### Audit and limitations
+
+- All 19 audit checks passed.
+- All 49,202 applicant records were preserved.
+- Applicant IDs were verified as unique.
+- Five probability columns were checked for missing, non-finite, and out-of-range values.
+- Every applicant was verified to have exactly five votes.
+- Majority-vote decisions and consensus strength were independently checked.
+- Voting-pattern and class-wise counts were reconciled.
+- Performance metrics were verified as finite.
+- The analysis uses validation predictions only; the independent test set was not accessed.
+- Unanimous agreement does not necessarily mean a correct prediction. All five models can agree on an incorrect classification.
+- Majority voting did not substantially improve accuracy or F1-score over individual seed models.
+- The vote proportion is a discrete consensus score, not a calibrated default probability.
+- Results describe model behavior across the evaluated seeds and do not establish performance on unseen populations.
+- This is a research analysis, not an approved lending policy or automated credit decision system.
