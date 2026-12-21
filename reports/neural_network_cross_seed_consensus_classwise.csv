@@ -1,0 +1,3 @@
+Actual_Class,Class_Name,Applicant_Count,Unanimous_Applicants,Unanimous_Percentage,Majority_Correct_Count,Majority_Correct_Percentage,Majority_Default_Count,Majority_Non_Default_Count,Mean_Consensus_Percentage,Mean_Default_Vote_Proportion
+0,Actual Non-Default,45230,43337,95.81472474021668,39766,87.91952244085783,5464,39766,98.78841476895866,0.12152995799248285
+1,Actual Default,3972,3633,91.46525679758308,1697,42.72406847935549,1697,2275,97.63846928499497,0.4273917421953676

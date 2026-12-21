@@ -1,0 +1,13 @@
+Metric,Value
+Total Validation Applicants,49202.0
+Unanimous Agreement Applicants,46970.0
+Unanimous Agreement Percentage,95.4635990406894
+Disagreement Applicants,2232.0
+Disagreement Percentage,4.536400959310597
+Majority Vote Correct Applicants,41463.0
+Majority Vote Incorrect Applicants,7739.0
+Majority Vote Accuracy,0.8427096459493516
+Mean Consensus Percentage,98.69558148042762
+Mean Default Vote Proportion,0.14622169830494694
+Five Seed Models,5.0
+Classification Threshold,0.654183

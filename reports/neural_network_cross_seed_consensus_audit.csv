@@ -1,0 +1,20 @@
+Check,Status,Details
+Expected validation applicant count,PASS,Applicants: 49202
+Unique applicant IDs,PASS,Unique IDs: 49202
+No missing input values,PASS,Missing values: 0
+Five seed probability columns,PASS,"Seeds: [42, 21, 100, 2026, 7]"
+Valid probability ranges,PASS,"All probabilities within [0, 1]."
+Valid threshold,PASS,Threshold: 0.654183
+Valid majority voting rule,PASS,At least 3 out of 5 votes required.
+Applicant count preserved,PASS,"Input: 49202, Output: 49202"
+Valid default vote counts,PASS,Default vote counts are between 0 and 5.
+Valid non-default vote counts,PASS,Non-default vote counts are between 0 and 5.
+Voting counts sum to five,PASS,Every applicant has exactly five votes.
+Majority vote correctness,PASS,Majority decisions verified.
+Consensus strength calculation,PASS,Consensus strength independently verified.
+Consensus pattern count,PASS,Patterns: 6
+Pattern counts reconcile,PASS,"Pattern total: 49202, Applicants: 49202"
+Class-wise counts reconcile,PASS,Class-wise total: 49202
+Expected model metrics,PASS,Models evaluated: 6
+Performance metrics are finite,PASS,All performance metrics are finite.
+No independent test set access,PASS,Only saved validation predictions were loaded.
