@@ -1,0 +1,23 @@
+Check,Status,Details
+Expected validation applicant count,PASS,Applicants: 49202
+Unique applicant IDs,PASS,Unique IDs: 49202
+No missing input values,PASS,Missing values: 0
+Valid binary actual targets,PASS,Actual labels are binary.
+Valid binary majority predictions,PASS,Majority predictions are binary.
+Valid consensus strength,PASS,"Consensus values are within [0, 1]."
+Valid vote counts,PASS,Vote counts are within the five-model range.
+Voting counts reconcile,PASS,Every applicant has exactly five votes.
+Consensus strength independently verified,PASS,Consensus calculations independently verified.
+Majority prediction correctness,PASS,Correctness values verified.
+Three acceptance thresholds,PASS,"Thresholds: [0.6, 0.8, 1.0]"
+Applicant count preserved,PASS,"Input: 49202, Output: 49202"
+Acceptance decisions verified,PASS,All threshold-based acceptance decisions verified.
+Coverage and abstention reconcile,PASS,Accepted plus abstained equals total applicants.
+Coverage percentages valid,PASS,"Coverage is within [0, 1]."
+Coverage decreases with stricter thresholds,PASS,Coverage is non-increasing as consensus increases.
+Class-wise counts reconcile,PASS,Class-wise accepted and abstained counts reconcile.
+Class-wise totals reconcile,PASS,Both actual classes sum to all applicants at every threshold.
+Risk-coverage rows reconcile,PASS,Rows: 3
+Finite selective metrics,PASS,All selective metrics are finite.
+Summary generated,PASS,Summary rows: 11
+No independent test set access,PASS,Only saved validation consensus predictions were loaded.
