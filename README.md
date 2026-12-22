@@ -4320,3 +4320,87 @@ This difference is important because abstention does not affect both classes equ
 - Default applicants had lower acceptance coverage than non-default applicants.
 - These findings are exploratory and do not establish generalization to unseen populations.
 - This analysis is not an approved lending policy or automated credit decision system.
+### Neural Network Consensus-Based Selective Prediction Fairness Analysis
+
+This analysis evaluates whether consensus-based selective prediction affects demographic groups differently. It examines prediction coverage, selective risk, and class-wise acceptance across gender and age intersections.
+
+#### Methodology
+
+- Input predictions: `reports/neural_network_selective_prediction_applicants.csv`
+- Demographic source: `data/raw/application_train.csv`
+- Applicant matching: `SK_ID_CURR`
+- Target consistency was verified after merging prediction and demographic records.
+- Gender categories: Female (F) and Male (M).
+- Age groups: Under 25, 25–34, 35–44, 45–54, 55–64, and 65+.
+- Intersectional groups: Gender × Age.
+- Consensus thresholds: 60%, 80%, and 100%.
+- Minimum group size: 100 applicants.
+- Minimum class support: 20 defaults and 20 non-defaults.
+- XNA gender was audited separately and excluded from the primary F/M comparison.
+- Groups failing minimum support requirements were excluded from eligible-group disparity summaries.
+- Only validation predictions were used. The independent test set was not accessed.
+
+#### Population and group eligibility
+
+- Expected validation applicants: 49,202.
+- Matched demographic applicants: 49,202.
+- Female applicants: 32,464.
+- Male applicants: 16,737.
+- XNA applicants: 1.
+- Observed intersectional groups: 12.
+- Eligible intersectional groups: 11.
+- `M_65+` was excluded because it contained fewer than 20 actual defaults.
+
+#### Overall fairness results
+
+| Consensus threshold | Coverage disparity | Coverage ratio | Default coverage disparity | Non-default coverage disparity | Selective risk disparity |
+|---|---:|---:|---:|---:|---:|
+| 60% | 0.000000 | 1.000000 | 0.000000 | 0.000000 | 0.350346 |
+| 80% | 0.041060 | 0.958858 | 0.068702 | 0.040290 | 0.342450 |
+| 100% | 0.098716 | 0.900593 | 0.145631 | 0.092821 | 0.341641 |
+
+Disparities represent the maximum difference between eligible intersectional groups.
+
+#### Key findings
+
+- At 60% consensus, every eligible group had full prediction coverage, but selective risk disparity remained substantial.
+- At 80% consensus, coverage disparity increased to approximately 4.11 percentage points.
+- At 100% consensus, coverage disparity increased to approximately 9.87 percentage points.
+- Default-class coverage disparity reached approximately 14.56 percentage points at 100% consensus.
+- Selective risk disparity remained approximately 34.16 percentage points at 100% consensus.
+- `M_Under25` had the highest selective risk, while `F_65+` had the lowest among eligible groups.
+#### Generated reports
+
+- `reports/neural_network_selective_prediction_fairness_applicants.csv`
+- `reports/neural_network_selective_prediction_fairness_groups.csv`
+- `reports/neural_network_selective_prediction_fairness_classwise.csv`
+- `reports/neural_network_selective_prediction_fairness_summary.csv`
+- `reports/neural_network_selective_prediction_fairness_population_audit.csv`
+- `reports/neural_network_selective_prediction_fairness_audit.csv`
+
+#### Visualizations
+
+1. Group coverage comparison:
+   `reports/figures/neural_network_selective_prediction_fairness_coverage.png`
+2. Group selective risk comparison:
+   `reports/figures/neural_network_selective_prediction_fairness_risk.png`
+3. Class-wise fairness comparison:
+   `reports/figures/neural_network_selective_prediction_fairness_classwise.png`
+
+#### Implementation
+
+- `src/neural_network_consensus_selective_prediction_fairness.py`
+
+#### Audit and limitations
+
+- All 18 audit checks passed.
+- All 49,202 validation applicants were matched with demographic records.
+- Applicant ID uniqueness and target consistency were verified.
+- Intersectional group eligibility was checked using minimum group size and class support.
+- Coverage, selective risk, and class-wise metrics were checked for valid values.
+- The independent test set was not accessed.
+- `M_65+` was excluded from eligible-group disparity summaries because it did not meet minimum default-class support.
+- Higher consensus thresholds increased demographic differences in coverage.
+- Consensus agreement does not guarantee prediction correctness or fairness.
+- These findings describe validation-set behavior and do not establish generalization to unseen populations.
+- This analysis is exploratory, not an approved lending policy or automated credit decision system.
