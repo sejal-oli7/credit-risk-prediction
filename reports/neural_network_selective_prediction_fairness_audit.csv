@@ -1,0 +1,19 @@
+Check,Status,Details
+Expected validation applicant count,PASS,Observed applicants: 49202
+Unique applicant identifiers,PASS,Every applicant must appear exactly once.
+No missing applicant values,PASS,Applicant report contains no missing values.
+Expected group-threshold row count,PASS,Observed rows: 36
+Unique group-threshold combinations,PASS,Each group must occur once per threshold.
+Valid group coverage values,PASS,Coverage must be between zero and one.
+Valid selective risk values,PASS,Selective risk must be between zero and one.
+Valid group eligibility values,PASS,Eligibility must be Boolean.
+Expected class-wise row count,PASS,Observed rows: 72
+Valid class-wise coverage values,PASS,Class coverage must be between zero and one.
+Unique class-wise combinations,PASS,"Each group, threshold, and actual class must be unique."
+One summary row per threshold,PASS,Observed summary rows: 3
+Non-negative fairness disparities,PASS,All max-minus-min disparities must be non-negative.
+Fairness disparities are finite,PASS,Summary disparity values must be finite.
+Population audit contains gender categories,PASS,Population audit must account for every observed gender.
+Population counts are positive,PASS,Every audited gender category must have applicants.
+Validation-only analysis,PASS,The analysis uses validation-level selective predictions.
+Independent test data not loaded,PASS,Demographic and target information comes from training data.
