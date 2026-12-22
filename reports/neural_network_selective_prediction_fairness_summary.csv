@@ -1,0 +1,4 @@
+Minimum_Consensus,Total_Intersectional_Groups,Eligible_Groups,Excluded_Groups,Applicants_In_Eligible_Groups,Accepted_Applicants_In_Eligible_Groups,Coverage_Disparity,Coverage_Ratio,Default_Coverage_Disparity,Non_Default_Coverage_Disparity,Selective_Risk_Disparity,Selective_Accuracy_Disparity,Highest_Coverage_Group,Lowest_Coverage_Group,Highest_Default_Coverage_Group,Lowest_Default_Coverage_Group,Highest_Selective_Risk_Group,Lowest_Selective_Risk_Group
+0.6,12,11,1,48951,48951,0.0,1.0,0.0,0.0,0.3503455940864281,0.3503455940864282,F_Under25,F_Under25,F_Under25,F_Under25,M_Under25,F_65+
+0.8,12,11,1,48951,47974,0.041060260297125395,0.9588580277420843,0.06870229007633588,0.04028993837213013,0.34245037786844323,0.34245037786844335,F_65+,M_Under25,F_65+,F_Under25,M_Under25,F_65+
+1.0,12,11,1,48951,46719,0.09871628666577004,0.9005926993275696,0.1456310679611651,0.09282051282051285,0.34164058679706605,0.341640586797066,F_65+,F_Under25,F_65+,M_Under25,M_Under25,F_65+
