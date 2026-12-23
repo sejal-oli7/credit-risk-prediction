@@ -1,0 +1,22 @@
+Check,Status,Details
+Original applicant count,PASS,Observed=49202
+Unique original applicant IDs,PASS,Original applicant IDs are unique.
+No missing original values,PASS,Original validation predictions contain no missing values.
+Calibration-evaluation separation,PASS,No applicant appears in both subsets.
+Complete calibration-evaluation split,PASS,"Calibration=24601, Evaluation=24601"
+Both classes in calibration data,PASS,Calibration subset contains classes 0 and 1.
+Both classes in evaluation data,PASS,Evaluation subset contains classes 0 and 1.
+Prediction output row count,PASS,"Expected=24601, Observed=24601"
+Prediction output unique applicant IDs,PASS,Evaluation applicant IDs are unique.
+Expected metric row count,PASS,"Expected=4, Observed=4"
+Expected classwise row count,PASS,"Expected=8, Observed=8"
+Expected quantile row count,PASS,"Expected=6, Observed=6"
+Valid prediction set sizes,PASS,"All prediction set sizes are 0, 1, or 2."
+Valid empirical coverage values,PASS,All empirical coverage values are between 0 and 1.
+Valid average prediction set sizes,PASS,All average set sizes are between 0 and 2.
+Valid classwise coverage values,PASS,All classwise coverage values are between 0 and 1.
+Expected conformal methods,PASS,"Observed methods=['Mondrian', 'Standard']"
+Expected target coverage levels,PASS,"Observed coverage levels=[np.float64(0.9), np.float64(0.95)]"
+Valid conformal quantiles,PASS,Quantiles are finite or positive infinity.
+Independent test set not used,PASS,Analysis uses validation predictions only.
+Valid prediction set labels,PASS,Prediction sets contain only unique binary labels.
