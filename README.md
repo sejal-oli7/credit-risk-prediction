@@ -4404,3 +4404,94 @@ Disparities represent the maximum difference between eligible intersectional gro
 - Consensus agreement does not guarantee prediction correctness or fairness.
 - These findings describe validation-set behavior and do not establish generalization to unseen populations.
 - This analysis is exploratory, not an approved lending policy or automated credit decision system.
+
+### Neural Network Split Conformal Prediction Analysis
+
+#### Overview
+
+This contribution implements validation-based split conformal prediction for the Home Credit neural network model.
+
+The analysis compares:
+
+1. Standard split conformal prediction.
+2. Class-conditional Mondrian conformal prediction.
+
+The objective is to evaluate prediction-set coverage, prediction-set size, and class-wise coverage at target coverage levels of 90% and 95%.
+
+#### Data and experimental setup
+
+- Input: `reports/neural_network_individual_predictions.csv`
+- Original validation applicants: 49,202.
+- Calibration applicants: 24,601.
+- Evaluation applicants: 24,601.
+- Calibration/evaluation split: Stratified 50/50.
+- Random state: 42.
+- Target coverage levels: 90% and 95%.
+- Independent test set: Not used.
+
+The calibration and evaluation subsets contain no overlapping applicants.
+
+#### Overall conformal prediction results
+
+| Method | Target Coverage | Empirical Coverage | Average Set Size | Singleton Rate |
+|---|---:|---:|---:|---:|
+| Standard | 90% | 90.2280% | 1.479655 | 52.0345% |
+| Standard | 95% | 95.0287% | 1.640706 | 35.9294% |
+| Mondrian | 90% | 90.2240% | 1.537498 | 46.2502% |
+| Mondrian | 95% | 95.0734% | 1.738425 | 26.1575% |
+
+#### Class-wise coverage
+
+| Method | Target Coverage | Class 0 Coverage | Class 1 Coverage |
+|---|---:|---:|---:|
+| Standard | 90% | 90.5019% | 87.1098% |
+| Standard | 95% | 95.2377% | 92.6485% |
+| Mondrian | 90% | 90.2233% | 90.2316% |
+| Mondrian | 95% | 95.0077% | 95.8207% |
+
+#### Key findings
+
+- Both methods achieved empirical overall coverage close to their target coverage levels.
+- Standard conformal prediction produced smaller average prediction sets.
+- Mondrian conformal prediction provided more balanced class-wise coverage.
+- At 90% target coverage, Mondrian class-wise coverage was approximately 90.22% for both classes.
+- At 95% target coverage, Mondrian class-wise coverage was approximately 95.01% for class 0 and 95.82% for class 1.
+- The trade-off for more balanced class-wise coverage was a larger average prediction-set size.
+- Higher target coverage resulted in larger prediction sets and lower singleton rates.
+
+#### Generated reports
+
+- `reports/neural_network_conformal_prediction_applicants.csv`
+- `reports/neural_network_conformal_prediction_metrics.csv`
+- `reports/neural_network_conformal_prediction_classwise.csv`
+- `reports/neural_network_conformal_prediction_summary.csv`
+- `reports/neural_network_conformal_prediction_quantiles.csv`
+- `reports/neural_network_conformal_prediction_audit.csv`
+
+#### Visualizations
+
+1. Overall empirical coverage:
+   `reports/figures/neural_network_conformal_prediction_coverage.png`
+2. Prediction-set size:
+   `reports/figures/neural_network_conformal_prediction_set_size.png`
+3. Class-wise coverage:
+   `reports/figures/neural_network_conformal_prediction_classwise.png`
+
+#### Implementation
+
+- `src/neural_network_conformal_prediction.py`
+
+#### Audit and methodological limitations
+
+- All 21 audit checks passed.
+- All 49,202 original validation applicant IDs were verified as unique.
+- Calibration and evaluation applicant IDs were verified to have no overlap.
+- Both classes were confirmed in calibration and evaluation subsets.
+- Prediction-set labels and sizes were validated.
+- Empirical coverage, average set sizes, and class-wise coverage were checked for valid values.
+- The independent test set was not accessed.
+- One prediction consistency mismatch was attributed to probability rounding in the input CSV.
+- Formal split-conformal coverage guarantees require exchangeability and a predictor fixed independently of calibration and evaluation labels.
+- Previous adaptive use of validation data for model selection or tuning may weaken the formal coverage guarantee.
+- Therefore, these results should be interpreted as a validation-derived conformal prediction analysis rather than proof of an unconditional distribution-free guarantee.
+- This analysis is exploratory and is not an approved lending policy or automated credit decision system.
