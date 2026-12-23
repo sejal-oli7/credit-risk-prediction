@@ -1,0 +1,7 @@
+Method,Target_Coverage,Class,Calibration_Sample_Size,Quantile_Rank,Conformal_Quantile
+Standard,0.9,All,24601,22142,0.682107
+Standard,0.95,All,24601,23372,0.745445
+Mondrian,0.9,0,22615,20355,0.679208
+Mondrian,0.9,1,1986,1789,0.717838
+Mondrian,0.95,0,22615,21486,0.741598
+Mondrian,0.95,1,1986,1888,0.800551
