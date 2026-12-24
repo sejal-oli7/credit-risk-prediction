@@ -4495,3 +4495,98 @@ The calibration and evaluation subsets contain no overlapping applicants.
 - Previous adaptive use of validation data for model selection or tuning may weaken the formal coverage guarantee.
 - Therefore, these results should be interpreted as a validation-derived conformal prediction analysis rather than proof of an unconditional distribution-free guarantee.
 - This analysis is exploratory and is not an approved lending policy or automated credit decision system.
+---
+
+### Neural Network Conformal Prediction Fairness Analysis
+
+This contribution evaluates intersectional fairness in the empirical coverage and prediction-set behavior of the neural network split conformal prediction analysis.
+
+#### Analysis design
+
+- Uses the conformal evaluation applicant predictions from the previous contribution.
+- Evaluation applicants: 24,601.
+- Evaluates gender × age intersectional groups.
+- Gender categories: F and M.
+- Age groups: Under25, 25–34, 35–44, 45–54, 55–64, and 65+.
+- Evaluates Standard and Mondrian conformal prediction at 90% and 95% target coverage.
+- Minimum group size: 100 applicants.
+- Minimum class support: 20 applicants per class.
+- XNA gender records are identified in the evaluation data and excluded from the primary F/M comparison.
+- The independent test set was not accessed.
+
+#### Group eligibility
+
+- 12 expected gender × age groups were evaluated.
+- 11 groups met the eligibility requirements.
+- M_65+ was excluded because it contained zero default cases, below the minimum class support of 20.
+- The exclusion was determined from the evaluation data rather than hardcoded.
+
+#### Coverage disparity results
+
+| Configuration | Eligible Groups | Coverage Disparity |
+|---|---:|---:|
+| Standard 90% | 11 | 0.295884 |
+| Standard 95% | 11 | 0.170631 |
+| Mondrian 90% | 11 | 0.298003 |
+| Mondrian 95% | 11 | 0.187327 |
+
+Coverage disparity is the difference between the maximum and minimum empirical group coverage.
+
+#### Class-wise coverage disparity
+
+| Configuration | Class 0 Disparity | Class 1 Disparity |
+|---|---:|---:|
+| Standard 90% | 0.353488 | 0.400000 |
+| Standard 95% | 0.211355 | 0.400000 |
+| Mondrian 90% | 0.355886 | 0.400000 |
+| Mondrian 95% | 0.225743 | 0.300000 |
+
+#### Key observations
+
+- The 95% target configurations showed lower overall group coverage disparity than their 90% counterparts.
+- Mondrian conformal prediction did not eliminate intersectional coverage differences.
+- Class-wise coverage varied across gender × age groups.
+- Small default-class samples can produce uncertain group-level coverage estimates.
+- Empirical subgroup coverage does not establish formal subgroup coverage guarantees.
+- Coverage fairness is distinct from fairness in lending decisions.
+
+#### Generated reports
+
+1. Group eligibility:
+   `reports/neural_network_conformal_prediction_fairness_eligibility.csv`
+2. Group metrics:
+   `reports/neural_network_conformal_prediction_fairness_groups.csv`
+3. Coverage disparity:
+   `reports/neural_network_conformal_prediction_fairness_disparity.csv`
+4. Class-wise metrics:
+   `reports/neural_network_conformal_prediction_fairness_classwise.csv`
+5. Class-wise disparity:
+   `reports/neural_network_conformal_prediction_fairness_classwise_disparity.csv`
+6. Audit:
+   `reports/neural_network_conformal_prediction_fairness_audit.csv`
+
+#### Visualizations
+
+1. Group coverage:
+   `reports/figures/neural_network_conformal_prediction_fairness_coverage.png`
+2. Class-wise coverage:
+   `reports/figures/neural_network_conformal_prediction_fairness_classwise.png`
+3. Prediction-set size:
+   `reports/figures/neural_network_conformal_prediction_fairness_set_size.png`
+
+#### Implementation
+
+- `src/neural_network_conformal_prediction_fairness.py`
+
+#### Audit and methodological limitations
+
+- All 17 audit checks passed.
+- All 24,601 evaluation applicant IDs were verified as unique.
+- All prediction applicants were matched to demographic records.
+- Prediction targets were checked against the demographic source.
+- Group eligibility and minimum class support were validated.
+- Coverage, class-wise coverage, prediction-set sizes, and metric row counts were checked.
+- The independent test set was not accessed.
+- Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
+- These results are exploratory validation-derived empirical fairness measurements, not proof of distribution-free subgroup coverage.
+- This analysis is not an approved lending policy or automated credit decision system.
