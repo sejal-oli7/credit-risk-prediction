@@ -1,0 +1,9 @@
+Configuration,Method,Target_Coverage,Actual_Class,Eligible_Group_Count,Coverage_Disparity,Minimum_Group_Coverage,Maximum_Group_Coverage
+Standard_90,Standard,0.9,0,11,0.35348816382578585,0.6402877697841727,0.9937759336099585
+Standard_90,Standard,0.9,1,11,0.4,0.6,1.0
+Standard_95,Standard,0.95,0,11,0.21135456779804374,0.7865707434052758,0.9979253112033195
+Standard_95,Standard,0.95,1,11,0.4,0.6,1.0
+Mondrian_90,Mondrian,0.9,0,11,0.355886245360558,0.6378896882494005,0.9937759336099585
+Mondrian_90,Mondrian,0.9,1,11,0.4,0.6,1.0
+Mondrian_95,Mondrian,0.95,0,11,0.22574305700667685,0.7721822541966427,0.9979253112033195
+Mondrian_95,Mondrian,0.95,1,11,0.30000000000000004,0.7,1.0
