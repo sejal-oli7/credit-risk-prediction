@@ -1,0 +1,18 @@
+Check,Status,Details
+Expected evaluation applicant count,PASS,"Expected=24601, Observed=24601"
+Unique prediction applicant IDs,PASS,Prediction applicant IDs are unique.
+Complete demographic matching,PASS,Matched=24601
+Target consistency,PASS,Prediction targets match demographic source targets.
+Expected intersectional groups,PASS,"Expected=12, Observed=12"
+Valid group eligibility,PASS,All group eligibility decisions are defined.
+Minimum group size,PASS,Minimum eligible group size=100
+Minimum class support,PASS,Minimum class support=20
+Expected group metric configurations,PASS,All four configurations are represented.
+Expected group metric row count,PASS,"Expected=44, Observed=44"
+Valid overall coverage,PASS,Group coverage values are between 0 and 1.
+Valid classwise coverage,PASS,Classwise coverage values are between 0 and 1.
+Valid prediction set sizes,PASS,Average set sizes are between 0 and 2.
+Valid singleton rates,PASS,Singleton rates are between 0 and 1.
+Expected classwise row count,PASS,"Expected=88, Observed=88"
+Expected disparity configurations,PASS,"Expected=4, Observed=4"
+No independent test set access,PASS,Only conformal evaluation predictions and demographic training records were used.
