@@ -1,0 +1,16 @@
+Check,Passed,Detail
+Expected evaluation applicant count,True,24601
+Unique applicant IDs,True,24601
+All demographic records matched,True,24601
+Demographic target consistency,True,Targets match
+Expected configuration count,True,4
+Expected intersectional groups,True,12
+Eligible group support,True,11
+Point metric bounds,True,"Coverage [0,1], average set size [0,2]"
+Bootstrap repetition count,True,500
+Expected bootstrap record count,True,Expected 24000; found 24000
+Bootstrap coverage bounds,True,"Coverage in [0,1]"
+Bootstrap set-size bounds,True,"Average set size in [0,2]"
+Confidence interval ordering,True,720
+Expected confidence interval count,True,720
+Independent test set not used,True,Validation-derived conformal evaluation predictions only
