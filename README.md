@@ -4590,3 +4590,98 @@ Coverage disparity is the difference between the maximum and minimum empirical g
 - Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
 - These results are exploratory validation-derived empirical fairness measurements, not proof of distribution-free subgroup coverage.
 - This analysis is not an approved lending policy or automated credit decision system.
+
+---
+
+### Neural Network Conformal Prediction Fairness Bootstrap Analysis
+
+This contribution applies bootstrap resampling to estimate uncertainty in intersectional group coverage and coverage disparity from the neural network split conformal prediction analysis.
+
+#### Analysis design
+
+- Uses the conformal evaluation applicant predictions from the previous contribution.
+- Evaluation applicants: 24,601.
+- Evaluates gender × age intersectional groups.
+- Gender categories: F and M.
+- Age groups: Under25, 25–34, 35–44, 45–54, 55–64, and 65+.
+- Evaluates Standard and Mondrian conformal prediction at 90% and 95% target coverage.
+- Minimum group size: 100 applicants.
+- Minimum class support: 20 applicants per class.
+- Bootstrap repetitions: 500.
+- Confidence level: 95%.
+- Percentile confidence intervals use the 2.5th and 97.5th percentiles.
+- XNA gender records are excluded from the primary F/M comparison.
+- The independent test set was not accessed.
+
+#### Group eligibility
+
+- 12 expected gender × age groups were evaluated.
+- 11 groups met the eligibility requirements.
+- M_65+ was excluded because it contained zero default cases, below the minimum class support of 20.
+- Eligibility was determined dynamically from the evaluation data.
+
+#### Coverage disparity and bootstrap confidence intervals
+
+| Configuration | Observed Disparity | 95% Bootstrap CI |
+|---|---:|---:|
+| Standard 90% | 0.295884 | [0.255524, 0.342368] |
+| Standard 95% | 0.170631 | [0.140168, 0.210699] |
+| Mondrian 90% | 0.298003 | [0.257682, 0.343214] |
+| Mondrian 95% | 0.187327 | [0.153109, 0.227888] |
+
+Coverage disparity is the difference between the maximum and minimum empirical group coverage in each bootstrap repetition.
+
+#### Class-wise disparity confidence intervals
+
+| Configuration | Class 0 Disparity CI | Class 1 Disparity CI |
+|---|---:|---:|
+| Standard 90% | [0.304421, 0.402693] | [0.275862, 0.600000] |
+| Standard 95% | [0.171726, 0.247172] | [0.200000, 0.600000] |
+| Mondrian 90% | [0.315596, 0.398341] | [0.250000, 0.600000] |
+| Mondrian 95% | [0.187511, 0.264791] | [0.101638, 0.500000] |
+
+#### Key observations
+
+- The 95% target configurations showed lower observed overall group coverage disparity than their 90% counterparts.
+- Mondrian conformal prediction did not eliminate intersectional coverage differences.
+- Class-wise disparity estimates, particularly for the default class, had relatively wide confidence intervals.
+- Bootstrap confidence intervals describe sampling uncertainty in the observed group coverage and disparity estimates.
+- These intervals do not establish formal subgroup conformal coverage guarantees.
+- Coverage fairness is distinct from fairness in lending decisions.
+
+#### Generated reports
+
+1. Bootstrap results:
+   `reports/neural_network_conformal_prediction_fairness_bootstrap_bootstrap_results.csv`
+2. Group coverage confidence intervals:
+   `reports/neural_network_conformal_prediction_fairness_bootstrap_coverage_intervals.csv`
+3. Disparity confidence intervals:
+   `reports/neural_network_conformal_prediction_fairness_bootstrap_disparity_intervals.csv`
+4. Group eligibility:
+   `reports/neural_network_conformal_prediction_fairness_bootstrap_eligibility.csv`
+5. Audit:
+   `reports/neural_network_conformal_prediction_fairness_bootstrap_audit.csv`
+
+#### Visualizations
+
+1. Group coverage confidence intervals:
+   `reports/figures/neural_network_conformal_prediction_fairness_bootstrap_coverage_ci.png`
+2. Coverage disparity confidence intervals:
+   `reports/figures/neural_network_conformal_prediction_fairness_bootstrap_disparity_ci.png`
+
+#### Implementation
+
+- `src/neural_network_conformal_prediction_fairness_bootstrap.py`
+
+#### Audit and methodological limitations
+
+- All 12 audit checks passed.
+- Expected bootstrap repetitions, configurations, groups, and aggregate records were verified.
+- Bootstrap coverage and disparity values were validated.
+- Group coverage and disparity confidence intervals were checked.
+- Expected interval row counts were verified.
+- The independent test set was not accessed.
+- Bootstrap confidence intervals quantify empirical sampling uncertainty; they do not prove distribution-free subgroup coverage.
+- Formal conformal guarantees require exchangeability and a predictor fixed independently of calibration and evaluation labels.
+- Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
+- These results are exploratory validation-derived empirical fairness measurements, not an approved lending policy or automated credit decision system.
