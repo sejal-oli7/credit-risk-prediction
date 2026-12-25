@@ -1,0 +1,13 @@
+Check,Status,Details
+Expected bootstrap repetitions,PASS,Expected 500 repetitions.
+Expected configuration count,PASS,Expected 4 configurations.
+Expected group bootstrap rows,PASS,Expected 22000 group rows; found 22000.
+Expected aggregate bootstrap rows,PASS,Expected 2000 aggregate rows.
+All expected groups present,PASS,Bootstrap groups match eligible groups.
+Bootstrap coverage values,PASS,All group coverage estimates are between 0 and 1.
+Bootstrap disparity values,PASS,All disparity estimates are between 0 and 1.
+Group coverage confidence intervals,PASS,All group coverage confidence intervals are valid.
+Disparity confidence intervals,PASS,All disparity confidence intervals are valid.
+Expected coverage interval rows,PASS,One interval exists for every eligible group and configuration.
+Expected disparity interval rows,PASS,One disparity interval exists for every configuration.
+Independent test set not used,PASS,Analysis uses validation evaluation predictions only.
