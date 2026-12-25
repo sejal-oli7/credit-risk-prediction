@@ -1,0 +1,13 @@
+Intersectional_Group,Gender,Age_Group,Sample_Size,Default_Count,Non_Default_Count,Eligible,Exclusion_Reason
+F_Under25,F,Under25,494,64,430,True,Eligible
+F_25-34,F,25-34,3372,318,3054,True,Eligible
+F_35-44,F,35-44,4259,347,3912,True,Eligible
+F_45-54,F,45-54,3934,232,3702,True,Eligible
+F_55-64,F,55-64,3612,174,3438,True,Eligible
+F_65+,F,65+,502,20,482,True,Eligible
+M_Under25,M,Under25,472,55,417,True,Eligible
+M_25-34,M,25-34,2343,267,2076,True,Eligible
+M_35-44,M,35-44,2540,255,2285,True,Eligible
+M_45-54,M,45-54,1827,165,1662,True,Eligible
+M_55-64,M,55-64,1134,89,1045,True,Eligible
+M_65+,M,65+,111,0,111,False,Insufficient class support
