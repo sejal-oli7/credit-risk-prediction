@@ -4685,3 +4685,112 @@ Coverage disparity is the difference between the maximum and minimum empirical g
 - Formal conformal guarantees require exchangeability and a predictor fixed independently of calibration and evaluation labels.
 - Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
 - These results are exploratory validation-derived empirical fairness measurements, not an approved lending policy or automated credit decision system.
+
+---
+
+### Neural Network Conformal Prediction Efficiency Analysis
+
+This contribution evaluates the efficiency of Standard and Mondrian split conformal prediction by measuring prediction-set coverage, average set size, singleton rate, full-set rate, and class-wise efficiency. Bootstrap confidence intervals are used to quantify empirical sampling uncertainty.
+
+#### Analysis design
+
+- Uses the 24,601 evaluation applicants from the previous conformal prediction contribution.
+- Evaluates Standard and Mondrian conformal prediction at 90% and 95% target coverage.
+- Measures empirical coverage, average prediction-set size, singleton rate, full-set rate, and empty-set rate.
+- Includes class-wise efficiency metrics for non-default (Class 0) and default (Class 1).
+- Evaluates gender × age intersectional groups.
+- Gender categories: F and M.
+- Age groups: Under25, 25–34, 35–44, 45–54, 55–64, and 65+.
+- Minimum group size: 100 applicants.
+- Minimum class support: 20 applicants per class.
+- Bootstrap repetitions: 500.
+- Confidence level: 95%.
+- Percentile confidence intervals use the 2.5th and 97.5th percentiles.
+- XNA gender records are excluded from the primary F/M comparison.
+- The independent test set was not accessed.
+
+#### Overall efficiency results
+
+| Configuration | Target Coverage | Empirical Coverage | Average Set Size | Singleton Rate | Full Set Rate |
+|---|---:|---:|---:|---:|---:|
+| Standard 90% | 90% | 90.2280% | 1.479655 | 52.0345% | 47.9655% |
+| Standard 95% | 95% | 95.0287% | 1.640706 | 35.9294% | 64.0706% |
+| Mondrian 90% | 90% | 90.2240% | 1.537498 | 46.2502% | 53.7498% |
+| Mondrian 95% | 95% | 95.0734% | 1.738425 | 26.1575% | 73.8425% |
+
+No empty prediction sets were observed in these evaluation results.
+
+#### Overall bootstrap confidence intervals
+
+The following table reports 95% percentile bootstrap confidence intervals for selected Standard 90% efficiency metrics.
+
+| Metric | Point Estimate | Lower 95% CI | Upper 95% CI |
+|---|---:|---:|---:|
+| Empirical Coverage | 0.902280 | 0.898639 | 0.905451 |
+| Average Set Size | 1.479655 | 1.472720 | 1.484862 |
+| Singleton Rate | 0.520345 | 0.515138 | 0.527280 |
+| Full Set Rate | 0.479655 | 0.472720 | 0.484862 |
+| Class 1 Coverage | 0.871098 | 0.856094 | 0.886339 |
+
+Each reported interval is based on 500 bootstrap repetitions.
+
+#### Group eligibility
+
+- 12 expected gender × age groups were evaluated.
+- 11 groups met the eligibility requirements.
+- M_65+ was excluded because it contained zero default cases, below the minimum class support of 20.
+- Group eligibility was determined dynamically from the evaluation data.
+
+#### Intersectional efficiency observations
+
+- Overall empirical coverage was close to the corresponding 90% and 95% target levels.
+- Standard conformal prediction produced smaller average prediction sets than Mondrian conformal prediction at both target coverage levels.
+- The 90% configurations produced higher singleton rates and lower full-set rates than the 95% configurations.
+- Group-level coverage and class-wise coverage varied across gender × age intersections.
+- For Standard 90%, M_Under25 had observed coverage of approximately 68.22%, while F_65+ had approximately 97.81%.
+- These differences show that satisfactory overall coverage does not imply uniform subgroup coverage.
+- Class-wise efficiency results should be interpreted alongside class support and bootstrap confidence intervals.
+- No empty prediction sets were observed across the evaluated configurations.
+
+#### Generated reports
+
+1. Overall and intersectional efficiency metrics:
+   `reports/neural_network_conformal_prediction_efficiency_metrics.csv`
+2. Bootstrap results:
+   `reports/neural_network_conformal_prediction_efficiency_bootstrap_results.csv`
+3. Bootstrap confidence intervals:
+   `reports/neural_network_conformal_prediction_efficiency_confidence_intervals.csv`
+4. Group eligibility:
+   `reports/neural_network_conformal_prediction_efficiency_eligibility.csv`
+5. Audit:
+   `reports/neural_network_conformal_prediction_efficiency_audit.csv`
+
+#### Visualizations
+
+1. Coverage and prediction-set efficiency:
+   `reports/figures/neural_network_conformal_prediction_efficiency_coverage_efficiency.png`
+2. Singleton prediction rates:
+   `reports/figures/neural_network_conformal_prediction_efficiency_singleton_rate.png`
+3. Intersectional average prediction-set sizes:
+   `reports/figures/neural_network_conformal_prediction_efficiency_subgroup_set_size.png`
+
+#### Implementation
+
+- `src/neural_network_conformal_prediction_efficiency.py`
+
+#### Audit and methodological limitations
+
+- All 15 audit checks passed.
+- Evaluation applicant count and unique applicant IDs were verified.
+- Demographic matching and target consistency were checked.
+- Prediction-set validity and set-size consistency were verified.
+- All 12 expected intersectional groups were evaluated for eligibility.
+- All 11 eligible groups were included in the efficiency analysis.
+- The expected 24,000 bootstrap records were generated.
+- Bootstrap metric bounds and confidence interval ordering were validated.
+- All 720 expected confidence interval records were verified.
+- The independent test set was not accessed.
+- Bootstrap confidence intervals quantify empirical sampling uncertainty; they do not establish formal subgroup conformal coverage guarantees.
+- Formal conformal guarantees require exchangeability and a predictor fixed independently of calibration and evaluation labels.
+- Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
+- These results are exploratory validation-derived empirical efficiency measurements, not an approved lending policy or automated credit decision system.
