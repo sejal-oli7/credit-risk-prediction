@@ -1,0 +1,241 @@
+Seed,Method,Target_Coverage,Group,Group_Size,Default_Count,Nondefault_Count,Eligible,Exclusion_Reason
+7,Standard,0.9,F_Under25,512,70,442,True,Eligible
+7,Standard,0.9,F_25-34,3367,333,3034,True,Eligible
+7,Standard,0.9,F_35-44,4313,339,3974,True,Eligible
+7,Standard,0.9,F_45-54,3892,238,3654,True,Eligible
+7,Standard,0.9,F_55-64,3711,180,3531,True,Eligible
+7,Standard,0.9,F_65+,501,13,488,False,Insufficient class support
+7,Standard,0.9,M_Under25,457,40,417,True,Eligible
+7,Standard,0.9,M_25-34,2385,286,2099,True,Eligible
+7,Standard,0.9,M_35-44,2476,251,2225,True,Eligible
+7,Standard,0.9,M_45-54,1755,154,1601,True,Eligible
+7,Standard,0.9,M_55-64,1106,79,1027,True,Eligible
+7,Standard,0.9,M_65+,126,3,123,False,Insufficient class support
+7,Standard,0.95,F_Under25,512,70,442,True,Eligible
+7,Standard,0.95,F_25-34,3367,333,3034,True,Eligible
+7,Standard,0.95,F_35-44,4313,339,3974,True,Eligible
+7,Standard,0.95,F_45-54,3892,238,3654,True,Eligible
+7,Standard,0.95,F_55-64,3711,180,3531,True,Eligible
+7,Standard,0.95,F_65+,501,13,488,False,Insufficient class support
+7,Standard,0.95,M_Under25,457,40,417,True,Eligible
+7,Standard,0.95,M_25-34,2385,286,2099,True,Eligible
+7,Standard,0.95,M_35-44,2476,251,2225,True,Eligible
+7,Standard,0.95,M_45-54,1755,154,1601,True,Eligible
+7,Standard,0.95,M_55-64,1106,79,1027,True,Eligible
+7,Standard,0.95,M_65+,126,3,123,False,Insufficient class support
+7,Mondrian,0.9,F_Under25,512,70,442,True,Eligible
+7,Mondrian,0.9,F_25-34,3367,333,3034,True,Eligible
+7,Mondrian,0.9,F_35-44,4313,339,3974,True,Eligible
+7,Mondrian,0.9,F_45-54,3892,238,3654,True,Eligible
+7,Mondrian,0.9,F_55-64,3711,180,3531,True,Eligible
+7,Mondrian,0.9,F_65+,501,13,488,False,Insufficient class support
+7,Mondrian,0.9,M_Under25,457,40,417,True,Eligible
+7,Mondrian,0.9,M_25-34,2385,286,2099,True,Eligible
+7,Mondrian,0.9,M_35-44,2476,251,2225,True,Eligible
+7,Mondrian,0.9,M_45-54,1755,154,1601,True,Eligible
+7,Mondrian,0.9,M_55-64,1106,79,1027,True,Eligible
+7,Mondrian,0.9,M_65+,126,3,123,False,Insufficient class support
+7,Mondrian,0.95,F_Under25,512,70,442,True,Eligible
+7,Mondrian,0.95,F_25-34,3367,333,3034,True,Eligible
+7,Mondrian,0.95,F_35-44,4313,339,3974,True,Eligible
+7,Mondrian,0.95,F_45-54,3892,238,3654,True,Eligible
+7,Mondrian,0.95,F_55-64,3711,180,3531,True,Eligible
+7,Mondrian,0.95,F_65+,501,13,488,False,Insufficient class support
+7,Mondrian,0.95,M_Under25,457,40,417,True,Eligible
+7,Mondrian,0.95,M_25-34,2385,286,2099,True,Eligible
+7,Mondrian,0.95,M_35-44,2476,251,2225,True,Eligible
+7,Mondrian,0.95,M_45-54,1755,154,1601,True,Eligible
+7,Mondrian,0.95,M_55-64,1106,79,1027,True,Eligible
+7,Mondrian,0.95,M_65+,126,3,123,False,Insufficient class support
+21,Standard,0.9,F_Under25,528,66,462,True,Eligible
+21,Standard,0.9,F_25-34,3402,329,3073,True,Eligible
+21,Standard,0.9,F_35-44,4316,336,3980,True,Eligible
+21,Standard,0.9,F_45-54,3860,226,3634,True,Eligible
+21,Standard,0.9,F_55-64,3714,169,3545,True,Eligible
+21,Standard,0.9,F_65+,487,18,469,False,Insufficient class support
+21,Standard,0.9,M_Under25,467,50,417,True,Eligible
+21,Standard,0.9,M_25-34,2379,291,2088,True,Eligible
+21,Standard,0.9,M_35-44,2432,239,2193,True,Eligible
+21,Standard,0.9,M_45-54,1773,178,1595,True,Eligible
+21,Standard,0.9,M_55-64,1125,79,1046,True,Eligible
+21,Standard,0.9,M_65+,118,5,113,False,Insufficient class support
+21,Standard,0.95,F_Under25,528,66,462,True,Eligible
+21,Standard,0.95,F_25-34,3402,329,3073,True,Eligible
+21,Standard,0.95,F_35-44,4316,336,3980,True,Eligible
+21,Standard,0.95,F_45-54,3860,226,3634,True,Eligible
+21,Standard,0.95,F_55-64,3714,169,3545,True,Eligible
+21,Standard,0.95,F_65+,487,18,469,False,Insufficient class support
+21,Standard,0.95,M_Under25,467,50,417,True,Eligible
+21,Standard,0.95,M_25-34,2379,291,2088,True,Eligible
+21,Standard,0.95,M_35-44,2432,239,2193,True,Eligible
+21,Standard,0.95,M_45-54,1773,178,1595,True,Eligible
+21,Standard,0.95,M_55-64,1125,79,1046,True,Eligible
+21,Standard,0.95,M_65+,118,5,113,False,Insufficient class support
+21,Mondrian,0.9,F_Under25,528,66,462,True,Eligible
+21,Mondrian,0.9,F_25-34,3402,329,3073,True,Eligible
+21,Mondrian,0.9,F_35-44,4316,336,3980,True,Eligible
+21,Mondrian,0.9,F_45-54,3860,226,3634,True,Eligible
+21,Mondrian,0.9,F_55-64,3714,169,3545,True,Eligible
+21,Mondrian,0.9,F_65+,487,18,469,False,Insufficient class support
+21,Mondrian,0.9,M_Under25,467,50,417,True,Eligible
+21,Mondrian,0.9,M_25-34,2379,291,2088,True,Eligible
+21,Mondrian,0.9,M_35-44,2432,239,2193,True,Eligible
+21,Mondrian,0.9,M_45-54,1773,178,1595,True,Eligible
+21,Mondrian,0.9,M_55-64,1125,79,1046,True,Eligible
+21,Mondrian,0.9,M_65+,118,5,113,False,Insufficient class support
+21,Mondrian,0.95,F_Under25,528,66,462,True,Eligible
+21,Mondrian,0.95,F_25-34,3402,329,3073,True,Eligible
+21,Mondrian,0.95,F_35-44,4316,336,3980,True,Eligible
+21,Mondrian,0.95,F_45-54,3860,226,3634,True,Eligible
+21,Mondrian,0.95,F_55-64,3714,169,3545,True,Eligible
+21,Mondrian,0.95,F_65+,487,18,469,False,Insufficient class support
+21,Mondrian,0.95,M_Under25,467,50,417,True,Eligible
+21,Mondrian,0.95,M_25-34,2379,291,2088,True,Eligible
+21,Mondrian,0.95,M_35-44,2432,239,2193,True,Eligible
+21,Mondrian,0.95,M_45-54,1773,178,1595,True,Eligible
+21,Mondrian,0.95,M_55-64,1125,79,1046,True,Eligible
+21,Mondrian,0.95,M_65+,118,5,113,False,Insufficient class support
+42,Standard,0.9,F_Under25,494,64,430,True,Eligible
+42,Standard,0.9,F_25-34,3372,318,3054,True,Eligible
+42,Standard,0.9,F_35-44,4259,347,3912,True,Eligible
+42,Standard,0.9,F_45-54,3934,232,3702,True,Eligible
+42,Standard,0.9,F_55-64,3612,174,3438,True,Eligible
+42,Standard,0.9,F_65+,502,20,482,True,Eligible
+42,Standard,0.9,M_Under25,472,55,417,True,Eligible
+42,Standard,0.9,M_25-34,2343,267,2076,True,Eligible
+42,Standard,0.9,M_35-44,2540,255,2285,True,Eligible
+42,Standard,0.9,M_45-54,1827,165,1662,True,Eligible
+42,Standard,0.9,M_55-64,1134,89,1045,True,Eligible
+42,Standard,0.9,M_65+,111,0,111,False,Insufficient class support
+42,Standard,0.95,F_Under25,494,64,430,True,Eligible
+42,Standard,0.95,F_25-34,3372,318,3054,True,Eligible
+42,Standard,0.95,F_35-44,4259,347,3912,True,Eligible
+42,Standard,0.95,F_45-54,3934,232,3702,True,Eligible
+42,Standard,0.95,F_55-64,3612,174,3438,True,Eligible
+42,Standard,0.95,F_65+,502,20,482,True,Eligible
+42,Standard,0.95,M_Under25,472,55,417,True,Eligible
+42,Standard,0.95,M_25-34,2343,267,2076,True,Eligible
+42,Standard,0.95,M_35-44,2540,255,2285,True,Eligible
+42,Standard,0.95,M_45-54,1827,165,1662,True,Eligible
+42,Standard,0.95,M_55-64,1134,89,1045,True,Eligible
+42,Standard,0.95,M_65+,111,0,111,False,Insufficient class support
+42,Mondrian,0.9,F_Under25,494,64,430,True,Eligible
+42,Mondrian,0.9,F_25-34,3372,318,3054,True,Eligible
+42,Mondrian,0.9,F_35-44,4259,347,3912,True,Eligible
+42,Mondrian,0.9,F_45-54,3934,232,3702,True,Eligible
+42,Mondrian,0.9,F_55-64,3612,174,3438,True,Eligible
+42,Mondrian,0.9,F_65+,502,20,482,True,Eligible
+42,Mondrian,0.9,M_Under25,472,55,417,True,Eligible
+42,Mondrian,0.9,M_25-34,2343,267,2076,True,Eligible
+42,Mondrian,0.9,M_35-44,2540,255,2285,True,Eligible
+42,Mondrian,0.9,M_45-54,1827,165,1662,True,Eligible
+42,Mondrian,0.9,M_55-64,1134,89,1045,True,Eligible
+42,Mondrian,0.9,M_65+,111,0,111,False,Insufficient class support
+42,Mondrian,0.95,F_Under25,494,64,430,True,Eligible
+42,Mondrian,0.95,F_25-34,3372,318,3054,True,Eligible
+42,Mondrian,0.95,F_35-44,4259,347,3912,True,Eligible
+42,Mondrian,0.95,F_45-54,3934,232,3702,True,Eligible
+42,Mondrian,0.95,F_55-64,3612,174,3438,True,Eligible
+42,Mondrian,0.95,F_65+,502,20,482,True,Eligible
+42,Mondrian,0.95,M_Under25,472,55,417,True,Eligible
+42,Mondrian,0.95,M_25-34,2343,267,2076,True,Eligible
+42,Mondrian,0.95,M_35-44,2540,255,2285,True,Eligible
+42,Mondrian,0.95,M_45-54,1827,165,1662,True,Eligible
+42,Mondrian,0.95,M_55-64,1134,89,1045,True,Eligible
+42,Mondrian,0.95,M_65+,111,0,111,False,Insufficient class support
+100,Standard,0.9,F_Under25,532,65,467,True,Eligible
+100,Standard,0.9,F_25-34,3327,325,3002,True,Eligible
+100,Standard,0.9,F_35-44,4316,358,3958,True,Eligible
+100,Standard,0.9,F_45-54,3857,228,3629,True,Eligible
+100,Standard,0.9,F_55-64,3733,171,3562,True,Eligible
+100,Standard,0.9,F_65+,481,13,468,False,Insufficient class support
+100,Standard,0.9,M_Under25,486,56,430,True,Eligible
+100,Standard,0.9,M_25-34,2408,269,2139,True,Eligible
+100,Standard,0.9,M_35-44,2489,254,2235,True,Eligible
+100,Standard,0.9,M_45-54,1776,169,1607,True,Eligible
+100,Standard,0.9,M_55-64,1083,73,1010,True,Eligible
+100,Standard,0.9,M_65+,112,5,107,False,Insufficient class support
+100,Standard,0.95,F_Under25,532,65,467,True,Eligible
+100,Standard,0.95,F_25-34,3327,325,3002,True,Eligible
+100,Standard,0.95,F_35-44,4316,358,3958,True,Eligible
+100,Standard,0.95,F_45-54,3857,228,3629,True,Eligible
+100,Standard,0.95,F_55-64,3733,171,3562,True,Eligible
+100,Standard,0.95,F_65+,481,13,468,False,Insufficient class support
+100,Standard,0.95,M_Under25,486,56,430,True,Eligible
+100,Standard,0.95,M_25-34,2408,269,2139,True,Eligible
+100,Standard,0.95,M_35-44,2489,254,2235,True,Eligible
+100,Standard,0.95,M_45-54,1776,169,1607,True,Eligible
+100,Standard,0.95,M_55-64,1083,73,1010,True,Eligible
+100,Standard,0.95,M_65+,112,5,107,False,Insufficient class support
+100,Mondrian,0.9,F_Under25,532,65,467,True,Eligible
+100,Mondrian,0.9,F_25-34,3327,325,3002,True,Eligible
+100,Mondrian,0.9,F_35-44,4316,358,3958,True,Eligible
+100,Mondrian,0.9,F_45-54,3857,228,3629,True,Eligible
+100,Mondrian,0.9,F_55-64,3733,171,3562,True,Eligible
+100,Mondrian,0.9,F_65+,481,13,468,False,Insufficient class support
+100,Mondrian,0.9,M_Under25,486,56,430,True,Eligible
+100,Mondrian,0.9,M_25-34,2408,269,2139,True,Eligible
+100,Mondrian,0.9,M_35-44,2489,254,2235,True,Eligible
+100,Mondrian,0.9,M_45-54,1776,169,1607,True,Eligible
+100,Mondrian,0.9,M_55-64,1083,73,1010,True,Eligible
+100,Mondrian,0.9,M_65+,112,5,107,False,Insufficient class support
+100,Mondrian,0.95,F_Under25,532,65,467,True,Eligible
+100,Mondrian,0.95,F_25-34,3327,325,3002,True,Eligible
+100,Mondrian,0.95,F_35-44,4316,358,3958,True,Eligible
+100,Mondrian,0.95,F_45-54,3857,228,3629,True,Eligible
+100,Mondrian,0.95,F_55-64,3733,171,3562,True,Eligible
+100,Mondrian,0.95,F_65+,481,13,468,False,Insufficient class support
+100,Mondrian,0.95,M_Under25,486,56,430,True,Eligible
+100,Mondrian,0.95,M_25-34,2408,269,2139,True,Eligible
+100,Mondrian,0.95,M_35-44,2489,254,2235,True,Eligible
+100,Mondrian,0.95,M_45-54,1776,169,1607,True,Eligible
+100,Mondrian,0.95,M_55-64,1083,73,1010,True,Eligible
+100,Mondrian,0.95,M_65+,112,5,107,False,Insufficient class support
+2026,Standard,0.9,F_Under25,522,51,471,True,Eligible
+2026,Standard,0.9,F_25-34,3404,324,3080,True,Eligible
+2026,Standard,0.9,F_35-44,4230,349,3881,True,Eligible
+2026,Standard,0.9,F_45-54,3914,234,3680,True,Eligible
+2026,Standard,0.9,F_55-64,3725,173,3552,True,Eligible
+2026,Standard,0.9,F_65+,516,16,500,False,Insufficient class support
+2026,Standard,0.9,M_Under25,456,57,399,True,Eligible
+2026,Standard,0.9,M_25-34,2340,289,2051,True,Eligible
+2026,Standard,0.9,M_35-44,2489,238,2251,True,Eligible
+2026,Standard,0.9,M_45-54,1774,172,1602,True,Eligible
+2026,Standard,0.9,M_55-64,1118,78,1040,True,Eligible
+2026,Standard,0.9,M_65+,112,5,107,False,Insufficient class support
+2026,Standard,0.95,F_Under25,522,51,471,True,Eligible
+2026,Standard,0.95,F_25-34,3404,324,3080,True,Eligible
+2026,Standard,0.95,F_35-44,4230,349,3881,True,Eligible
+2026,Standard,0.95,F_45-54,3914,234,3680,True,Eligible
+2026,Standard,0.95,F_55-64,3725,173,3552,True,Eligible
+2026,Standard,0.95,F_65+,516,16,500,False,Insufficient class support
+2026,Standard,0.95,M_Under25,456,57,399,True,Eligible
+2026,Standard,0.95,M_25-34,2340,289,2051,True,Eligible
+2026,Standard,0.95,M_35-44,2489,238,2251,True,Eligible
+2026,Standard,0.95,M_45-54,1774,172,1602,True,Eligible
+2026,Standard,0.95,M_55-64,1118,78,1040,True,Eligible
+2026,Standard,0.95,M_65+,112,5,107,False,Insufficient class support
+2026,Mondrian,0.9,F_Under25,522,51,471,True,Eligible
+2026,Mondrian,0.9,F_25-34,3404,324,3080,True,Eligible
+2026,Mondrian,0.9,F_35-44,4230,349,3881,True,Eligible
+2026,Mondrian,0.9,F_45-54,3914,234,3680,True,Eligible
+2026,Mondrian,0.9,F_55-64,3725,173,3552,True,Eligible
+2026,Mondrian,0.9,F_65+,516,16,500,False,Insufficient class support
+2026,Mondrian,0.9,M_Under25,456,57,399,True,Eligible
+2026,Mondrian,0.9,M_25-34,2340,289,2051,True,Eligible
+2026,Mondrian,0.9,M_35-44,2489,238,2251,True,Eligible
+2026,Mondrian,0.9,M_45-54,1774,172,1602,True,Eligible
+2026,Mondrian,0.9,M_55-64,1118,78,1040,True,Eligible
+2026,Mondrian,0.9,M_65+,112,5,107,False,Insufficient class support
+2026,Mondrian,0.95,F_Under25,522,51,471,True,Eligible
+2026,Mondrian,0.95,F_25-34,3404,324,3080,True,Eligible
+2026,Mondrian,0.95,F_35-44,4230,349,3881,True,Eligible
+2026,Mondrian,0.95,F_45-54,3914,234,3680,True,Eligible
+2026,Mondrian,0.95,F_55-64,3725,173,3552,True,Eligible
+2026,Mondrian,0.95,F_65+,516,16,500,False,Insufficient class support
+2026,Mondrian,0.95,M_Under25,456,57,399,True,Eligible
+2026,Mondrian,0.95,M_25-34,2340,289,2051,True,Eligible
+2026,Mondrian,0.95,M_35-44,2489,238,2251,True,Eligible
+2026,Mondrian,0.95,M_45-54,1774,172,1602,True,Eligible
+2026,Mondrian,0.95,M_55-64,1118,78,1040,True,Eligible
+2026,Mondrian,0.95,M_65+,112,5,107,False,Insufficient class support
