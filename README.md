@@ -4916,3 +4916,132 @@ The following results report the mean empirical coverage and average prediction-
 - Formal conformal guarantees require exchangeability and a predictor fixed independently of calibration and evaluation labels.
 - Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
 - These results are exploratory validation-derived sensitivity measurements, not an approved lending policy or automated credit decision system.
+
+---
+
+### Neural Network Conformal Prediction Size–Error Trade-off Analysis
+
+This contribution investigates the relationship between conformal prediction-set size, empirical coverage, and point-prediction errors. It evaluates whether smaller prediction sets are associated with higher uncertainty and how Standard and Mondrian conformal prediction differ across target coverage levels.
+
+#### Experimental design
+
+- Input: `reports/neural_network_conformal_prediction_applicants.csv`.
+- Evaluation applicants: 24,601.
+- Four configurations:
+  - Standard conformal prediction at 90% and 95%.
+  - Mondrian conformal prediction at 90% and 95%.
+- Prediction-set sizes: 0 (empty), 1 (singleton), and 2 (full binary set).
+- Actual classes: Non-Default (0) and Default (1).
+- Point-prediction correctness is evaluated separately from conformal set coverage.
+- The independent test set was not accessed.
+
+#### Evaluation metrics
+
+The analysis distinguishes two different types of prediction errors:
+
+1. **Conformal coverage miss:** The actual class is not included in the prediction set.
+2. **Point-prediction error:** The predicted class differs from the actual class.
+
+The reports include:
+
+- Applicant count and proportion by prediction-set size.
+- Empirical coverage and uncovered rate by set size.
+- Point-prediction error count and rate.
+- Default and non-default applicant counts.
+- Classwise coverage and point-prediction errors.
+- Cases where conformal coverage misses and point-prediction errors occur together.
+- Cases where a full prediction set covers the actual class despite an incorrect point prediction.
+
+#### Prediction-set size distribution
+
+| Configuration | Set Size 0 | Set Size 1 | Set Size 2 |
+|---|---:|---:|---:|
+| Standard 90% | 0 (0.00%) | 12,801 (52.03%) | 11,800 (47.97%) |
+| Standard 95% | 0 (0.00%) | 8,839 (35.93%) | 15,762 (64.07%) |
+| Mondrian 90% | 0 (0.00%) | 11,378 (46.25%) | 13,223 (53.75%) |
+| Mondrian 95% | 0 (0.00%) | 6,435 (26.16%) | 18,166 (73.84%) |
+
+No empty prediction sets were observed in the evaluation data.
+
+#### Singleton prediction-set results
+
+| Configuration | Singleton Applicants | Empirical Coverage | Uncovered Rate | Point-Prediction Error Rate |
+|---|---:|---:|---:|---:|
+| Standard 90% | 12,801 | 81.22% | 18.78% | 18.78% |
+| Standard 95% | 8,839 | 86.16% | 13.84% | 13.84% |
+| Mondrian 90% | 11,378 | 78.86% | 21.14% | 21.14% |
+| Mondrian 95% | 6,435 | 81.17% | 18.83% | 18.83% |
+
+#### Full prediction-set results
+
+- Full prediction sets contain both possible binary classes.
+- All full prediction sets covered the actual class, producing 100% empirical coverage within this group.
+- Full-set point-prediction error rates were:
+  - Standard 90%: 12.51%.
+  - Standard 95%: 16.86%.
+  - Mondrian 90%: 11.15%.
+  - Mondrian 95%: 14.69%.
+- A full conformal prediction set can cover the actual class even when the separate point prediction is incorrect.
+
+#### Classwise observations
+
+- Singleton uncovered rates differed between non-default and default applicants.
+- Standard 90% singleton coverage was 81.78% for class 0 and 74.68% for class 1.
+- Standard 95% singleton coverage was 86.88% for class 0 and 76.94% for class 1.
+- Mondrian 90% singleton coverage was 78.78% for class 0 and 79.77% for class 1.
+- Mondrian 95% singleton coverage was 80.68% for class 0 and 85.96% for class 1.
+- Classwise results are conditional on prediction-set size and should not be interpreted as unconditional classwise conformal coverage guarantees.
+
+#### Main observations
+
+- Increasing the target coverage from 90% to 95% increased the proportion of full prediction sets and reduced the proportion of singleton sets for both methods.
+- Standard 95% had the lowest observed singleton uncovered rate (13.84%) among the four configurations.
+- Mondrian 95% produced the largest full-set proportion (73.84%).
+- Singleton point-prediction errors and conformal coverage misses coincided in all four configurations in this evaluation dataset.
+- Full prediction sets had zero conformal misses but still contained point-prediction errors.
+- These findings demonstrate why conformal coverage and point-classification accuracy must be reported separately.
+
+#### Generated reports
+
+1. Applicant-level prediction-set and correctness analysis:
+   `reports/neural_network_conformal_prediction_size_error_tradeoff_applicants.csv`
+2. Set-size trade-off summary:
+   `reports/neural_network_conformal_prediction_size_error_tradeoff_summary.csv`
+3. Classwise analysis:
+   `reports/neural_network_conformal_prediction_size_error_tradeoff_classwise.csv`
+4. Conformal miss and point-error analysis:
+   `reports/neural_network_conformal_prediction_size_error_tradeoff_error_analysis.csv`
+5. Final audit:
+   `reports/neural_network_conformal_prediction_size_error_tradeoff_audit.csv`
+
+#### Visualizations
+
+1. Conformal miss rate and point-prediction error rate by set size:
+   `reports/figures/neural_network_conformal_prediction_size_error_tradeoff_error_rate.png`
+2. Prediction-set size distribution:
+   `reports/figures/neural_network_conformal_prediction_size_error_tradeoff_set_size_distribution.png`
+3. Classwise point-prediction error rate by set size:
+   `reports/figures/neural_network_conformal_prediction_size_error_tradeoff_classwise_error_rate.png`
+
+#### Implementation
+
+- `src/neural_network_conformal_prediction_size_error_tradeoff.py`
+
+#### Audit and methodological limitations
+
+- All 17 final audit checks passed.
+- All 24,601 evaluation applicants were included.
+- Applicant IDs were verified to be unique.
+- Actual labels and predicted classes were checked for binary validity.
+- Prediction-set sizes were independently recalculated from the stored prediction sets.
+- Reported coverage indicators were checked against actual-label membership.
+- Summary, classwise, and error-analysis row counts were verified.
+- Prediction-set size counts reconciled with the total applicant count for all four configurations.
+- Empty sets were verified to be uncovered, and full binary sets were verified to cover the actual class.
+- The independent test set was not accessed.
+- The observed relationship between singleton uncovered rates and point-prediction error rates is specific to this evaluation dataset and is not a general mathematical equivalence.
+- Empty-set metrics have no observations in this dataset and are therefore undefined.
+- These results are conditional empirical measurements, not formal subgroup coverage guarantees.
+- Formal conformal guarantees require exchangeability and a predictor fixed independently of calibration and evaluation labels.
+- Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
+- These findings are exploratory validation-derived analyses, not an approved lending policy or automated credit decision system.
