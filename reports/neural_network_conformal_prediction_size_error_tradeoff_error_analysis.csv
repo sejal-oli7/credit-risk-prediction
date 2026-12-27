@@ -1,0 +1,13 @@
+Configuration,Set_Size,Applicant_Count,Conformal_Miss_Count,Conformal_Miss_Rate,Point_Error_Count,Point_Error_Rate,Both_Miss_And_Point_Error,Conformal_Miss_But_Point_Correct,Covered_But_Point_Error
+Standard_Coverage_90,0,0,0,,0,,0,0,0
+Standard_Coverage_90,1,12801,2404,0.1877978282946645,2404,0.1877978282946645,2404,0,0
+Standard_Coverage_90,2,11800,0,0.0,1476,0.12508474576271186,0,0,1476
+Standard_Coverage_95,0,0,0,,0,,0,0,0
+Standard_Coverage_95,1,8839,1223,0.13836406833352188,1223,0.13836406833352188,1223,0,0
+Standard_Coverage_95,2,15762,0,0.0,2657,0.16856997842913335,0,0,2657
+Mondrian_Coverage_90,0,0,0,,0,,0,0,0
+Mondrian_Coverage_90,1,11378,2405,0.2113728247495166,2405,0.2113728247495166,2405,0,0
+Mondrian_Coverage_90,2,13223,0,0.0,1475,0.1115480601981396,0,0,1475
+Mondrian_Coverage_95,0,0,0,,0,,0,0,0
+Mondrian_Coverage_95,1,6435,1212,0.18834498834498833,1212,0.18834498834498833,1212,0,0
+Mondrian_Coverage_95,2,18166,0,0.0,2668,0.14686777496421888,0,0,2668
