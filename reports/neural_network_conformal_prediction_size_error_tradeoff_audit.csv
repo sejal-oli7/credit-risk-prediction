@@ -1,0 +1,18 @@
+Check,Status,Details
+Evaluation applicant count,PASS,Observed=24601
+Unique applicant IDs,PASS,Unique=24601
+Binary actual labels,PASS,Actual labels restricted to 0 and 1.
+Binary predicted classes,PASS,Predicted classes restricted to 0 and 1.
+Four configurations evaluated,PASS,Configurations=4
+Applicant output row count,PASS,Rows=24601
+Long output row count,PASS,Rows=98404
+Summary row count,PASS,Rows=12
+Classwise row count,PASS,Rows=24
+Error analysis row count,PASS,Rows=12
+Set sizes within valid range,PASS,"Only set sizes 0, 1, and 2."
+Coverage values binary,PASS,Coverage values are binary.
+Point prediction correctness binary,PASS,Point prediction correctness is binary.
+Summary counts reconcile,PASS,Each configuration accounts for all applicants.
+Empty sets always uncovered,PASS,Empty sets cannot contain the true label.
+Full sets always covered,PASS,Full binary sets contain both possible labels.
+No independent test set accessed,PASS,Analysis uses only the existing validation evaluation applicant CSV.
