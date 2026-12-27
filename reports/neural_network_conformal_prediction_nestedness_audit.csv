@@ -1,0 +1,23 @@
+Check,Status,Details
+Evaluation applicant count,PASS,Observed=24601
+Unique applicant IDs,PASS,Unique=24601
+Binary actual labels,PASS,Actual labels restricted to 0 and 1.
+Binary predicted classes,PASS,Predicted classes restricted to 0 and 1.
+Both conformal methods analyzed,PASS,"Methods=['Standard', 'Mondrian']"
+Applicant output row count,PASS,Rows=24601
+Summary row count,PASS,Rows=22
+Classwise row count,PASS,Rows=36
+Standard nestedness binary,PASS,"Nested=24601, Non-nested=0"
+Standard transition categories valid,PASS,All transitions belong to the defined categories.
+Standard expansion reconciles,PASS,Expansion equals 95% set size minus 90% set size.
+Standard nestedness matches set inclusion,PASS,Nestedness is independently reconciled against transitions and set expansion.
+Standard no set contraction,PASS,Minimum expansion=0
+Standard transition counts reconcile,PASS,Transition total equals evaluation applicant count.
+Mondrian nestedness binary,PASS,"Nested=24601, Non-nested=0"
+Mondrian transition categories valid,PASS,All transitions belong to the defined categories.
+Mondrian expansion reconciles,PASS,Expansion equals 95% set size minus 90% set size.
+Mondrian nestedness matches set inclusion,PASS,Nestedness is independently reconciled against transitions and set expansion.
+Mondrian no set contraction,PASS,Minimum expansion=0
+Mondrian transition counts reconcile,PASS,Transition total equals evaluation applicant count.
+Classwise counts reconcile,PASS,Each class's transition categories account for its applicants.
+Independent test set not accessed,PASS,Only the existing validation evaluation applicant CSV is used.
