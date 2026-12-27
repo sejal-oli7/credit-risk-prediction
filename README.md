@@ -4794,3 +4794,125 @@ Each reported interval is based on 500 bootstrap repetitions.
 - Formal conformal guarantees require exchangeability and a predictor fixed independently of calibration and evaluation labels.
 - Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
 - These results are exploratory validation-derived empirical efficiency measurements, not an approved lending policy or automated credit decision system.
+
+---
+
+### Neural Network Conformal Prediction Stability Analysis
+
+This contribution evaluates the sensitivity and stability of neural network split conformal prediction results across multiple stratified calibration/evaluation splits.
+
+#### Experimental design
+
+- Input: `reports/neural_network_individual_predictions.csv`.
+- Validation applicants: 49,202.
+- Calibration/evaluation split: 50% / 50%.
+- Random seeds: 7, 21, 42, 100, and 2026.
+- Calibration and evaluation samples are disjoint within each split.
+- Methods: Standard and class-conditional Mondrian conformal prediction.
+- Target coverage levels: 90% and 95%.
+- Evaluates overall prediction coverage and prediction-set efficiency.
+- Measures conformal quantile variability across random seeds.
+- Evaluates gender × age intersectional subgroup coverage.
+- Gender categories: F and M for primary comparisons.
+- Age groups: Under25, 25–34, 35–44, 45–54, 55–64, and 65+.
+- Minimum group size: 100 applicants.
+- Minimum class support: 20 applicants per class.
+- Group eligibility is recalculated independently for each split.
+- XNA gender records are excluded from primary F/M comparisons.
+- The independent test set was not accessed.
+
+#### Across-seed overall results
+
+The following results report the mean empirical coverage and average prediction-set size across five calibration/evaluation splits.
+
+| Configuration | Target Coverage | Mean Empirical Coverage | Coverage SD | Mean Average Set Size | Set-Size SD |
+|---|---:|---:|---:|---:|---:|
+| Standard 90% | 90% | 89.8923% | 0.003266 | 1.472517 | 0.006308 |
+| Standard 95% | 95% | 95.0035% | 0.001959 | 1.639933 | 0.004749 |
+| Mondrian 90% | 90% | 89.9199% | 0.002670 | 1.532783 | 0.011405 |
+| Mondrian 95% | 95% | 94.9929% | 0.002420 | 1.727840 | 0.022801 |
+
+#### Quantile stability
+
+| Configuration | Quantile Type | Mean Quantile | Standard Deviation | Minimum | Maximum |
+|---|---|---:|---:|---:|---:|
+| Standard 90% | Overall | 0.680357 | 0.001675 | 0.678590 | 0.682107 |
+| Standard 95% | Overall | 0.745314 | 0.001451 | 0.743696 | 0.747091 |
+| Mondrian 90% | Class 0 | 0.677642 | 0.001153 | 0.676396 | 0.679208 |
+| Mondrian 90% | Class 1 | 0.717792 | 0.005946 | 0.708432 | 0.724953 |
+| Mondrian 95% | Class 0 | 0.741285 | 0.001438 | 0.739778 | 0.743472 |
+| Mondrian 95% | Class 1 | 0.795318 | 0.010329 | 0.782619 | 0.804548 |
+
+#### Stability observations
+
+- Mean empirical coverage remained close to the requested 90% and 95% target levels across the five splits.
+- Standard conformal prediction produced smaller average prediction sets than Mondrian conformal prediction at both target levels.
+- Standard 90% average set size ranged from 1.466160 to 1.479655.
+- Standard 95% average set size ranged from 1.634527 to 1.645177.
+- Mondrian class-conditional quantiles showed different levels of variability across classes.
+- Class 1 Mondrian quantiles varied more across seeds than Class 0 quantiles.
+- Standard 90% class 1 coverage had a mean of 86.7472%, demonstrating that overall coverage near the target does not imply equal class-wise coverage.
+- Subgroup eligibility varied across splits: 10 or 11 of the 12 expected F/M gender × age groups were eligible.
+- Subgroup coverage also varied across splits, so group-level results should be interpreted alongside group sizes and class support.
+
+#### Cross-seed split overlap
+
+- Ten pairwise comparisons were performed across the five random seeds.
+- Evaluation-set overlap ranged approximately from 49.51% to 50.32%.
+- Calibration-set overlap ranged approximately from 49.51% to 50.32%.
+- Applicants can appear in evaluation sets for multiple seeds.
+- Therefore, these repeated splits are sensitivity analyses, not independent replications.
+
+#### Generated reports
+
+1. Overall metrics by seed:
+   `reports/neural_network_conformal_prediction_stability_overall_metrics.csv`
+2. Calibration quantiles:
+   `reports/neural_network_conformal_prediction_stability_quantiles.csv`
+3. Across-seed performance summary:
+   `reports/neural_network_conformal_prediction_stability_summary.csv`
+4. Quantile stability summary:
+   `reports/neural_network_conformal_prediction_stability_quantile_summary.csv`
+5. Subgroup metrics:
+   `reports/neural_network_conformal_prediction_stability_subgroup_metrics.csv`
+6. Subgroup stability summary:
+   `reports/neural_network_conformal_prediction_stability_subgroup_summary.csv`
+7. Group eligibility:
+   `reports/neural_network_conformal_prediction_stability_eligibility.csv`
+8. Cross-seed overlap:
+   `reports/neural_network_conformal_prediction_stability_split_overlap.csv`
+9. Seed-level audit:
+   `reports/neural_network_conformal_prediction_stability_seed_audit.csv`
+10. Final audit:
+    `reports/neural_network_conformal_prediction_stability_audit.csv`
+
+#### Visualizations
+
+1. Overall coverage across random seeds:
+   `reports/figures/neural_network_conformal_prediction_stability_coverage_by_seed.png`
+2. Quantile variability:
+   `reports/figures/neural_network_conformal_prediction_stability_quantile_variability.png`
+3. Intersectional subgroup coverage stability:
+   `reports/figures/neural_network_conformal_prediction_stability_subgroup_coverage_stability.png`
+
+#### Implementation
+
+- `src/neural_network_conformal_prediction_stability.py`
+
+#### Audit and methodological limitations
+
+- All 11 final audit checks passed.
+- All five expected random seeds were executed.
+- All four method and target-coverage configurations were evaluated for every seed.
+- Calibration and evaluation applicant IDs were verified to be disjoint within each split.
+- Demographic matching and target consistency were checked.
+- Subgroup eligibility was recalculated for each split.
+- Prediction-set sizes and metric bounds were validated.
+- Cross-seed evaluation and calibration overlap were explicitly measured.
+- The independent test set was not accessed.
+- This analysis repeats calibration/evaluation splits; it does not retrain the neural network or measure model-training seed stability.
+- Overlapping evaluation samples mean the five results are not independent replications.
+- Empirical stability across these splits does not establish formal subgroup coverage guarantees.
+- Formal conformal guarantees require exchangeability and a predictor fixed independently of calibration and evaluation labels.
+- Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
+- These results are exploratory validation-derived sensitivity measurements, not an approved lending policy or automated credit decision system.
