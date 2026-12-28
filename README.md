@@ -5133,3 +5133,88 @@ For Mondrian conformal prediction:
 - Observed nestedness does not imply perfect empirical coverage or guarantee uniform subgroup coverage.
 - Formal conformal guarantees require exchangeability and a predictor fixed independently of calibration and evaluation labels.
 - Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
+
+---
+
+### Neural Network Conformal Prediction Risk-Decile Uncertainty Analysis
+
+This analysis investigates how conformal prediction coverage and prediction-set uncertainty vary across applicant risk deciles. Applicants are ranked by predicted default probability and divided into ten approximately equal-sized groups, with Decile 1 representing the highest predicted risk and Decile 10 the lowest.
+
+#### Experimental design
+
+- Input: `reports/neural_network_conformal_prediction_applicants.csv`.
+- Evaluation applicants: 24,601.
+- Risk deciles are assigned using descending predicted default probability.
+- Applicant ID is used as a deterministic tie-breaker.
+- Decile 1 represents the highest-risk applicants; Decile 10 represents the lowest-risk applicants.
+- Compared Standard and class-conditional Mondrian conformal prediction.
+- Evaluated 90% and 95% target coverage configurations.
+- Calculated empirical coverage, average prediction-set size, singleton rate, full-set rate, and empty-set rate.
+- Evaluated classwise metrics within each risk decile.
+- Estimated 95% percentile bootstrap confidence intervals using 500 repetitions.
+- The independent test set was not accessed.
+
+#### Key results
+
+| Risk Decile | Interpretation | Standard 90% Coverage | Standard 90% Average Set Size |
+|---|---|---:|---:|
+| 1 | Highest risk | 27.15% | 1.0000 |
+| 2 | High risk | 85.53% | 1.8199 |
+| 3 | Upper-middle risk | 100.00% | 2.0000 |
+| 4 | Middle risk | 100.00% | 2.0000 |
+| 5 | Lower-middle risk | 100.00% | 2.0000 |
+| 6 | Lower risk | 99.96% | 1.9768 |
+| 7 | Low risk | 95.69% | 1.0000 |
+| 8 | Very low risk | 97.40% | 1.0000 |
+| 9 | Very low risk | 98.05% | 1.0000 |
+| 10 | Lowest risk | 98.50% | 1.0000 |
+
+#### Main observations
+
+- The highest-risk decile had an observed default rate of 27.15%. Standard 90% and Mondrian 90% both had 27.15% empirical coverage in this decile, with all prediction sets being singletons.
+- Standard 95% and Mondrian 95% increased coverage in the highest-risk decile to 56.22% and 54.11%, respectively.
+- Decile 2 showed lower coverage for both 90% configurations: 85.53% for Standard and 82.97% for Mondrian.
+- Deciles 3–5 had full binary prediction sets for all four configurations. Their observed coverage was 100%, but the full sets did not distinguish between the two possible classes.
+- Deciles 7–10 generally showed high empirical coverage and predominantly singleton prediction sets.
+- Coverage and prediction-set informativeness varied substantially across risk deciles.
+- Overall coverage can therefore conceal important differences in uncertainty across predicted-risk levels.
+
+#### Generated reports
+
+1. Applicant-level risk-decile assignments and prediction-set measurements:
+   `reports/neural_network_conformal_prediction_risk_decile_uncertainty_applicants.csv`
+2. Overall risk-decile uncertainty metrics:
+   `reports/neural_network_conformal_prediction_risk_decile_uncertainty_metrics.csv`
+3. Classwise risk-decile metrics:
+   `reports/neural_network_conformal_prediction_risk_decile_uncertainty_classwise.csv`
+4. Bootstrap confidence intervals:
+   `reports/neural_network_conformal_prediction_risk_decile_uncertainty_bootstrap_intervals.csv`
+5. Final audit:
+   `reports/neural_network_conformal_prediction_risk_decile_uncertainty_audit.csv`
+
+#### Visualizations
+
+1. Empirical coverage by risk decile:
+   `reports/figures/neural_network_conformal_prediction_risk_decile_uncertainty_coverage.png`
+2. Average prediction-set size by risk decile:
+   `reports/figures/neural_network_conformal_prediction_risk_decile_uncertainty_set_size.png`
+3. Prediction-set distribution by risk decile:
+   `reports/figures/neural_network_conformal_prediction_risk_decile_uncertainty_set_distribution.png`
+
+#### Implementation
+
+- `src/neural_network_conformal_prediction_risk_decile_uncertainty.py`
+
+#### Audit and methodological limitations
+
+- All 22 final audit checks passed.
+- All 24,601 validation evaluation applicants were included.
+- Risk-decile assignments and applicant counts were verified.
+- Prediction-set metrics and classwise summaries were checked.
+- Bootstrap confidence intervals were generated using 500 repetitions.
+- The independent test set was not accessed.
+- Risk-decile coverage is an empirical conditional measurement, not a formal conditional coverage guarantee.
+- High empirical coverage from full prediction sets does not necessarily indicate useful or informative predictions.
+- Formal conformal guarantees require exchangeability and a predictor fixed independently of calibration and evaluation labels.
+- Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
+- These findings are exploratory validation-derived analyses, not an approved lending policy or automated credit decision system.
