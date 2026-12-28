@@ -1,0 +1,2 @@
+Comparison,Class_0_Count,Class_1_Count,Mann_Whitney_U,Mann_Whitney_P_Value,KS_Statistic,KS_P_Value,Cliffs_Delta,Mean_Difference_Class0_Minus_Class1,Median_Difference_Class0_Minus_Class1
+Class_0_vs_Class_1,22615,1986,19992444.5,4.628746685906609e-16,0.10170249896523065,6.768635729922951e-17,-0.10973344474776903,-0.037388409555658086,-0.03394600000000003
