@@ -1,0 +1,23 @@
+Check,Passed,Details
+Evaluation applicant count,True,Applicants: 24601
+Unique applicant IDs,True,Applicant IDs must be unique.
+Binary actual labels,True,Actual labels are binary.
+Valid predicted probabilities,True,Probabilities lie between 0 and 1.
+Ten risk deciles,True,All ten deciles exist.
+All deciles non-empty,True,"Decile counts: {1: 2460, 2: 2460, 3: 2460, 4: 2460, 5: 2460, 6: 2460, 7: 2460, 8: 2460, 9: 2460, 10: 2461}"
+Decile assignment complete,True,Every applicant has a decile.
+Risk ranking order,True,Risk probabilities are descending.
+Applicant report row count,True,Applicant-level rows reconcile.
+Expected metric rows,True,Expected 40; found 40.
+Expected classwise rows,True,Classwise rows: 80.
+Expected bootstrap rows,True,Expected 200; found 200.
+Coverage metric bounds,True,Coverage values between 0 and 1.
+Set size bounds,True,Average set sizes between 1 and 2.
+Singleton rate bounds,True,Singleton rates between 0 and 1.
+Full set rate bounds,True,Full-set rates between 0 and 1.
+Set distribution reconciliation,True,Set-size proportions sum to one.
+Bootstrap interval ordering,True,Lower bounds do not exceed upper bounds.
+Bootstrap repetitions,True,All intervals use the configured repetitions.
+Bootstrap metric validity,True,All expected bootstrap metrics are present.
+Classwise metric bounds,True,Classwise metrics are within valid ranges.
+Independent test set not accessed,True,Only the saved validation conformal applicant report was used.
