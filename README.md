@@ -5045,3 +5045,91 @@ No empty prediction sets were observed in the evaluation data.
 - Formal conformal guarantees require exchangeability and a predictor fixed independently of calibration and evaluation labels.
 - Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
 - These findings are exploratory validation-derived analyses, not an approved lending policy or automated credit decision system.
+
+---
+
+### Neural Network Conformal Prediction Set Nestedness and Coverage-Level Transition Analysis
+
+This analysis examines how prediction sets change when the nominal target coverage increases from 90% to 95%. It evaluates whether the 90% prediction sets are nested within their corresponding 95% prediction sets and measures the transitions for Standard and Mondrian conformal prediction.
+
+#### Experimental design
+
+- Input: `reports/neural_network_conformal_prediction_applicants.csv`.
+- Evaluation applicants: 24,601.
+- Compared Standard and class-conditional Mondrian conformal prediction.
+- Compared 90% and 95% target coverage.
+- Evaluated applicant-level set transitions and classwise transitions.
+- Checked nestedness using the actual stored prediction-set labels.
+- The independent test set was not accessed.
+
+#### Overall transition results
+
+| Method | Unchanged Singleton | Unchanged Full | Singleton to Full | Nested Applicants |
+|---|---:|---:|---:|---:|
+| Standard | 8,839 (35.93%) | 11,800 (47.97%) | 3,962 (16.11%) | 24,601 (100%) |
+| Mondrian | 6,435 (26.16%) | 13,223 (53.75%) | 4,943 (20.09%) | 24,601 (100%) |
+
+- All 90% prediction sets were subsets of their corresponding 95% prediction sets.
+- No non-nested transitions or prediction-set contractions were observed.
+- Standard prediction sets expanded for 16.11% of applicants.
+- Mondrian prediction sets expanded for 20.09% of applicants.
+- Every observed expansion was from a singleton set to a full binary set.
+- No empty prediction sets were observed.
+
+#### Classwise transition observations
+
+For Standard conformal prediction:
+
+- Non-default applicants: 15.85% transitioned from singleton to full.
+- Default applicants: 19.03% transitioned from singleton to full.
+- Both classes had 100% observed nestedness.
+
+For Mondrian conformal prediction:
+
+- Non-default applicants: 20.23% transitioned from singleton to full.
+- Default applicants: 18.53% transitioned from singleton to full.
+- Both classes had 100% observed nestedness.
+
+#### Main observations
+
+- Increasing the target coverage from 90% to 95% did not remove any labels from the observed prediction sets.
+- Mondrian produced more singleton-to-full transitions than Standard in the overall evaluation sample.
+- Transition patterns differed between default and non-default applicants.
+- Nestedness is a structural property of prediction sets and does not itself establish that every prediction set contains the true label.
+- These results are empirical observations from the validation evaluation sample, not formal subgroup coverage guarantees.
+
+#### Generated reports
+
+1. Applicant-level nestedness and transition analysis:
+   `reports/neural_network_conformal_prediction_nestedness_applicants.csv`
+2. Overall transition summary:
+   `reports/neural_network_conformal_prediction_nestedness_summary.csv`
+3. Classwise transition analysis:
+   `reports/neural_network_conformal_prediction_nestedness_classwise.csv`
+4. Final audit:
+   `reports/neural_network_conformal_prediction_nestedness_audit.csv`
+
+#### Visualizations
+
+1. Overall prediction-set transitions:
+   `reports/figures/neural_network_conformal_prediction_nestedness_transitions.png`
+2. Classwise prediction-set transitions:
+   `reports/figures/neural_network_conformal_prediction_nestedness_classwise.png`
+
+#### Implementation
+
+- `src/neural_network_conformal_prediction_nestedness.py`
+
+#### Audit and methodological limitations
+
+- All 22 final audit checks passed.
+- All 24,601 evaluation applicants were included.
+- Applicant IDs were verified to be unique.
+- Binary actual labels and predicted classes were checked.
+- Prediction-set transitions were checked for both methods.
+- Nestedness and absence of prediction-set contraction were verified.
+- Overall and classwise transition counts were reconciled.
+- The independent test set was not accessed.
+- Observed nestedness does not imply perfect empirical coverage or guarantee uniform subgroup coverage.
+- Formal conformal guarantees require exchangeability and a predictor fixed independently of calibration and evaluation labels.
+- Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
