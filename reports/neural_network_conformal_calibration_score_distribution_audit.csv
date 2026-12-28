@@ -1,0 +1,22 @@
+Check,Passed,Detail
+Input applicant count preserved,True,49202
+Calibration and evaluation have no overlap,True,Applicant ID intersection is empty.
+Calibration applicants unique,True,24601
+Evaluation applicants unique,True,24601
+Both classes present in calibration,True,"{0: 22615, 1: 1986}"
+Both classes present in evaluation,True,"{0: 22615, 1: 1986}"
+Calibration output row count correct,True,24601
+Calibration scores finite,True,All scores finite.
+"Calibration scores within [0, 1]",True,Score range validated.
+Score labels match actual labels,True,Class mapping verified.
+Both class summary rows exist,True,2
+Expected quantile rows exist,True,16
+Statistical test row exists,True,1
+Bootstrap interval rows exist,True,4
+Bootstrap confidence intervals ordered,True,All lower bounds <= upper bounds.
+Overlap metric is valid,True,"Histogram overlap lies in [0, 1]."
+Mann-Whitney p-value valid,True,4.628746685906609e-16
+KS p-value valid,True,6.768635729922951e-17
+Cliff's delta valid,True,-0.10973344474776903
+Bootstrap repetition count correct,True,500
+Independent test set not accessed,True,Only validation predictions were used.
