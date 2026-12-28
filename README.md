@@ -5218,3 +5218,116 @@ This analysis investigates how conformal prediction coverage and prediction-set 
 - Formal conformal guarantees require exchangeability and a predictor fixed independently of calibration and evaluation labels.
 - Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
 - These findings are exploratory validation-derived analyses, not an approved lending policy or automated credit decision system.
+
+---
+
+### Neural Network Conformal Calibration Score Distribution and Classwise Separation Analysis
+
+This analysis investigates whether calibration nonconformity score distributions differ between default and non-default applicants. It examines classwise score distributions, statistical differences, effect size, bootstrap confidence intervals, and distribution overlap.
+
+#### Experimental design
+
+- Input: `reports/neural_network_individual_predictions.csv`.
+- Total validation applicants: 49,202.
+- Calibration applicants: 24,601.
+- Evaluation applicants: 24,601.
+- Stratified calibration/evaluation split with random state 42.
+- Nonconformity score: `1 - P(true class | X)`.
+- Class 0 represents non-default applicants; Class 1 represents default applicants.
+- Distribution analysis uses calibration applicants only.
+- Calculated classwise mean, median, standard deviation, range, IQR, and skewness.
+- Evaluated the 5th, 10th, 25th, 50th, 75th, 90th, 95th, and 99th score quantiles.
+- Applied Mann–Whitney U and two-sample Kolmogorov–Smirnov tests.
+- Calculated Cliff's delta as an effect-size measure.
+- Estimated 95% percentile bootstrap confidence intervals using 500 repetitions.
+- Evaluated distribution overlap using a 100-bin histogram overlap coefficient.
+- The independent test set was not accessed.
+
+#### Classwise distribution results
+
+| Metric | Non-default (Class 0) | Default (Class 1) |
+|---|---:|---:|
+| Sample size | 22,615 | 1,986 |
+| Mean score | 0.38873 | 0.42612 |
+| Median score | 0.35798 | 0.39193 |
+| Standard deviation | 0.19966 | 0.19777 |
+| Interquartile range | 0.32745 | 0.30520 |
+| Skewness | 0.39497 | 0.49303 |
+
+#### Statistical test results
+
+| Test or metric | Result |
+|---|---:|
+| Mann–Whitney U statistic | 19,992,444.5 |
+| Mann–Whitney p-value | 4.63 × 10⁻¹⁶ |
+| Kolmogorov–Smirnov statistic | 0.10170 |
+| Kolmogorov–Smirnov p-value | 6.77 × 10⁻¹⁷ |
+| Cliff's delta (Class 0 vs Class 1) | -0.10973 |
+
+Both statistical tests indicate a difference between the two calibration score distributions. The negative Cliff's delta indicates that default applicants tend to have higher nonconformity scores than non-default applicants, although the effect size is relatively small.
+
+#### Bootstrap confidence intervals
+
+The following intervals use 500 bootstrap repetitions and a 95% confidence level.
+
+| Metric | Lower CI | Upper CI |
+|---|---:|---:|
+| Mean difference (Class 0 − Class 1) | -0.04630 | -0.02894 |
+| Median difference (Class 0 − Class 1) | -0.04738 | -0.02169 |
+| Cliff's delta | -0.13419 | -0.08630 |
+| KS statistic | 0.09127 | 0.12248 |
+
+#### Distribution overlap and observations
+
+- All eight reported score quantiles were higher for default applicants than for non-default applicants.
+- The histogram overlap coefficient was 0.8634, indicating substantial overlap between the two score distributions.
+- The common observed score range had a width of 0.8822.
+- The KS statistic was 0.1017, indicating a measurable difference between the empirical cumulative distributions.
+- Statistical significance does not imply strong class separation. The observed effect size is relatively small, and substantial distribution overlap remains.
+- These findings describe calibration nonconformity scores and do not establish conditional conformal coverage guarantees.
+
+#### Generated reports
+
+1. Applicant-level calibration scores:
+   `reports/neural_network_conformal_calibration_score_distribution_applicants.csv`
+2. Classwise distribution summary:
+   `reports/neural_network_conformal_calibration_score_distribution_summary.csv`
+3. Classwise score quantiles:
+   `reports/neural_network_conformal_calibration_score_distribution_quantiles.csv`
+4. Statistical tests and effect size:
+   `reports/neural_network_conformal_calibration_score_distribution_statistical_tests.csv`
+5. Bootstrap confidence intervals:
+   `reports/neural_network_conformal_calibration_score_distribution_bootstrap_intervals.csv`
+6. Distribution overlap metrics:
+   `reports/neural_network_conformal_calibration_score_distribution_overlap.csv`
+7. Final audit:
+   `reports/neural_network_conformal_calibration_score_distribution_audit.csv`
+
+#### Visualizations
+
+1. Calibration score distribution:
+   `reports/figures/neural_network_conformal_calibration_score_distribution_distribution.png`
+2. Classwise score boxplot:
+   `reports/figures/neural_network_conformal_calibration_score_distribution_boxplot.png`
+3. Empirical cumulative distribution:
+   `reports/figures/neural_network_conformal_calibration_score_distribution_ecdf.png`
+
+#### Implementation
+
+- `src/neural_network_conformal_calibration_score_distribution.py`
+
+#### Audit and methodological limitations
+
+- All 21 final audit checks passed.
+- All 24,601 calibration applicants were included.
+- Calibration and evaluation applicant IDs were verified to have no overlap.
+- Both target classes were verified in calibration and evaluation subsets.
+- Nonconformity scores were checked for valid values and correct class mapping.
+- Statistical tests, effect sizes, bootstrap intervals, and overlap metrics were validated.
+- Bootstrap confidence intervals were generated using 500 repetitions.
+- The independent test set was not accessed.
+- Statistical differences do not imply strong predictive separation or practical significance.
+- The histogram overlap coefficient is an empirical estimate dependent on the selected bin count.
+- Formal conformal guarantees require exchangeability and a predictor fixed independently of calibration and evaluation labels.
+- Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
+
