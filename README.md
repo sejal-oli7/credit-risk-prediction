@@ -5330,4 +5330,148 @@ The following intervals use 500 bootstrap repetitions and a 95% confidence level
 - The histogram overlap coefficient is an empirical estimate dependent on the selected bin count.
 - Formal conformal guarantees require exchangeability and a predictor fixed independently of calibration and evaluation labels.
 - Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
+---
+
+## Contribution 51 — Neural Network Conformal Calibration Sample-Size Sensitivity Analysis
+
+### Objective
+
+This analysis investigates how calibration sample size affects the empirical coverage, prediction-set efficiency, and calibration-quantile variability of Standard and Mondrian conformal prediction.
+
+The experiment uses validation predictions only. The independent test set was not accessed.
+
+### Experimental design
+
+- Input: `reports/neural_network_individual_predictions.csv`.
+- Total validation applicants: 49,202.
+- Calibration pool: 24,601 applicants.
+- Fixed evaluation set: 24,601 applicants.
+- Calibration/evaluation split: stratified 50/50 split with random state 42.
+- Calibration sample fractions: 10%, 25%, 50%, 75%, and 100%.
+- Calibration sample sizes: 2,460, 6,150, 12,300, 18,450, and 24,601.
+- Repetitions: 30 per calibration fraction, using random seeds 42–71.
+- Methods: Standard and Mondrian conformal prediction.
+- Target coverage levels: 90% and 95%.
+- Nonconformity score: `1 - P(true class | X)`.
+- Finite-sample quantile rank: `ceil((n + 1) * target coverage)`.
+- Evaluation applicants remain fixed across all repetitions.
+- Prediction-set size, empirical coverage, singleton rate, empty-set rate, and full-set rate were evaluated.
+- Classwise coverage and calibration-quantile variability were also examined.
+
+For the 100% calibration fraction, every repetition uses the same complete calibration pool. Consequently, the quantile and coverage standard deviations are zero; these repetitions do not represent independent calibration samples.
+
+### Overall coverage and prediction-set efficiency
+
+The following table reports mean empirical coverage, coverage standard deviation, mean prediction-set size, and singleton rate across 30 repetitions.
+
+| Calibration | Method | Target | Mean coverage | Coverage SD | Mean set size | Singleton rate |
+|---:|---|---:|---:|---:|---:|---:|
+| 10% | Mondrian | 90% | 0.90284 | 0.00602 | 1.53583 | 0.46417 |
+| 10% | Mondrian | 95% | 0.95122 | 0.00333 | 1.73481 | 0.26519 |
+| 10% | Standard | 90% | 0.90295 | 0.00571 | 1.48223 | 0.51777 |
+| 10% | Standard | 95% | 0.95129 | 0.00395 | 1.64411 | 0.35589 |
+| 25% | Mondrian | 90% | 0.90254 | 0.00355 | 1.54007 | 0.45993 |
+| 25% | Mondrian | 95% | 0.95141 | 0.00228 | 1.73845 | 0.26155 |
+| 25% | Standard | 90% | 0.90228 | 0.00320 | 1.48010 | 0.51990 |
+| 25% | Standard | 95% | 0.95107 | 0.00244 | 1.64365 | 0.35635 |
+| 50% | Mondrian | 90% | 0.90253 | 0.00175 | 1.53947 | 0.46053 |
+| 50% | Mondrian | 95% | 0.95092 | 0.00093 | 1.72915 | 0.27085 |
+| 50% | Standard | 90% | 0.90226 | 0.00171 | 1.47990 | 0.52010 |
+| 50% | Standard | 95% | 0.95057 | 0.00113 | 1.64182 | 0.35818 |
+| 75% | Mondrian | 90% | 0.90223 | 0.00095 | 1.53993 | 0.46007 |
+| 75% | Mondrian | 95% | 0.95066 | 0.00054 | 1.73470 | 0.26530 |
+| 75% | Standard | 90% | 0.90222 | 0.00110 | 1.47965 | 0.52035 |
+| 75% | Standard | 95% | 0.95039 | 0.00057 | 1.64109 | 0.35891 |
+| 100% | Mondrian | 90% | 0.90224 | 0.00000 | 1.53750 | 0.46250 |
+| 100% | Mondrian | 95% | 0.95073 | 0.00000 | 1.73843 | 0.26157 |
+| 100% | Standard | 90% | 0.90228 | 0.00000 | 1.47966 | 0.52034 |
+| 100% | Standard | 95% | 0.95029 | 0.00000 | 1.64071 | 0.35929 |
+
+### Classwise coverage analysis
+
+At the full calibration sample size, the classwise empirical coverage results were:
+
+| Method | Target coverage | Class 0 coverage | Class 1 coverage |
+|---|---:|---:|---:|
+| Mondrian | 90% | 0.90223 | 0.90232 |
+| Mondrian | 95% | 0.95008 | 0.95821 |
+| Standard | 90% | 0.90502 | 0.87110 |
+| Standard | 95% | 0.95238 | 0.92649 |
+
+Standard conformal prediction achieved overall coverage close to the target, but default applicants (Class 1) had lower empirical coverage than the target. Mondrian conformal prediction produced more closely aligned classwise coverage because calibration quantiles were estimated separately for each class.
+
+These are empirical results on the fixed evaluation subset and do not establish formal conditional coverage guarantees.
+
+### Calibration-quantile variability
+
+Calibration-quantile variability generally decreased as the calibration sample size increased.
+
+At 10% calibration size, selected quantile standard deviations were:
+
+| Method | Target | Class | Quantile SD |
+|---|---:|---:|---:|
+| Mondrian | 90% | Class 0 | 0.00711 |
+| Mondrian | 90% | Class 1 | 0.02898 |
+| Mondrian | 95% | Class 0 | 0.00552 |
+| Mondrian | 95% | Class 1 | 0.02650 |
+| Standard | 90% | Overall | 0.00621 |
+| Standard | 95% | Overall | 0.00608 |
+
+At 100% calibration size, the quantile standard deviations were zero because each repetition used the same complete calibration pool.
+
+The larger variability for Mondrian Class 1 quantiles at smaller sample sizes is consistent with the smaller number of default applicants available for class-specific calibration.
+
+### Main observations
+
+- All configurations achieved mean overall empirical coverage close to their respective 90% or 95% target.
+- Increasing calibration sample size generally reduced coverage and quantile variability across repeated subsamples.
+- Standard conformal prediction produced smaller average prediction sets and higher singleton rates than Mondrian conformal prediction in this experiment.
+- Standard conformal prediction showed a classwise coverage gap, particularly for default applicants.
+- Mondrian conformal prediction provided more balanced classwise empirical coverage, with somewhat larger prediction sets.
+- The 100% calibration results have zero repetition variability because the calibration pool is unchanged across repetitions.
+- Calibration subsamples overlap, so the repetition ranges describe resampling variability rather than independent-sample confidence intervals.
+
+### Generated reports
+
+1. Repetition-level results:
+   `reports/neural_network_conformal_prediction_sample_size_sensitivity_replicates.csv`
+2. Overall summary:
+   `reports/neural_network_conformal_prediction_sample_size_sensitivity_summary.csv`
+3. Classwise coverage:
+   `reports/neural_network_conformal_prediction_sample_size_sensitivity_classwise.csv`
+4. Calibration quantiles:
+   `reports/neural_network_conformal_prediction_sample_size_sensitivity_quantiles.csv`
+5. Calibration experiment design:
+   `reports/neural_network_conformal_prediction_sample_size_sensitivity_calibration_design.csv`
+6. Final audit:
+   `reports/neural_network_conformal_prediction_sample_size_sensitivity_audit.csv`
+
+### Visualizations
+
+1. Empirical coverage sensitivity:
+   `reports/figures/neural_network_conformal_prediction_sample_size_sensitivity_coverage.png`
+2. Prediction-set size sensitivity:
+   `reports/figures/neural_network_conformal_prediction_sample_size_sensitivity_set_size.png`
+3. Calibration-quantile variability:
+   `reports/figures/neural_network_conformal_prediction_sample_size_sensitivity_quantile_variability.png`
+
+### Implementation
+
+- `src/neural_network_conformal_prediction_sample_size_sensitivity.py`
+
+### Audit and methodological limitations
+
+- All 18 final audit checks passed.
+- Calibration and evaluation subsets each contained 24,601 applicants.
+- Calibration and evaluation applicant IDs were verified to have no overlap.
+- The evaluation subset remained fixed across calibration sample sizes and repetitions.
+- All five calibration fractions and 30 repetitions per fraction were evaluated.
+- Both Standard and Mondrian methods were evaluated at 90% and 95% target coverage.
+- Prediction-set metrics and classwise coverage were validated.
+- Calibration quantile variability was evaluated across repetitions.
+- The independent test set was not accessed.
+- Repeated calibration subsamples overlap and should not be interpreted as independent observations.
+- The 100% calibration repetitions use identical data and therefore have zero resampling variability.
+- Empirical coverage on this evaluation subset does not prove conditional or subgroup coverage guarantees.
+- Formal conformal guarantees require exchangeability and a predictor fixed independently of calibration and evaluation labels. Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
 
