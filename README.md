@@ -5332,7 +5332,7 @@ The following intervals use 500 bootstrap repetitions and a 95% confidence level
 - Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
 ---
 
-## Contribution 51 — Neural Network Conformal Calibration Sample-Size Sensitivity Analysis
+##  Neural Network Conformal Calibration Sample-Size Sensitivity Analysis
 
 ### Objective
 
