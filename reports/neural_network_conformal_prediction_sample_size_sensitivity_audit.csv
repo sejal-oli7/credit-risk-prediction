@@ -1,0 +1,19 @@
+Check,Status,Details
+Expected original applicant count,PASS,Observed=49202
+Unique original applicant IDs,PASS,Original applicant IDs are unique.
+Complete fixed split,PASS,"Calibration pool=24601, Evaluation=24601"
+No calibration-evaluation overlap,PASS,Overlap=0
+Both classes in calibration pool,PASS,Both classes are present.
+Both classes in evaluation set,PASS,Both classes are present.
+Expected calibration design rows,PASS,"Expected=150, Observed=150"
+Expected metric result rows,PASS,"Expected=600, Observed=600"
+Expected classwise result rows,PASS,"Expected=1200, Observed=1200"
+Expected quantile result rows,PASS,"Expected=900, Observed=900"
+Fixed evaluation sample size,PASS,Every experiment uses the same evaluation set.
+All calibration sample sizes correct,PASS,Requested and observed sample sizes match.
+All experiments contain both calibration classes,PASS,Every calibration sample contains both classes.
+Unique repetitions per calibration fraction,PASS,All calibration fractions contain 30 repetitions.
+Finite conformal quantiles,PASS,All conformal quantiles are finite.
+Valid empirical coverage,PASS,All empirical coverage values are between 0 and 1.
+Valid prediction-set sizes,PASS,Average set sizes are between 0 and 2.
+No independent test-set input,PASS,Only validation prediction CSV is used.
