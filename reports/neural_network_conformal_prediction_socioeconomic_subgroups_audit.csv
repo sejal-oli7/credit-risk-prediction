@@ -1,0 +1,26 @@
+Check,Status,Details
+Expected evaluation applicant count,PASS,"Expected=24601, Observed=24601"
+Unique applicant identifiers,PASS,Evaluation applicant IDs must be unique.
+Complete demographic matching,PASS,Every evaluation applicant must match one demographic record.
+Target consistency,PASS,Prediction target matches original TARGET.
+Binary target values,PASS,Actual_Default contains only 0 and 1.
+Standard_90 valid coverage flags,PASS,Coverage flags must contain only 0 and 1.
+Standard_90 valid set sizes,PASS,"Prediction set sizes must be 0, 1, or 2."
+Standard_95 valid coverage flags,PASS,Coverage flags must contain only 0 and 1.
+Standard_95 valid set sizes,PASS,"Prediction set sizes must be 0, 1, or 2."
+Mondrian_90 valid coverage flags,PASS,Coverage flags must contain only 0 and 1.
+Mondrian_90 valid set sizes,PASS,"Prediction set sizes must be 0, 1, or 2."
+Mondrian_95 valid coverage flags,PASS,Coverage flags must contain only 0 and 1.
+Mondrian_95 valid set sizes,PASS,"Prediction set sizes must be 0, 1, or 2."
+Six socioeconomic dimensions,PASS,Observed dimensions=6
+No missing socioeconomic group labels,PASS,All applicants have a defined group label.
+All applicants assigned to every dimension,PASS,Every applicant belongs to a group in all six dimensions.
+Minimum eligible group size,PASS,Minimum group size=100
+Minimum eligible class support,PASS,Minimum class support=20
+Valid empirical coverage,PASS,All group coverage values are between 0 and 1.
+Valid classwise coverage,PASS,All classwise coverage values are between 0 and 1.
+Valid average set size,PASS,Average set size is between 0 and 2.
+All four configurations represented,PASS,Standard and Mondrian configurations at 90% and 95%.
+Expected group metric row count,PASS,"Expected=132, Observed=132"
+Expected classwise metric row count,PASS,"Expected=264, Observed=264"
+No independent test set access,PASS,Only existing conformal evaluation predictions and matched demographic records were used.
