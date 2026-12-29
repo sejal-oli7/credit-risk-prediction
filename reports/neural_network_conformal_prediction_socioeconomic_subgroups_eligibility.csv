@@ -1,0 +1,43 @@
+Dimension,Group,Sample_Size,Default_Count,Non_Default_Count,Default_Rate,Eligible,Eligibility_Reason
+Income,Income_Q1,6151,483,5668,0.07852381726548528,True,Eligible
+Income,Income_Q2,6150,546,5604,0.08878048780487804,True,Eligible
+Income,Income_Q3,6150,496,5654,0.08065040650406505,True,Eligible
+Income,Income_Q4,6150,461,5689,0.07495934959349594,True,Eligible
+Education,Academic degree,13,0,13,0.0,False,Below minimum sample or class support
+Education,Higher education,5832,342,5490,0.05864197530864197,True,Eligible
+Education,Incomplete higher,821,69,752,0.08404384896467722,True,Eligible
+Education,Lower secondary,331,35,296,0.10574018126888217,True,Eligible
+Education,Secondary / secondary special,17604,1540,16064,0.08748011815496479,True,Eligible
+Family_Status,Civil marriage,2395,211,2184,0.08810020876826723,True,Eligible
+Family_Status,Married,15621,1191,14430,0.07624351834069522,True,Eligible
+Family_Status,Separated,1573,137,1436,0.08709472345835982,True,Eligible
+Family_Status,Single / not married,3722,370,3352,0.09940891993551854,True,Eligible
+Family_Status,Widow,1290,77,1213,0.059689922480620154,True,Eligible
+Housing_Type,Co-op apartment,90,11,79,0.12222222222222222,False,Below minimum sample or class support
+Housing_Type,House / apartment,21818,1681,20137,0.0770464753872949,True,Eligible
+Housing_Type,Municipal apartment,875,73,802,0.08342857142857144,True,Eligible
+Housing_Type,Office apartment,212,16,196,0.07547169811320754,False,Below minimum sample or class support
+Housing_Type,Rented apartment,374,48,326,0.12834224598930483,True,Eligible
+Housing_Type,With parents,1232,157,1075,0.12743506493506493,True,Eligible
+Children,No children,17223,1303,15920,0.07565464785461301,True,Eligible
+Children,One child,4952,468,4484,0.09450726978998385,True,Eligible
+Children,Two or more children,2426,215,2211,0.08862324814509481,True,Eligible
+Occupation,Accountants,793,34,759,0.04287515762925599,True,Eligible
+Occupation,Cleaning staff,355,36,319,0.10140845070422536,True,Eligible
+Occupation,Cooking staff,489,44,445,0.08997955010224949,True,Eligible
+Occupation,Core staff,2136,142,1994,0.06647940074906367,True,Eligible
+Occupation,Drivers,1474,146,1328,0.09905020352781546,True,Eligible
+Occupation,HR staff,39,1,38,0.02564102564102564,False,Below minimum sample or class support
+Occupation,High skill tech staff,936,71,865,0.07585470085470085,True,Eligible
+Occupation,IT staff,43,5,38,0.11627906976744186,False,Below minimum sample or class support
+Occupation,Laborers,4402,456,3946,0.10358927760109041,True,Eligible
+Occupation,Low-skill Laborers,172,35,137,0.20348837209302326,True,Eligible
+Occupation,Managers,1775,115,1660,0.0647887323943662,True,Eligible
+Occupation,Medicine staff,648,48,600,0.07407407407407407,True,Eligible
+Occupation,Private service staff,183,9,174,0.04918032786885246,False,Below minimum sample or class support
+Occupation,Realty agents,49,3,46,0.061224489795918366,False,Below minimum sample or class support
+Occupation,Sales staff,2560,241,2319,0.094140625,True,Eligible
+Occupation,Secretaries,103,10,93,0.0970873786407767,False,Below minimum sample or class support
+Occupation,Security staff,585,71,514,0.12136752136752137,True,Eligible
+Occupation,Unknown,7749,509,7240,0.06568589495418764,True,Eligible
+Occupation,Waiters/barmen staff,110,10,100,0.09090909090909091,False,Below minimum sample or class support
