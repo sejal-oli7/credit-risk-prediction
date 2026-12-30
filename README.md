@@ -5475,3 +5475,126 @@ The larger variability for Mondrian Class 1 quantiles at smaller sample sizes is
 - Empirical coverage on this evaluation subset does not prove conditional or subgroup coverage guarantees.
 - Formal conformal guarantees require exchangeability and a predictor fixed independently of calibration and evaluation labels. Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
 
+---
+
+## Neural Network Conformal Prediction Socioeconomic Subgroup Coverage Analysis
+
+### Objective
+
+This analysis evaluates the empirical coverage, prediction-set size, classwise coverage, and coverage disparities of Standard and Mondrian conformal prediction across socioeconomic subgroups.
+
+The analysis examines six demographic and socioeconomic dimensions:
+
+1. Income quartiles
+2. Education type
+3. Family status
+4. Housing type
+5. Number of children
+6. Occupation type
+
+### Experimental setup
+
+- Prediction source: `reports/neural_network_conformal_prediction_applicants.csv`
+- Demographic source: `data/raw/application_train.csv`
+- Evaluation applicants: 24,601
+- Conformal methods: Standard and Mondrian
+- Target coverage levels: 90% and 95%
+- Minimum group size: 100
+- Minimum class support: 20 applicants per class
+- Applicant records were joined using `Applicant_ID` and `SK_ID_CURR`.
+- Actual default labels were checked against the original `TARGET` column.
+- Missing occupation information was represented as `Unknown`.
+- Income quartiles were constructed using the evaluation cohort's income distribution.
+
+### Group eligibility
+
+| Metric | Result |
+|---|---:|
+| Socioeconomic dimensions | 6 |
+| Candidate groups | 42 |
+| Eligible groups | 33 |
+| Excluded groups | 9 |
+| Group metric records | 132 |
+| Classwise metric records | 264 |
+| Disparity records | 24 |
+| Audit checks passed | 25/25 |
+
+Groups failing the minimum sample-size or class-support requirements were excluded from subgroup comparisons.
+
+### Coverage disparity analysis
+
+At the 90% target coverage level, the observed subgroup coverage ranges were:
+
+| Dimension | Standard range | Mondrian range |
+|---|---:|---:|
+| Occupation | 17.10 pp | 17.35 pp |
+| Housing type | 11.13 pp | 11.96 pp |
+| Education | 8.48 pp | 9.19 pp |
+| Family status | 8.77 pp | 9.10 pp |
+| Income | 3.76 pp | 3.92 pp |
+| Children | 3.72 pp | 3.91 pp |
+
+At the 95% target coverage level, the ranges generally decreased:
+
+| Dimension | Standard range | Mondrian range |
+|---|---:|---:|
+| Occupation | 10.07 pp | 10.32 pp |
+| Housing type | 8.88 pp | 9.22 pp |
+| Education | 4.96 pp | 4.16 pp |
+| Family status | 3.90 pp | 4.50 pp |
+| Income | 2.18 pp | 2.10 pp |
+| Children | 2.23 pp | 2.20 pp |
+
+Here, percentage-point ranges represent the difference between the maximum and minimum empirical subgroup coverage within each dimension.
+
+### Main observations
+
+- Occupation showed the largest empirical subgroup coverage variation at both target levels.
+- Housing type showed the second-largest variation, particularly at 90% target coverage.
+- Income and number of children showed comparatively smaller coverage ranges.
+- Some smaller eligible groups showed substantial deviations from nominal coverage.
+- Mondrian conformal prediction did not consistently reduce overall subgroup coverage disparity compared with Standard conformal prediction.
+- Higher target coverage generally corresponded to smaller observed subgroup coverage ranges.
+- Classwise coverage differences remained present in several socioeconomic groups.
+- Subgroup coverage variation should be considered when interpreting prediction-set reliability across different applicant populations.
+
+### Generated reports
+
+1. Group eligibility:
+   `reports/neural_network_conformal_prediction_socioeconomic_subgroups_eligibility.csv`
+2. Overall subgroup metrics:
+   `reports/neural_network_conformal_prediction_socioeconomic_subgroups_groups.csv`
+3. Classwise subgroup metrics:
+   `reports/neural_network_conformal_prediction_socioeconomic_subgroups_classwise.csv`
+4. Coverage disparity:
+   `reports/neural_network_conformal_prediction_socioeconomic_subgroups_disparity.csv`
+5. Audit results:
+   `reports/neural_network_conformal_prediction_socioeconomic_subgroups_audit.csv`
+
+### Visualizations
+
+1. Socioeconomic subgroup coverage:
+   `reports/figures/neural_network_conformal_prediction_socioeconomic_coverage.png`
+2. Class 0 coverage:
+   `reports/figures/neural_network_conformal_prediction_socioeconomic_class_0_coverage.png`
+3. Class 1 coverage:
+   `reports/figures/neural_network_conformal_prediction_socioeconomic_class_1_coverage.png`
+4. Prediction-set size:
+   `reports/figures/neural_network_conformal_prediction_socioeconomic_set_size.png`
+
+### Implementation
+
+`src/neural_network_conformal_prediction_socioeconomic_subgroups.py`
+
+### Audit and methodological limitations
+
+- All 25 audit checks passed.
+- All 24,601 evaluation applicants were matched with their demographic records.
+- Actual default labels were verified against the original dataset.
+- Minimum group-size and class-support requirements were applied.
+- The independent test set was not accessed.
+- Income quartiles were defined using the evaluation cohort's income distribution.
+- The analysis reports empirical subgroup behavior and does not establish formal conditional or subgroup coverage guarantees.
+- Mondrian calibration does not guarantee nominal coverage for every socioeconomic subgroup.
+- Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
+- Small subgroup sample sizes can produce unstable empirical coverage estimates.
