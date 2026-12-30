@@ -1,0 +1,54 @@
+Check,Status,Details
+Prediction file existence,PASS,reports/neural_network_conformal_prediction_applicants.csv
+Demographic file existence,PASS,data/raw/application_train.csv
+Expected evaluation sample size,PASS,Observed 24601 applicants; expected 24601.
+Prediction applicant ID uniqueness,PASS,Applicant IDs must be present and unique.
+Demographic applicant ID uniqueness,PASS,Demographic applicant IDs must be present and unique.
+Applicant matching,PASS,Matched 24601 of 24601 applicants.
+Target consistency,PASS,Conformal evaluation labels match original TARGET labels.
+Income completeness,PASS,All evaluation applicants have finite income values.
+Positive income validation,PASS,All income values are strictly positive.
+Log-income standardization,PASS,Log-income standardized using evaluation income values.
+Binary target validation,PASS,Actual_Default contains only binary labels.
+Standard_90 coverage completeness,PASS,Coverage flags contain no missing or non-finite values.
+Standard_90 binary coverage,PASS,Coverage flags contain only 0 and 1.
+Standard_90 set-size validation,PASS,Prediction set sizes are valid integers from 0 to 2.
+Standard_90 prediction-set labels,PASS,"Prediction sets contain valid, non-duplicated classes."
+Standard_90 set-size consistency,PASS,Stored set sizes match parsed prediction sets.
+Standard_90 coverage consistency,PASS,Stored coverage flags match actual-label membership.
+Standard_95 coverage completeness,PASS,Coverage flags contain no missing or non-finite values.
+Standard_95 binary coverage,PASS,Coverage flags contain only 0 and 1.
+Standard_95 set-size validation,PASS,Prediction set sizes are valid integers from 0 to 2.
+Standard_95 prediction-set labels,PASS,"Prediction sets contain valid, non-duplicated classes."
+Standard_95 set-size consistency,PASS,Stored set sizes match parsed prediction sets.
+Standard_95 coverage consistency,PASS,Stored coverage flags match actual-label membership.
+Mondrian_90 coverage completeness,PASS,Coverage flags contain no missing or non-finite values.
+Mondrian_90 binary coverage,PASS,Coverage flags contain only 0 and 1.
+Mondrian_90 set-size validation,PASS,Prediction set sizes are valid integers from 0 to 2.
+Mondrian_90 prediction-set labels,PASS,"Prediction sets contain valid, non-duplicated classes."
+Mondrian_90 set-size consistency,PASS,Stored set sizes match parsed prediction sets.
+Mondrian_90 coverage consistency,PASS,Stored coverage flags match actual-label membership.
+Mondrian_95 coverage completeness,PASS,Coverage flags contain no missing or non-finite values.
+Mondrian_95 binary coverage,PASS,Coverage flags contain only 0 and 1.
+Mondrian_95 set-size validation,PASS,Prediction set sizes are valid integers from 0 to 2.
+Mondrian_95 prediction-set labels,PASS,"Prediction sets contain valid, non-duplicated classes."
+Mondrian_95 set-size consistency,PASS,Stored set sizes match parsed prediction sets.
+Mondrian_95 coverage consistency,PASS,Stored coverage flags match actual-label membership.
+Baseline weights,PASS,Zero-strength scenario assigns equal weights.
+Income shift direction,PASS,Weighted mean income increases with shift strength.
+Summary row count,PASS,Expected 28; observed 28.
+Classwise row count,PASS,Expected 56; observed 56.
+Applicant weight row count,PASS,Expected 172207; observed 172207.
+Finite summary metrics,PASS,All numerical summary metrics are finite.
+Finite classwise metrics,PASS,All numerical classwise metrics are finite.
+Positive importance weights,PASS,All importance weights are finite and positive.
+Coverage range,PASS,"Weighted empirical coverage remains within [0, 1]."
+Prediction-set size range,PASS,"Weighted average set size remains within [0, 2]."
+Baseline ESS,PASS,Baseline effective sample size equals the applicant count.
+Baseline income weighting,PASS,Baseline importance weights are all equal to one.
+Scenario uniqueness,PASS,Each scenario and configuration combination is unique.
+Classwise completeness,PASS,Each scenario has one row per configuration and class.
+Calibration quantile isolation,PASS,Existing prediction sets are reused; calibration quantiles are unchanged.
+Label-independent weighting,PASS,Importance weights depend only on standardized log-income.
+Independent test-set isolation,PASS,Only validation evaluation predictions and applicant features were used.
+Visualization generation,PASS,Generated four covariate-shift sensitivity figures.
