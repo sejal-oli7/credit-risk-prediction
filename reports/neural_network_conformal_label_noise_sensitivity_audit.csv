@@ -1,0 +1,22 @@
+Check,Status,Details
+Unique applicant IDs,PASS,Rows=49202
+Complete calibration-evaluation split,PASS,All validation applicants assigned.
+No calibration-evaluation overlap,PASS,No applicant appears in both splits.
+Expected replicate count,PASS,"Expected=1500, Observed=1500"
+Expected overall metric rows,PASS,"Expected=6000, Observed=6000"
+Expected classwise rows,PASS,"Expected=12000, Observed=12000"
+Expected quantile rows,PASS,"Expected=12000, Observed=12000"
+Evaluation labels remain unchanged,PASS,Original evaluation labels retained.
+Expected noise types,PASS,"['Asymmetric_0_to_1', 'Asymmetric_1_to_0', 'Symmetric']"
+Expected noise rates,PASS,"[np.float64(0.0), np.float64(0.01), np.float64(0.02), np.float64(0.05), np.float64(0.1)]"
+Expected conformal methods,PASS,Standard and Mondrian methods present.
+Expected coverage levels,PASS,"[0.9, 0.95]"
+Valid empirical coverage,PASS,All values between 0 and 1.
+Valid classwise coverage,PASS,All values between 0 and 1.
+Valid average prediction-set size,PASS,All values between 0 and 2.
+Valid prediction-set rates,PASS,All rates between 0 and 1.
+Valid observed flip rates,PASS,All observed rates between 0 and 1.
+Zero-noise scenarios have no flips,PASS,No labels flipped at zero noise.
+Calibration sample size preserved,PASS,Calibration size=24601
+Valid conformal quantiles,PASS,Quantiles are finite or positive infinity.
+Independent test set not used,PASS,Validation predictions only.
