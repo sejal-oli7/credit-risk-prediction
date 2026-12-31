@@ -5598,3 +5598,225 @@ Here, percentage-point ranges represent the difference between the maximum and m
 - Mondrian calibration does not guarantee nominal coverage for every socioeconomic subgroup.
 - Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
 - Small subgroup sample sizes can produce unstable empirical coverage estimates.
+## Contribution 53 — Synthetic Income Covariate-Shift Sensitivity Analysis
+
+### Objective
+
+This analysis evaluates the sensitivity of existing neural network conformal prediction sets to synthetic changes in the income distribution of the evaluation population.
+
+It uses exponential tilting of standardized log-income to simulate lower-income and higher-income population compositions. The analysis reuses existing conformal prediction sets and keeps the original calibration quantiles unchanged.
+
+### Dataset and Evaluation Design
+
+- Evaluation applicants: 24,601
+- Income feature: `AMT_INCOME_TOTAL`
+- Income transformation: Natural logarithm followed by standardization.
+- Evaluation scenarios: Seven synthetic income-shift scenarios.
+- Shift strengths: -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5.
+- Conformal configurations:
+  - Standard 90%
+  - Standard 95%
+  - Mondrian 90%
+  - Mondrian 95%
+
+Negative shift strengths increase the relative representation of lower-income applicants. Positive strengths increase the relative representation of higher-income applicants. A zero shift strength represents the original evaluation population with equal weights.
+
+### Methodology
+
+For each applicant, an importance weight is calculated using exponential tilting:
+
+\[
+w_i \propto \exp(\lambda z_i)
+\]
+
+where:
+
+- \(z_i\) is standardized log-income.
+- \(\lambda\) is the synthetic shift-strength parameter.
+- Weights are normalized to have a mean of one.
+
+The analysis calculates weighted empirical coverage, weighted average prediction-set size, effective sample size (ESS), ESS ratio, maximum importance weight, weight coefficient of variation, and weighted income statistics.
+
+Classwise coverage and prediction-set size are also evaluated for both outcome classes.
+
+The original conformal prediction sets and calibration quantiles are not recalculated or modified.
+
+### Main Results
+
+At baseline, all four configurations remain close to their nominal coverage targets.
+
+| Configuration | Baseline coverage | Target coverage |
+|---|---:|---:|
+| Standard 90% | 90.23% | 90% |
+| Standard 95% | 95.03% | 95% |
+| Mondrian 90% | 90.22% | 90% |
+| Mondrian 95% | 95.07% | 95% |
+
+Under stronger lower-income weighting (\(\lambda=-1.5\)):
+
+- Standard 90% coverage: 89.63%.
+- Standard 95% coverage: 95.17%.
+- Mondrian 90% coverage: 89.66%.
+- Mondrian 95% coverage: 95.24%.
+- Effective sample size: approximately 3,102.
+
+Under stronger higher-income weighting (\(\lambda=1.5\)):
+
+- Standard 90% coverage: 93.50%.
+- Standard 95% coverage: 96.78%.
+- Mondrian 90% coverage: 93.53%.
+- Mondrian 95% coverage: 96.80%.
+- Effective sample size: approximately 194.5, or 0.79% of the evaluation sample.
+
+The strongest higher-income scenario produces highly concentrated importance weights. Its results should therefore be interpreted cautiously because the effective sample size is extremely small.
+
+### Generated Outputs
+
+**CSV reports**
+
+- `reports/neural_network_conformal_covariate_shift_sensitivity_summary.csv`
+- `reports/neural_network_conformal_covariate_shift_sensitivity_classwise.csv`
+- `reports/neural_network_conformal_covariate_shift_sensitivity_applicants.csv`
+- `reports/neural_network_conformal_covariate_shift_sensitivity_audit.csv`
+
+**Figures**
+
+- `reports/figures/neural_network_conformal_covariate_shift_coverage.png`
+- `reports/figures/neural_network_conformal_covariate_shift_set_size.png`
+- `reports/figures/neural_network_conformal_covariate_shift_ess.png`
+- `reports/figures/neural_network_conformal_covariate_shift_income.png`
+
+**Implementation**
+
+- `src/neural_network_conformal_covariate_shift_sensitivity.py`
+
+### Audit and Reproducibility
+
+All 53 audit checks passed.
+
+The audit verifies applicant matching, target consistency, income validity, prediction-set integrity, weight validity, scenario completeness, metric ranges, baseline weighting, unchanged calibration quantiles, label-independent importance weights, and independent test-set isolation.
+
+- Evaluation applicants: 24,601.
+- Overall summary rows: 28.
+- Classwise summary rows: 56.
+- Applicant-scenario rows: 172,207.
+- Generated figures: 4.
+- Independent test set accessed: No.
+- Original conformal quantiles changed: No.
+- Importance weights use target labels: No.
+
+### Limitations and Interpretation
+
+This is a synthetic income-reweighting sensitivity experiment, not an estimate of an observed real-world population shift.
+
+The experiment reweights the existing evaluation population while keeping the original conformal prediction sets and calibration quantiles fixed. It does not implement weighted conformal recalibration.
+
+Consequently, the results describe empirical sensitivity under the specified synthetic weighting scenarios. They do not establish formal coverage guarantees under covariate shift, conditional coverage guarantees, or that the relationship between income and default risk remains unchanged in a real target population.
+
+Extreme importance weights can substantially reduce effective sample size and make weighted estimates unstable.
+
+### Conclusion
+
+The analysis demonstrates that empirical conformal coverage and prediction-set efficiency can vary under synthetic changes in income composition. It also highlights the importance of monitoring importance-weight concentration and effective sample size when evaluating prediction uncertainty under potential population shifts.
+
+The results provide an additional validation-only robustness analysis without accessing the independent test set or changing the original conformal calibration.
+
+## Contribution 54: Synthetic Calibration Label-Noise Sensitivity Analysis
+
+### Objective
+
+This experiment evaluates how synthetic calibration-label corruption affects the empirical coverage and efficiency of Standard and Mondrian conformal prediction.
+
+Only calibration labels were corrupted. Evaluation labels remained unchanged throughout the experiments.
+
+### Experimental configuration
+
+| Setting | Configuration |
+|---|---:|
+| Validation applicants | 49,202 |
+| Calibration applicants | 24,601 |
+| Evaluation applicants | 24,601 |
+| Noise mechanisms | 3 |
+| Noise rates | 0%, 1%, 2%, 5%, 10% |
+| Replicates per scenario | 100 |
+| Total simulation replicates | 1,500 |
+| Conformal methods | Standard, Mondrian |
+| Target coverage levels | 90%, 95% |
+| Independent test set | Not accessed |
+
+### Label-noise mechanisms
+
+1. **Symmetric noise:** Calibration labels are randomly flipped in both directions.
+2. **Asymmetric 0-to-1 noise:** Selected class 0 labels are changed to class 1.
+3. **Asymmetric 1-to-0 noise:** Selected class 1 labels are changed to class 0.
+
+Calibration nonconformity scores and quantiles were recomputed for every replicate.
+
+### Baseline results
+
+At zero label noise, the empirical results were:
+
+| Method | Target coverage | Empirical coverage | Average set size |
+|---|---:|---:|---:|
+| Standard | 90% | 90.2280% | 1.4797 |
+| Standard | 95% | 95.0287% | 1.6407 |
+| Mondrian | 90% | 90.2240% | 1.5375 |
+| Mondrian | 95% | 95.0734% | 1.7384 |
+
+### Main observations
+
+- All 1,500 simulation replicates completed successfully.
+- Under symmetric 10% label noise, Standard empirical coverage increased to approximately 93.08% at the 90% target and 97.13% at the 95% target.
+- Under symmetric noise, average prediction-set size also increased, reaching approximately 1.57 at the 90% target and 1.73 at the 95% target.
+- Asymmetric 0-to-1 noise produced a noticeable increase in empirical coverage and prediction-set size.
+- Asymmetric 1-to-0 noise produced smaller changes because the original default class represented a relatively small proportion of the calibration population.
+- Mondrian and Standard conformal prediction responded differently to the noise mechanisms, particularly in classwise coverage.
+- Higher empirical coverage under label noise should not automatically be interpreted as improved prediction quality because larger prediction sets can contribute to higher coverage.
+- Observed results depend on the synthetic corruption mechanism and should not be interpreted as evidence of actual label-error rates in the original dataset.
+
+### Generated reports
+
+1. Overall replicate metrics:
+   `reports/neural_network_conformal_label_noise_sensitivity_replicates.csv`
+2. Classwise replicate metrics:
+   `reports/neural_network_conformal_label_noise_sensitivity_classwise_replicates.csv`
+3. Calibration quantiles:
+   `reports/neural_network_conformal_label_noise_sensitivity_quantiles.csv`
+4. Experiment-level audit:
+   `reports/neural_network_conformal_label_noise_sensitivity_experiment_audit.csv`
+5. Overall summary:
+   `reports/neural_network_conformal_label_noise_sensitivity_summary.csv`
+6. Classwise summary:
+   `reports/neural_network_conformal_label_noise_sensitivity_classwise_summary.csv`
+7. Quantile summary:
+   `reports/neural_network_conformal_label_noise_sensitivity_quantile_summary.csv`
+8. Audit results:
+   `reports/neural_network_conformal_label_noise_sensitivity_audit.csv`
+
+### Visualizations
+
+1. Standard conformal coverage:
+   `reports/figures/neural_network_conformal_label_noise_sensitivity_standard_coverage.png`
+2. Standard prediction-set size:
+   `reports/figures/neural_network_conformal_label_noise_sensitivity_standard_set_size.png`
+3. Mondrian conformal coverage:
+   `reports/figures/neural_network_conformal_label_noise_sensitivity_mondrian_coverage.png`
+4. Mondrian prediction-set size:
+   `reports/figures/neural_network_conformal_label_noise_sensitivity_mondrian_set_size.png`
+
+### Implementation
+
+`src/neural_network_conformal_label_noise_sensitivity.py`
+
+### Audit and methodological limitations
+
+- All 21 audit checks passed.
+- Calibration and evaluation subsets contained 24,601 applicants each.
+- No applicant overlap occurred between the calibration and evaluation subsets.
+- Evaluation labels remained unchanged across all experiments.
+- Calibration sample size remained constant.
+- Conformal quantiles were recalculated for every noisy calibration replicate.
+- The independent test set was not accessed.
+- Reported percentile ranges describe simulation-replicate variability and are not confidence intervals for population coverage.
+- Synthetic label corruption does not establish formal conformal coverage guarantees under noisy calibration labels.
+- Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
