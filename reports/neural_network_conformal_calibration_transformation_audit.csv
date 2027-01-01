@@ -1,0 +1,22 @@
+Check,Status,Details
+Input rows preserved,PASS,49202
+Fit and conformal subsets disjoint,PASS,0
+Fit and evaluation subsets disjoint,PASS,0
+Conformal and evaluation subsets disjoint,PASS,0
+Both classes in fit subset,PASS,"{0: 18091, 1: 1589}"
+Both classes in conformal subset,PASS,"{0: 13569, 1: 1192}"
+Both classes in evaluation subset,PASS,"{0: 13570, 1: 1191}"
+Three probability methods,PASS,"['Original', 'Platt_Scaling', 'Isotonic_Regression']"
+Two conformal methods,PASS,"['Standard', 'Mondrian']"
+Two target coverage levels,PASS,"[0.9, 0.95]"
+Twelve experiment configurations,PASS,12
+Expected classwise rows,PASS,24
+Expected quantile rows,PASS,18
+Expected applicant rows,PASS,177132
+No empty applicant identifiers,PASS,0
+No duplicate applicant configurations,PASS,0
+Coverage values valid,PASS,0.9027166181153038
+Set sizes valid,PASS,1.8126820676105955
+No invalid prediction set sizes,PASS,"{1: 98139, 2: 78251, 0: 742}"
+Applicant coverage indicators valid,PASS,"{1: 164557, 0: 12575}"
+Independent test set not accessed,PASS,Only validation individual predictions were used.
