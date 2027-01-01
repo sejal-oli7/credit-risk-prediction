@@ -5820,3 +5820,181 @@ At zero label noise, the empirical results were:
 - Reported percentile ranges describe simulation-replicate variability and are not confidence intervals for population coverage.
 - Synthetic label corruption does not establish formal conformal coverage guarantees under noisy calibration labels.
 - Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
+
+---
+
+## Contribution 55: Probability Calibration Transformations in Conformal Prediction
+
+### Objective
+
+This experiment investigates how post-hoc probability calibration transformations affect conformal prediction coverage, prediction-set efficiency, and classwise uncertainty behaviour.
+
+Three probability methods were compared:
+
+1. Original (uncalibrated probabilities)
+2. Platt Scaling
+3. Isotonic Regression
+
+Each probability method was evaluated using:
+
+- Standard Conformal Prediction
+- Mondrian (class-conditional) Conformal Prediction
+
+Target coverage levels were 90% and 95%, resulting in 12 experimental configurations.
+
+### Experimental methodology
+
+The original validation prediction dataset contained 49,202 applicants.
+
+A stratified three-way split was used:
+
+| Subset | Applicants | Purpose |
+|---|---:|---|
+| Calibration-fit | 19,680 | Fit Platt and Isotonic transformations |
+| Conformal calibration | 14,761 | Calculate conformal nonconformity quantiles |
+| Evaluation | 14,761 | Evaluate prediction sets |
+
+All three subsets were disjoint.
+
+Platt Scaling was fitted using logistic regression on the logit-transformed original probabilities. Isotonic Regression was fitted using original probabilities and observed validation labels.
+
+Both transformations were fitted exclusively on the calibration-fit subset. The resulting transformations were applied separately to the conformal calibration and evaluation probabilities.
+
+For each probability method, conformal quantiles were recalculated using the transformed probabilities.
+
+Standard conformal prediction used a pooled calibration quantile, whereas Mondrian conformal prediction used separate class-specific quantiles.
+
+### Evaluation metrics
+
+The experiment evaluated:
+
+- Empirical marginal coverage
+- Average prediction-set size
+- Singleton prediction-set rate
+- Empty prediction-set rate
+- Full prediction-set rate
+- Classwise coverage
+- Conformal calibration quantiles
+- Applicant-level prediction-set membership
+
+### Overall results
+
+| Probability Method | Conformal Method | Target | Empirical Coverage | Average Set Size |
+|---|---|---:|---:|---:|
+| Original | Standard | 90% | 90.27% | 1.4730 |
+| Original | Standard | 95% | 95.29% | 1.6416 |
+| Original | Mondrian | 90% | 90.31% | 1.5361 |
+| Original | Mondrian | 95% | 95.36% | 1.7330 |
+| Platt Scaling | Standard | 90% | 90.32% | 0.9748 |
+| Platt Scaling | Standard | 95% | 94.84% | 1.1138 |
+| Platt Scaling | Mondrian | 90% | 90.31% | 1.5361 |
+| Platt Scaling | Mondrian | 95% | 95.36% | 1.7330 |
+| Isotonic Regression | Standard | 90% | 90.33% | 0.9749 |
+| Isotonic Regression | Standard | 95% | 95.15% | 1.1317 |
+| Isotonic Regression | Mondrian | 90% | 91.32% | 1.5903 |
+| Isotonic Regression | Mondrian | 95% | 95.95% | 1.8127 |
+
+### Classwise coverage findings
+
+A substantial difference was observed between majority-class and minority-class coverage under Standard conformal prediction after probability calibration.
+
+At the 90% target:
+
+| Probability Method | Conformal Method | Class 0 Coverage | Class 1 Coverage |
+|---|---|---:|---:|
+| Original | Standard | 90.52% | 87.41% |
+| Platt Scaling | Standard | 98.25% | 0.00% |
+| Isotonic Regression | Standard | 98.25% | 0.17% |
+| Original | Mondrian | 90.29% | 90.51% |
+| Platt Scaling | Mondrian | 90.29% | 90.51% |
+| Isotonic Regression | Mondrian | 91.18% | 92.86% |
+
+The calibrated Standard methods produced much higher coverage for class 0 but extremely low coverage for class 1.
+
+This demonstrates that marginal coverage and classwise coverage describe different properties of prediction-set reliability.
+
+Mondrian conformal prediction substantially reduced this classwise imbalance by using separate calibration quantiles for each class.
+
+### Quantile analysis
+
+At the 90% target, the Standard calibration quantiles were:
+
+| Probability Method | Standard Quantile |
+|---|---:|
+| Original | 0.681001 |
+| Platt Scaling | 0.266592 |
+| Isotonic Regression | 0.276471 |
+
+For Platt Scaling, the corresponding Mondrian quantiles were:
+
+- Class 0: 0.163676
+- Class 1: 0.962742
+
+The large difference between the class-specific quantiles explains why pooled Standard calibration can behave very differently across the two classes.
+
+### Key research observations
+
+1. Probability calibration transformations can substantially change conformal prediction-set behaviour.
+2. Improved probability calibration does not automatically imply better classwise conformal coverage.
+3. Standard conformal prediction can exhibit severe minority-class coverage imbalance even when marginal coverage is close to its target.
+4. Mondrian conformal prediction addresses this issue by estimating class-specific quantiles.
+5. Platt Scaling is strictly increasing in the original probability. Consequently, within each class, its nonconformity-score ordering is preserved. This explains why its Mondrian prediction sets match the Original method in this experiment.
+6. Isotonic Regression is non-decreasing rather than necessarily strictly increasing. Tied transformed probabilities can therefore change finite-sample quantiles and prediction-set membership.
+7. Smaller average prediction sets are not necessarily evidence of better uncertainty quality. Empty sets and classwise coverage must also be examined.
+
+### Generated outputs
+
+#### CSV reports
+
+1. Overall experiment summary:
+   `reports/neural_network_conformal_calibration_transformation_summary.csv`
+2. Classwise coverage:
+   `reports/neural_network_conformal_calibration_transformation_classwise.csv`
+3. Conformal quantiles:
+   `reports/neural_network_conformal_calibration_transformation_quantiles.csv`
+4. Applicant-level prediction sets:
+   `reports/neural_network_conformal_calibration_transformation_applicants.csv`
+5. Audit results:
+   `reports/neural_network_conformal_calibration_transformation_audit.csv`
+
+#### Visualizations
+
+1. Standard conformal coverage:
+   `reports/figures/neural_network_conformal_calibration_transformation_standard_coverage.png`
+2. Standard prediction-set size:
+   `reports/figures/neural_network_conformal_calibration_transformation_standard_set_size.png`
+3. Standard classwise coverage:
+   `reports/figures/neural_network_conformal_calibration_transformation_standard_classwise_coverage.png`
+4. Standard 90% prediction-set distribution:
+   `reports/figures/neural_network_conformal_calibration_transformation_standard_90_distribution.png`
+5. Standard 95% prediction-set distribution:
+   `reports/figures/neural_network_conformal_calibration_transformation_standard_95_distribution.png`
+6. Mondrian conformal coverage:
+   `reports/figures/neural_network_conformal_calibration_transformation_mondrian_coverage.png`
+7. Mondrian prediction-set size:
+   `reports/figures/neural_network_conformal_calibration_transformation_mondrian_set_size.png`
+8. Mondrian classwise coverage:
+   `reports/figures/neural_network_conformal_calibration_transformation_mondrian_classwise_coverage.png`
+9. Mondrian 90% prediction-set distribution:
+   `reports/figures/neural_network_conformal_calibration_transformation_mondrian_90_distribution.png`
+10. Mondrian 95% prediction-set distribution:
+    `reports/figures/neural_network_conformal_calibration_transformation_mondrian_95_distribution.png`
+
+### Implementation
+
+`src/neural_network_conformal_calibration_transformation.py`
+
+### Audit and methodological limitations
+
+- All 21 audit checks passed.
+- The three subsets were disjoint and contained both target classes.
+- All 12 experimental configurations completed successfully.
+- 24 classwise result rows and 18 quantile result rows were generated.
+- Applicant-level output contained 177,132 records.
+- No duplicate applicant configurations were detected.
+- The independent test set was not accessed.
+- The experiment evaluates empirical behaviour on held-out portions of the existing validation predictions; it does not establish performance on an independent test population.
+- Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
+- Marginal conformal coverage does not guarantee class-conditional coverage for Standard conformal prediction.
+- The observed results should not be interpreted as proof of formal subgroup coverage guarantees.
+- Calibration transformations were fitted using a separate subset from the conformal calibration and evaluation subsets.
