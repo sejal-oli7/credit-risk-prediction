@@ -5998,3 +5998,187 @@ The large difference between the class-specific quantiles explains why pooled St
 - Marginal conformal coverage does not guarantee class-conditional coverage for Standard conformal prediction.
 - The observed results should not be interpreted as proof of formal subgroup coverage guarantees.
 - Calibration transformations were fitted using a separate subset from the conformal calibration and evaluation subsets.
+
+---
+
+## Contribution 56: Repeated-Split Stability of Probability Calibration Transformations in Conformal Prediction
+
+### Objective
+
+This experiment investigates whether probability calibration transformations produce stable conformal prediction behaviour across repeated stratified data splits.
+
+Three probability methods were compared:
+
+1. Original probabilities
+2. Platt Scaling
+3. Isotonic Regression
+
+Two conformal approaches were evaluated:
+
+- Standard Conformal Prediction
+- Mondrian Conformal Prediction
+
+Target coverage levels were 90% and 95%.
+
+### Experimental design
+
+- Input: `reports/neural_network_individual_predictions.csv`
+- Total validation applicants: 49,202
+- Random seeds: 7, 21, 42, 100, 2026
+- Fit subset: 40%
+- Conformal calibration subset: 30%
+- Evaluation subset: 30%
+- Split strategy: Stratified sampling
+- Probability transformations were fitted using the fit subset.
+- Conformal quantiles were estimated using the separate calibration subset.
+- Prediction sets were evaluated on the evaluation subset.
+- All three subsets were disjoint within each random seed.
+
+The experiment produced 60 overall configurations:
+
+5 seeds × 3 probability methods × 2 conformal methods × 2 coverage levels.
+
+The independent test set was not accessed.
+
+### Overall stability results
+
+The following table presents mean empirical coverage and average prediction-set size across the five random seeds.
+
+| Probability Method | Conformal Method | Target | Mean Coverage | Mean Set Size |
+|---|---|---:|---:|---:|
+| Original | Standard | 90% | 90.03% | 1.474 |
+| Original | Standard | 95% | 95.06% | 1.639 |
+| Original | Mondrian | 90% | 90.00% | 1.522 |
+| Original | Mondrian | 95% | 95.09% | 1.708 |
+| Platt Scaling | Standard | 90% | 90.02% | 0.971 |
+| Platt Scaling | Standard | 95% | 95.00% | 1.124 |
+| Platt Scaling | Mondrian | 90% | 90.00% | 1.522 |
+| Platt Scaling | Mondrian | 95% | 95.09% | 1.708 |
+| Isotonic Regression | Standard | 90% | 91.06% | 0.986 |
+| Isotonic Regression | Standard | 95% | 95.24% | 1.139 |
+| Isotonic Regression | Mondrian | 90% | 91.99% | 1.586 |
+| Isotonic Regression | Mondrian | 95% | 96.15% | 1.815 |
+
+### Classwise coverage stability
+
+At the 90% target coverage level, mean classwise coverage across five seeds was:
+
+| Probability Method | Conformal Method | Class 0 | Class 1 |
+|---|---|---:|---:|
+| Original | Standard | 90.34% | 86.46% |
+| Platt Scaling | Standard | 97.93% | 0.00% |
+| Isotonic Regression | Standard | 99.03% | 0.29% |
+| Original | Mondrian | 90.06% | 89.26% |
+| Platt Scaling | Mondrian | 90.06% | 89.26% |
+| Isotonic Regression | Mondrian | 92.05% | 91.41% |
+
+Standard conformal prediction with Platt Scaling and Isotonic Regression showed severe classwise coverage imbalance despite marginal coverage remaining close to the target.
+
+Mondrian conformal prediction produced substantially more balanced classwise coverage.
+
+### Stability observations
+
+**1. Original probability stability**
+
+Original Standard conformal prediction maintained mean coverage close to both nominal targets across five random splits.
+
+Its 90% coverage ranged from 88.95% to 90.42%, while its 95% coverage ranged from 94.41% to 95.29%.
+
+**2. Platt Scaling behaviour**
+
+Platt Scaling with Standard conformal prediction maintained marginal coverage close to the nominal targets but showed severe classwise imbalance.
+
+Platt Scaling with Mondrian conformal prediction produced the same results as the Original Mondrian method in this experiment.
+
+This is consistent with strictly increasing Platt transformations preserving within-class nonconformity-score ordering.
+
+**3. Isotonic Regression behaviour**
+
+Isotonic Regression produced higher mean coverage and larger average prediction sets in several configurations.
+
+Its Standard conformal method continued to show severe minority-class coverage imbalance.
+
+Because isotonic transformations are non-decreasing rather than necessarily strictly increasing, tied probabilities can affect finite-sample score ordering and prediction-set membership.
+
+**4. Prediction-set size stability**
+
+For Original Standard conformal prediction:
+
+- 90% target: mean set size 1.474, standard deviation 0.0074.
+- 95% target: mean set size 1.639, standard deviation 0.0054.
+
+For Original Mondrian conformal prediction:
+
+- 90% target: mean set size 1.522, standard deviation 0.0111.
+- 95% target: mean set size 1.708, standard deviation 0.0270.
+
+**5. Important research finding**
+
+Stable marginal coverage does not necessarily imply stable or balanced classwise coverage.
+
+Probability calibration transformations should therefore be evaluated using marginal coverage, classwise coverage, prediction-set size, and variation across repeated splits.
+
+Smaller prediction sets should not automatically be interpreted as better uncertainty estimates.
+
+### Generated outputs
+
+#### CSV reports
+
+1. Overall experiment results:
+   `reports/neural_network_conformal_calibration_transformation_stability_summary.csv`
+2. Classwise results:
+   `reports/neural_network_conformal_calibration_transformation_stability_classwise.csv`
+3. Calibration quantiles:
+   `reports/neural_network_conformal_calibration_transformation_stability_quantiles.csv`
+4. Applicant-level prediction sets:
+   `reports/neural_network_conformal_calibration_transformation_stability_applicants.csv`
+5. Overall stability summary:
+   `reports/neural_network_conformal_calibration_transformation_stability_stability_summary.csv`
+6. Classwise stability summary:
+   `reports/neural_network_conformal_calibration_transformation_stability_classwise_stability.csv`
+7. Quantile stability summary:
+   `reports/neural_network_conformal_calibration_transformation_stability_quantile_stability.csv`
+8. Repeated split information:
+   `reports/neural_network_conformal_calibration_transformation_stability_splits.csv`
+9. Audit results:
+   `reports/neural_network_conformal_calibration_transformation_stability_audit.csv`
+
+#### Visualizations
+
+1. Standard coverage stability:
+   `reports/figures/neural_network_conformal_calibration_transformation_stability_standard_coverage_stability.png`
+2. Mondrian coverage stability:
+   `reports/figures/neural_network_conformal_calibration_transformation_stability_mondrian_coverage_stability.png`
+3. Standard set-size stability:
+   `reports/figures/neural_network_conformal_calibration_transformation_stability_standard_set_size_stability.png`
+4. Mondrian set-size stability:
+   `reports/figures/neural_network_conformal_calibration_transformation_stability_mondrian_set_size_stability.png`
+5. Standard classwise stability:
+   `reports/figures/neural_network_conformal_calibration_transformation_stability_standard_classwise_stability.png`
+6. Mondrian classwise stability:
+   `reports/figures/neural_network_conformal_calibration_transformation_stability_mondrian_classwise_stability.png`
+7. Standard quantile stability:
+   `reports/figures/neural_network_conformal_calibration_transformation_stability_standard_quantile_stability.png`
+8. Mondrian quantile stability:
+   `reports/figures/neural_network_conformal_calibration_transformation_stability_mondrian_quantile_stability.png`
+
+### Implementation
+
+`src/neural_network_conformal_calibration_transformation_stability.py`
+
+### Audit and methodological limitations
+
+- All 20 audit checks passed.
+- Five random seeds were evaluated.
+- All 60 experimental configurations completed successfully.
+- 120 classwise result rows were generated.
+- 90 calibration quantile rows were generated.
+- 885,660 applicant-level configuration records were generated.
+- All repeated-split subsets were disjoint within each seed.
+- No duplicate experiment configurations or applicant configurations were detected.
+- The independent test set was not accessed.
+- Applicants may appear in evaluation subsets across different random seeds; therefore, repeated splits should not be treated as independent experiments.
+- The results describe empirical stability on repeated splits of the existing validation predictions, not independent test-population performance.
+- Previous adaptive use of validation data for model selection or tuning may weaken formal conformal guarantees.
+- Empirical marginal coverage does not establish formal class-conditional coverage guarantees.
+- The observed results should not be interpreted as proof of population-level subgroup coverage.
